@@ -1,0 +1,555 @@
+pos	video_id	length	title
+1	F8xQ5joLlD0	9:30	Introduction to Java Foundation | Basic Data Structures | Java Foundation Course | Pepcoding
+2	WxsPr2ojbiE	8:30	How to Print Output in Java | Java Foundation Course | "Hello World" | Lecture -1
+3	_Mj-Pe86Zt8	1:20	How to Print Z - Question | Java Foundation Course | Lecture 2
+4	7l0XEm3cQpw	2:38	How to Print Z - Solution Video | Java Foundation Course | Lecture 3
+5	hipkIs4gBkw	14:51	Variables in Java | Java Foundation Course | Lecture 4
+6	lEj9QtrreZo	11:45	Conditional Statements | If, Else if and Else | Java Foundation Course | Lecture 5
+7	zCC3QcXKM3o	1:53	Conditionals - Question | Grading System | Java Foundation Course | Lecture 6
+8	AHuh0LDSsUY	3:32	Conditionals - Solution | Grading System | Java Foundation Course | Lecture 7
+9	27Aa9X5g0tY	10:32	Loops | Java Foundation Course | Lecture 8
+10	1eiyukDzfTs	8:18	Take Input | Java Foundation Course | Lecture 9
+11	3bCf5xSVkbo	2:25	Is a number Prime? - Question | Java Foundation Course | Lecture 10
+12	HXSfAyjWM8A	18:20	Is a number Prime? - Solution | Java Foundation Course | Lecture 11
+13	sVdGn8xfCCM	1:25	Print all Prime Numbers till N - Question | Java Foundation Course | Lecture 12
+14	YOmq-Jr3QIk	6:17	Print all Prime Numbers till N - Solution | Java Foundation Course | Lecture 13
+15	JbLEpRy_vTk	1:28	Print all Fibonacci Numbers till N - Question | Java Foundation Course | Lecture 14
+16	P07sxSfcF40	8:31	Print all Fibonacci Numbers till N - Solution | Java Foundation Course | Lecture 15
+17	4wtESDtEBp4	0:40	Count Digits in a Number - Question | Java Foundation Course | Lecture 16
+18	Ue3MTpyPHoU	3:19	Count Digits in a Number - Solution | Java Foundation Course | Lecture 17
+19	wq-Cp3kl1nI	0:40	Digits of a number - Question | Java Foundation Course | Lecture 18
+20	gZp776a-pbQ	9:20	Digits of a number - Solution | Java Foundation Course | Lecture 19
+21	uYOIb1-47qw	0:36	Reverse a number - Question | Java Foundation Course | Lecture 20
+22	D_yKIOnhMRc	2:36	Reverse a number - Solution | Java Foundation Course | Lecture 21
+23	dbk42TKwk4M	4:20	Inverse of a number - Question | Java Foundation Course | Lecture 22
+24	O7PlWc9lOzg	15:05	Inverse of a number - Solution | Java Foundation Course | Lecture 23
+25	ysMHtDIlU0c	4:00	Rotate a number - Question | Java Foundation Course | Lecture 24
+26	lt8oCGqYMGg	10:25	Rotate a number - Solution | Java Foundation Course | Lecture 25
+27	8RlrYFljNJI	1:00	GCD and LCM - Question | Java Foundation Course | Lecture 26
+28	ZtDeDD1VYLk	7:49	GCD and LCM - Solution | Java Foundation Course | Lecture 27
+29	P97Ms8kSzjg	1:10	Prime Factorization - Question | Java Foundation Course | Lecture 28
+30	5gFC-ayyQMk	8:00	Prime Factorization - Solution | Java Foundation Course | Lecture 29
+31	HjfQtaJaWP0	1:00	Pythagorean Triplets - Question | Java Foundation Course
+32	w4bRrZCEz6o	5:18	Pythagorean Triplets - Solution | Java Foundation Course
+33	_F7ejdDCpyg	1:34	Benjamin Bulbs - Question | Java Foundation Course
+34	7IbWTFOUP1U	8:27	Benjamin Bulbs - Solution | Java Foundation Course
+35	3OUOKD-wj0Q	0:33	Pattern-1 | Question | Java Foundation Course
+36	GSqrux5dtiA	15:10	Pattern-1 | Solution | Java Foundation Course
+37	Y-AePs3E7FU	0:40	Pattern-2 | Question | Java Foundation Course
+38	7dxaR4q8SIU	8:48	Pattern-2 | Solution | Java Foundation Course
+39	ArnoqgUbN8I	0:30	Pattern-3 | Question | Java Foundation Course
+40	4QJQOVswBIc	9:33	Pattern-3 | Solution | Java Foundation Course
+41	Hf821tK1hIc	0:33	Pattern-4 | Question | Java Foundation Course
+42	_xlkKJyNmuc	7:41	Pattern-4 | Solution | Java Foundation Course
+43	uKND5Sc2QzQ	0:24	Pattern-5 | Question | Java Foundation Course
+44	hGWoXqF1qC8	8:43	Pattern-5 | Solution | Java Foundation Course
+45	o4lZ5M87m7o	1:24	Pattern-6 | Question | Java Foundation Course
+46	26K9TDemyqI	6:12	Pattern-6 | Solution | Java Foundation Course
+47	MX5x9oco8H8	0:23	Pattern-7 | Question | Java Foundation Course
+48	ewBilX1an5A	5:09	Pattern-7 | Solution | Java Foundation Course
+49	f5DrvVWSDgY	0:22	Pattern-8 | Question | Java Foundation Course
+50	D5a13WBbee0	3:56	Pattern-8 | Solution | Java Foundation Course
+51	zcoVmVMIymQ	0:23	Pattern-9 | Question | Java Foundation Course
+52	Ul2CgihEzp0	2:33	Pattern-9 | Solution | Java Foundation Course
+53	X90L33S2xk0	1:04	Pattern-10 | Question | Java Foundation Course
+54	8ccsrxrXCmk	9:44	Pattern-10 | Solution | Java Foundation Course
+55	1AELjQJeeOw	0:31	Pattern-11 | Question | Java Foundation Course
+56	Yqq4GUPvWQM	6:09	Pattern-11 | Solution | Java Foundation Course
+57	W5jFT6sjpyU	0:28	Pattern-12 | Question | Java Foundation Course
+58	XzIM_xS9bgM	3:06	Pattern-12 | Solution | Java Foundation Course
+59	zAnV4KZ6uDk	0:45	Pattern 13 | Question | Java Foundation Course
+60	8Cyb3X5j1Rw	11:26	Pattern-13 | Solution | Java Foundation Course
+61	uPBV9nTNLW0	0:25	Pattern-14 | Question | Java Foundation Course
+62	HrpR_v-JRVE	2:02	Pattern-14 | Solution | Java Foundation Course
+63	TFfzfdGNsV0	4:05	Pattern-15 | Question | Java Foundation Course
+64	lKhGlVXdD2c	10:44	Pattern-15 | Solution | Java Foundation Course
+65	qtWOvVRMHuM	1:47	Pattern-16 | Question | Java Foundation Course
+66	qcQyMI1OSyg	11:01	Pattern-16 | Solution | Java Foundation Course
+67	kmqISkLQlMI	1:17	Pattern-17 | Question | Java Foundation Course
+68	MhXDyhmClMg	6:08	Pattern-17 | Solution | Java Foundation Course
+69	f91AwaEd2EQ	1:09	Pattern-18 | Question | Java Foundation Course
+70	y-b-8ddRFR4	6:57	Pattern-18 | Solution | Java Foundation Course
+71	9KlKv54QI9c	0:33	Pattern-19 | Question | Java Foundation Course
+72	SHaqp8vqzxg	14:15	Pattern-19 | Solution | Java Foundation Course
+73	JRjdGPn2Qz0	0:16	Pattern-20 | Question | Java Foundation Course
+74	xvXhZ0k1fYo	4:06	Pattern-20 | Solution | Java Foundation Course
+75	tXbgyBCLteM	19:28	Introduction to Functions
+76	TJvWrEMuO5k	0:28	Digits Frequency | Question
+77	U3VZNsMJpD4	3:49	Digits Frequency | Solution
+78	JadYRRWY8Go	11:58	Introduction to Number System
+79	N6TpoQemKF4	0:48	Decimal to any Base | Question
+80	lOsmPMihcTM	12:34	Decimal to any Base | Solution
+81	FybIe62OI6M	1:01	Any base to decimal | Question
+82	F0aTGc2vS5s	6:08	Any base to Decimal | Solution
+83	2-d3DcBFzug	0:37	Any base to any base | Question
+84	LJ697zHLL0M	3:33	Any base to any base | Solution
+85	LmQeZ74pT_c	3:32	Any base addition | Question
+86	YVpTjZRShqo	13:11	Any base Addition | Solution
+87	J4mKYhm5r-A	1:54	Any base subtraction | Question
+88	TJtXba11yNU	9:42	Any base subtraction | Solution
+89	gB7H8BQ1s1w	2:50	Any base multiplication | Question
+90	_jcwos0_pSg	8:57	Any base multiplication | Solution
+91	RdcvXoM3ZYM	6:21	Introduction to Arrays
+92	QolHb2UaFJc	15:08	Arrays - Memory
+93	8erugyv3WDA	0:57	Span of an Array | Question
+94	1SsXm5TI8W4	5:45	Span of an Array | Solution
+95	awuSQW2F0AM	1:09	Find Element in Array | Question
+96	3AcyounXhfg	3:53	Find element in an Array | Solution
+97	85gIj4eBdBA	0:54	Bar Chart | Question
+98	L-0IxqvYQKs	7:36	Bar Chart | Solution
+99	aSb29e8OoZs	1:18	Sum of two arrays | Question
+100	BzJK1zNXwcU	11:23	Sum of two arrays | Solution
+101	LQom9iFG1F0	1:24	Difference of two arrays | Question
+102	jKyuWD8XKjw	15:56	Difference of two arrays | Solution
+103	Fu03UXZgI9s	11:31	Introduction to Stacks and its usage
+104	4eSFaEOa-l0	2:33	Duplicate Brackets | Question
+105	aMPXhEdpXFA	8:12	Duplicate Brackets | Solution
+106	p-RbQyQevTQ	2:38	Balanced Brackets | Question
+107	uuE2pEjLiEI	12:33	Balanced Brackets | Solution
+108	Zy9XnXw8E7U	2:14	Next Greater Element on the Right | Question
+109	rSf9vPtKcmI	16:27	Next Greater element on the right | Solution
+110	XP8iEi9Aa8c	13:39	Next Greater Element on the Right | Alternative Solution
+111	kCAMWbTCO1c	3:01	Stock Span | Question
+112	0BsPlzqksZQ	6:29	Stock Span | Solution
+113	m01ubOp-FMg	2:33	Largest Area Histogram | Question
+114	0do2734xhnU	20:05	Largest Area Histogram | Solution
+115	nKXUyUC3BNA	1:59	Sliding Window Maximum | Question
+116	tCVOQX3lWeI	21:15	Sliding Window Maximum | Solution
+117	cv_kPZnMxdA	2:04	Infix Evaluation | Question
+118	IY0nZLEg6MA	23:03	Infix Evaluation | Solution
+119	Nfui0rgbQe8	16:50	Infix Conversions | Questions
+120	f29emeUcw6c	21:56	Infix Conversions | Solution
+121	qusuduyQm8k	6:52	Postfix Evaluations and Conversions | Questions
+122	BlNXOtll7jo	10:23	Postfix Expressions | Solution
+123	YmdDsEZ9paw	5:00	Prefix Evaluations and Conversion | Question
+124	Q-Nw-dTApjk	9:54	Prefix Evaluation and Conversion | Solution
+125	iHM1FPLGcsU	3:19	Celebrity Problem | Question
+126	CiiXBvrX-5A	11:53	Celebrity Problem | Solution
+127	XsOI7fpx8IY	2:50	Merge Overlapping Intervals | Question
+128	QlaDyZTCAbM	14:12	Merge Overlapping Intervals | Solution
+129	4_0l-QydwzI	2:32	Smallest number following Pattern | Questions
+130	GOCbsY7Arw4	21:37	Smallest number following Pattern | Solution
+131	TTE-CIBFL9w	9:14	OOP's - Classes and Objects
+132	6qSBKZeG2NI	4:10	OOP's | Swap Game 1
+133	-k8VdIqzepA	4:16	OOP's | Swap Game 2
+134	-k8VdIqzepA	4:16	OOP's | Swap Game 2
+135	GLkE2wSNiYM	5:22	OOP's | Swap Game 3
+136	YpwUNCNAxo8	11:05	OOP's | Constructors and This
+137	54al81dc_EE	2:03	Build Normal Stack | Question
+138	vp9BhLtT7CY	6:11	Build Normal Stack | Solution
+139	DaKNuSxraS4	1:28	Build Dynamic Stack | Question
+140	WuykwrJtZw8	2:54	Build Dynamic Stack | Solution
+141	NslJ5PXAM4Q	1:05	Minimum Stack - 1 | Question
+142	4bjCEJmiPZA	4:14	Minimum Stack - 1 | Solution
+143	BhYvZ4kVaug	1:21	Minimum Stack - 2 | Question
+144	Trz7JM610Uc	24:01	Minimum Stack - 2 | Solution
+145	8IECyHndytk	7:11	Queues | Introduction and Usage
+146	NdaEQPlH1vE	2:15	Build Normal Queue | Question
+147	0Aa04cB0bFQ	17:54	Build Normal Queue | Solution
+148	gluUcS0Rue8	1:03	Build Dynamic Queue | Question
+149	fnaL-RyK0m0	2:36	Build Dynamic Queue | Solution
+150	GVwbTCnZ5kk	5:22	Linked Lists | Introduction
+151	EFgLdaBSpSw	3:10	Data Members of a Linked List
+152	r9FxRiIZhK4	1:47	Add Last in Linked List | Question
+153	fjjORH3nWy4	4:36	Add Last in Linked List | Solution
+154	3yK7SkmdZrE	2:50	Display and Size of Linked List | Solution
+155	3za9tOwFyCY	0:32	Remove First from Linked List | Question
+156	QyfG6meLJBQ	3:26	Remove First in Linked List | Solution
+157	t99GFv9vKZ0	1:25	Get Value in Linked List | Question
+158	MGwnkGap5s8	3:03	Get Value in Linked List | Solution
+159	qsz2QlQpFg4	0:43	Add First in Linked List | Question
+160	DfP-tb68t20	3:27	Add First in Linked List | Solution
+161	ObCDzE-eAgA	1:37	Add at Index in Linked List | Question
+162	n9E27Z4zjpk	5:07	Add at Index in Linked List | Solution
+163	67s3iHctemA	1:18	Remove Last in Linked List | Question
+164	WTG87ZABrtY	2:23	Remove Last in Linked List | Solution
+165	yQSgxX50kHs	0:43	Remove at Index in Linked List | Question
+166	tYKLCwlx4Lk	3:30	Remove at Index in Linked List | Solution
+167	CPSwsBabT-A	1:13	Reverse a Linked List - Data Iterative | Question
+168	yRKvWfbSNM8	2:32	Reverse a Linked List - Data Iterative | Solution
+169	iAEvqhaeD88	1:42	Reverse a Linked List - Pointer Iterative | Question
+170	p4hDCrwSQJM	2:32	Reverse a Linked List - Pointer Iterative | Solution
+171	cOspdnSyOms	0:45	Linked List to Stack Adapter | Question
+172	9x2Xbl4Y04U	6:50	Linked List to Stack Adapter | Solution
+173	BzeEZZTsNKA	0:52	Linked List to Queue Adapter | Question
+174	0XIbegDY_8k	3:16	Linked List to Queue Adapter | Solution
+175	cEJoiG9Gn_k	1:08	Kth element from the end in Linked List | Question
+176	ZVtJu3DpZHU	2:33	Kth element from the end in Linked List | Solution
+177	zj94Y_wjAWs	0:53	Middle of Linked List | Question
+178	jEfzUFcgGkk	2:23	Middle of a Linked List | Solution
+179	Svex7W3CYpQ	1:14	Merge two sorted Linked List | Question
+180	6vFEuO1pfJA	3:48	Merge two sorted Linked List | Solution
+181	DEvWhHgBjL0	4:45	Merge Sort a Linked List | Question
+182	ClLO6kFF6gs	9:32	Merge Sort a Linked List | Solution
+183	T4Od7rqE2BM	0:33	Remove duplicates in a sorted Linked List | Question
+184	ErSDF5IM1fo	6:22	Remove duplicates from a sorted Linked List | Solution
+185	58o1--_XGC4	0:53	Odd Even List | Question
+186	calrG6RJ9qI	7:00	Odd Even List | Solution
+187	Ko3DktYG4zs	0:53	K Reverse in Linked List | Question
+188	jhm2pYGFIos	6:39	K Reverse in Linked List| Solution
+189	TsqoueS_zWE	0:56	Display Reverse Linked List - Recursive | Question
+190	kgmHuB6w0PM	3:01	Display Reverse Linked List - Recursive | Solution
+191	Gj2y4GDLGf4	1:49	Reverse Linked List using Pointer - Recursive | Question
+192	q9PE0PjVHIo	4:51	Reverse a Linked List using Pointers - Recursive | Solution
+193	4uHZxkUw-F4	0:33	Queue to Stack Adapter - Pop Efficient | Question
+194	bJpPuLMiUgA	5:28	Queue to Stack Adapter - Pop Efficient | Solution
+195	BLrkF4-3zZ4	0:52	Queue to Stack Adapter - Push Efficient | Question
+196	o_NEL0agPGg	6:24	Queue to Stack Adapter - Push Efficient | Solution
+197	tL1G0YX0ZZM	0:43	Stack to Queue Adapter - Remove Efficient | Question
+198	J8EejK8zvw8	4:17	Stack to Queue Adapter - Remove Efficient | Solution
+199	YKjh6ggBy-Q	0:47	Stack to Queue Adapter - Add Efficient | Question
+200	EbMCOZzpRpw	5:11	Stack to Queue Adapter - Add Efficient | Solution
+201	HK9ZRogP_98	1:57	Two Stacks in an Array - Question
+202	S4mBBDfvWCE	5:55	Two stack in an Array | Solution
+203	KxPm5kb6D2c	1:04	Reverse a Linked List - Data Recursive | Question
+204	KxPm5kb6D2c	1:04	Reverse a Linked List - Data Recursive | Question
+205	aL3l2-S9koY	16:53	Reverse a Linked List - Data Recursive | Solution
+206	JkC0dl0TrPI	1:00	Is a Linked List Palindrome | Question
+207	p-g75-QgTI0	13:29	Is a Linked List Palindrome | Solution
+208	p-g75-QgTI0	13:29	Is a Linked List Palindrome | Solution
+209	qMFOU84GGW4	1:00	Fold a Linked List | Question
+210	qMFOU84GGW4	1:00	Fold a Linked List | Question
+211	U4M9O8UxB6I	18:45	Fold a Linked List | Solution
+212	EmlJIS1K7tk	2:04	Add two Linked Lists | Question
+213	EmlJIS1K7tk	2:04	Add two Linked Lists | Question
+214	MhpRvvdRBqY	5:03	Generic Tree - Introduction and Data Members
+215	MhpRvvdRBqY	5:03	Generic Tree - Introduction and Data Members
+216	TLWt90wcFIM	0:38	Size of a Generic Tree | Question
+217	tK4eez3syAQ	15:46	Add two Linked Lists | Solution
+218	tK4eez3syAQ	15:46	Add two Linked Lists | Solution
+219	ZpMQ-Zn6yLc	0:58	Intersection point of Linked List | Question
+220	ZpMQ-Zn6yLc	0:58	Intersection point of Linked List | Question
+221	B4aqNarb0QQ	3:02	Intersection point of Linked List | Solution
+222	B4aqNarb0QQ	3:02	Intersection point of Linked List | Solution
+223	B4aqNarb0QQ	3:02	Intersection point of Linked List | Solution
+224	9Oi3WamOCPo	9:40	Generic Tree - Constructor
+225	9Oi3WamOCPo	9:40	Generic Tree - Constructor
+226	9Oi3WamOCPo	9:40	Generic Tree - Constructor
+227	3xovYxKCgBQ	17:21	Display a Generic Tree
+228	epQq3XWitxA	7:28	Size of a Generic Tree | Solution
+229	epQq3XWitxA	7:28	Size of a Generic Tree | Solution
+230	FqONnzlCSWQ	0:22	Maximum in a Generic Tree | Question
+231	eJnf0QBg64g	11:46	Maximum in a Generic Tree | Solution
+232	eJnf0QBg64g	11:46	Maximum in a Generic Tree | Solution
+233	Vm5ubT7aPmI	1:43	Height of a Generic Tree | Question
+234	Vm5ubT7aPmI	1:43	Height of a Generic Tree | Question
+235	duRYlVs72js	9:15	Height of a Generic Tree | Solution
+236	kL6tIGhVW1k	2:18	Traversal in Generic Tree | Question
+237	kL6tIGhVW1k	2:18	Traversal in Generic Tree | Question
+238	YnufWAWOfI8	13:33	Traversals in a Generic Tree | Solution
+239	YnufWAWOfI8	13:33	Traversals in a Generic Tree | Solution
+240	ZHdnMxqgQOM	0:33	Level Order Traversal in a Generic Tree | Question
+241	ZHdnMxqgQOM	0:33	Level Order Traversal in a Generic Tree | Question
+242	TUxo5YpKvxw	4:11	Level order traversal in Generic Tree | Solution
+243	TUxo5YpKvxw	4:11	Level order traversal in Generic Tree | Solution
+244	t4ts_6m4z68	0:57	Level Order Linewise in Generic Tree | Question
+245	amG7xun8k4w	4:10	Level Order Linewise in Generic Tree | Solution
+246	Yde0l3q-qJs	0:57	Level Order Linewise - Zig Zag | Question
+247	Yde0l3q-qJs	0:57	Level Order Linewise - Zig Zag | Question
+248	eDdPZ05y4Os	9:02	Level Order line wise - Zig Zag | Solution
+249	eDdPZ05y4Os	9:02	Level Order line wise - Zig Zag | Solution
+250	NuASXwfaFaY	22:54	Level Order Traversals - More Approaches
+251	NuASXwfaFaY	22:54	Level Order Traversals - More Approaches
+252	CjtGTcG-fUU	1:11	Mirror a Generic Tree | Question
+253	PDjTi3WGSNA	7:05	Mirror a Generic Tree | Solution
+254	PDjTi3WGSNA	7:05	Mirror a Generic Tree | Solution
+255	EqhPE8tJ-K8	0:45	Remove Leaves from a Generic Trees | Question
+256	0PBC_EEBHGg	11:02	Removes leaves from a Generic Tree | Solution
+257	0PBC_EEBHGg	11:02	Removes leaves from a Generic Tree | Solution
+258	SuPnlZacta0	1:40	Linearize a Generic Tree | Question
+259	TKZEBXtzKSM	8:36	Linearize a Generic Tree | Solution
+260	TKZEBXtzKSM	8:36	Linearize a Generic Tree | Solution
+261	D5RYXVgJ5NM	7:54	Linearize a Generic Tree | Efficient Approach
+262	D5RYXVgJ5NM	7:54	Linearize a Generic Tree | Efficient Approach
+263	D5RYXVgJ5NM	7:54	Linearize a Generic Tree | Efficient Approach
+264	H65rNN3TJkE	0:35	Find an element in a Generic Tree | Question
+265	dWri78Z4khs	6:20	Find an element in Generic Tree | Solution
+266	dWri78Z4khs	6:20	Find an element in Generic Tree | Solution
+267	5r6yB_muOj4	0:47	Node to Root Path | Question
+268	5r6yB_muOj4	0:47	Node to Root Path | Question
+269	oEBwL5pHzTs	6:54	Node to Root Path | Solution
+270	oEBwL5pHzTs	6:54	Node to Root Path | Solution
+271	5xlRdBskWJE	0:51	Lowest Common Ancestor | Question
+272	w8rr1AYMlfw	4:10	Lowest Common Ancestor | Solution
+273	w8rr1AYMlfw	4:10	Lowest Common Ancestor | Solution
+274	1raYelrrhFM	0:45	Distance between Nodes in Generic Tree | Question
+275	5N5tpizDXys	3:41	Distance between nodes | Solution
+276	5N5tpizDXys	3:41	Distance between nodes | Solution
+277	5N5tpizDXys	3:41	Distance between nodes | Solution
+278	rumfdyFR-_A	0:43	Are Trees Similar in Shape | Question
+279	y_PIhsd9vt0	7:53	Are Trees Similar in Shape | Solution
+280	y_PIhsd9vt0	7:53	Are Trees Similar in Shape | Solution
+281	GfEQs3qhMws	2:00	Are Trees Mirror in Shape | Question
+282	v2MqQoma9uc	9:53	Are Trees Mirror in Shape | Solution
+283	v2MqQoma9uc	9:53	Are Trees Mirror in Shape | Solution
+284	ewEAjK83ZVM	1:36	Is Generic Tree Symmetric | Question
+285	ewEAjK83ZVM	1:36	Is Generic Tree Symmetric | Question
+286	gn2ApElF2i0	8:23	Is Generic Tree Symmetric | Solution
+287	gn2ApElF2i0	8:23	Is Generic Tree Symmetric | Solution
+288	cBQs7kqK_Dw	13:50	Generic Tree - Multisolver
+289	cBQs7kqK_Dw	13:50	Generic Tree - Multisolver
+290	vfNlLP-oOUg	2:10	Predecessor and Successor of an element | Question
+291	lXL9xs0G8Uo	7:19	Predecessor and Successor of an element | Solution
+292	lXL9xs0G8Uo	7:19	Predecessor and Successor of an element | Solution
+293	lXL9xs0G8Uo	7:19	Predecessor and Successor of an element | Solution
+294	m__4qg_G_gs	2:01	Ceil and Floor | Question
+295	I1rAT8hRnWI	4:11	Ceil and Floor | Solution
+296	I1rAT8hRnWI	4:11	Ceil and Floor | Solution
+297	7Vi6GkgtWpg	0:39	Kth Largest Element | Question
+298	DmAGEAeYhJs	4:04	Kth Largest Element | Solution
+299	TKqOZ3tp1D8	2:27	Node with Maximum Subtree Sum | Question
+300	tDx3PPwgSxs	10:07	Node with Maximum Subtree Sum | Solution
+301	tDx3PPwgSxs	10:07	Node with Maximum Subtree Sum | Solution
+302	tDx3PPwgSxs	10:07	Node with Maximum Subtree Sum | Solution
+303	_LVi8UWDCh8	1:21	Diameter of Generic Tree | Question
+304	_LVi8UWDCh8	1:21	Diameter of Generic Tree | Question
+305	GIA2cZgOdwg	18:06	Diameter of a Generic Tree | Solution
+306	GIA2cZgOdwg	18:06	Diameter of a Generic Tree | Solution
+307	CiOS8EczYB4	1:32	Iterative Pre-order and Post-order Traversal | Question
+308	5ry6gRrzPqc	16:12	Iterative Pre-order and Post-order | Solution
+309	5ry6gRrzPqc	16:12	Iterative Pre-order and Post-order | Solution
+310	t4IKNhNBTdo	39:12	Iterable and Iterator
+311	W8xT5SkuV3w	4:00	Introduction to Binary Trees | Data Structures and Algorithms
+312	W8xT5SkuV3w	4:00	Introduction to Binary Trees | Data Structures and Algorithms
+313	W8xT5SkuV3w	4:00	Introduction to Binary Trees | Data Structures and Algorithms
+314	XV1ADVV6FbQ	16:29	Binary Tree - Constructor | Data Structure and Algorithms in Java
+315	sYU6AnSJyjo	10:17	Display a Binary Tree | Data Structures and Algorithms in JAVA
+316	I3D3p1TG1uE	0:59	Size, Sum, Max and Height of a Binary Tree | Question | Data Structures and Algorithms in JAVA
+317	Y7fg3QS6u6w	20:55	Size, Sum, Max and Height in a Binary Tree | Solution | Data Structures and Algorithms in JAVA
+318	BuVNOAh33No	17:40	Traversals in a Binary Tree | Data Structures and Algorithms in JAVA
+319	u0maCj0o_LY	0:46	Level Order Traversal in a Binary Tree | Question | Data Structure and Algorithms | Java and C++
+320	U7rLw0jXI0E	4:07	Level Order Traversal in Binary Tree | Solution | Data Structure and Algorithms | Java and C++
+321	d97z0fGBjpE	2:08	Iterative Pre, Post and In-Order Traversal in Binary Tree | Data Structure and Algorithms | JAVA
+322	12aMTS0L6WI	9:56	Iterative Pre, Post and In-order traversal in Binary Tree | Solution | Data Structures and Algorithm
+323	12aMTS0L6WI	9:56	Iterative Pre, Post and In-order traversal in Binary Tree | Solution | Data Structures and Algorithm
+324	p_8c3QYbDJ8	0:40	Node to Root Path | Question | Data Structures and Algorithms | JAVA and C++
+325	1Kyc-zQS7eQ	9:31	Node to Root Path | Solution | Data Structures and Algorithms | JAVA and C++
+326	DAY337wWbHY	0:42	Print K Levels Down | Question | Data Structure and Algorithms | Binary Tree in JAVA
+327	KvcfuGcdDMg	1:57	Print K Levels Down | Solution | Data Structure and Algorithms in JAVA | Binary Trees
+328	cH8gtWOrTGY	3:00	Print Nodes K Level Far | Question | Binary Tree in JAVA | Data Structure and Algorithms
+329	B89In5BctFA	14:16	Print Nodes K Level Far | Solution | Binary Tree in JAVA | Data Structure and Algorithms
+330	OMKPbSdYSPE	0:55	Path to Leaf from Root | Question | Binary Tree in JAVA | Data Structures and Algorithms
+331	A6Z5YvsrDtg	4:17	Path to Leaf from Root | Solution | Binary tree in JAVA | Data Structures and Algorithms
+332	jEYKDu4iyik	1:15	Transform to Left Cloned Tree | Question | Binary Tree in JAVA | Data Structures and Algorithms
+333	TO7trQloRXc	14:04	Transform to Left Cloned Tree | Solution | Binary Tree in JAVA | Data Structures and Algorithms
+334	YCd-jyAF0CM	0:57	Transform Back from a Left Cloned Tree | Question | Binary Tree in JAVA Data Structure and Algorithm
+335	AvXVChZoZkU	11:00	Transform Back from a Left Cloned Tree | Solution | Binary Tree | Data Structure and Algorithm
+336	EF3F-8jBQWQ	1:01	Print Single Child Nodes | Question | Binary Trees | Data Structure and Algorithms in JAVA
+337	VMJCFRWvb9Q	2:46	Print Single Child Nodes | Solution | Binary Trees | Data Structures and Algorithms in JAVA
+338	CkooURhePkg	0:37	Remove Leaves | Question | Binary Tree | Data Structures and Algorithms in JAVA
+339	x_0KUwgdm1c	5:54	Remove Leaves | Solution | Binary Trees | Data Structure and Algorithms in JAVA
+340	aULnlLj1LmU	1:25	Diameter of a Binary Tree | Question | Binary Trees in JAVA | Data Structure and Algorithms
+341	S0Bwgtn32uI	35:09	Diameter of a Binary Tree | Solution | Binary Tree | Data Structures and Algorithms in JAVA
+342	aN9zP9M_FZ8	10:30	Introduction to 2-D Arrays | Data Structures and Algorithms in JAVA
+343	eLIT5fnKmMI	3:08	Matrix Multiplication - Question | 2-D Arrays | Data Structures and Algorithms in JAVA
+344	0dGuTLr6xT4	10:32	Matrix Multiplication - Solution | 2-D Arrays | Data Structure and Algorithms in JAVA
+345	nUUc9DKTBdY	1:15	Wave Traversal - Question | 2-D Arrays | Data Structures and Algorithms in JAVA
+346	_olQ9Rrnm_c	5:05	Wave Traversal - Solution | 2-D Arrays | Data Structures and Algorithms in JAVA
+347	UPEZBPh1UcU	2:03	Spiral Traversal - Question | 2-D Arrays | Data Structures and Algorithms in JAVA
+348	FnywCfCcMRk	1:57	Exit Point of a Matrix - Question | 2-D Arrays | Data Structure and Algorithms in JAVA
+349	FUBlb360kqU	17:16	Exit Point of a Matrix - Solution | 2-D Arrays | Data Structures and Algorithms in JAVA
+350	0qj4kRcuKqo	1:05	Rotate by 90 degree - Question | 2-D Arrays | Data Structure and Algorithms in JAVA
+351	SoxrXQbhCPI	11:00	Rotate by 90 degree - Solution | 2-D Arrays | Data Structure and Algorithms in JAVA
+352	Eu1XAfmnGZ4	3:03	Shell Rotate - Question | 2-D Arrays | Data Structures and Algorithms in JAVA
+353	atMK9aA-s7Y	29:57	Shell Rotate - Solution | 2-D Arrays | Data Structures and Algorithms in JAVA
+354	rydBe9U-RtY	0:50	Diagonal Traversal - Question | 2-D Arrays | Data Structures and Algorithms in JAVA
+355	lvRdFCMD_Ew	5:54	Diagonal Traversal - Solution | 2-D Arrays | Data Structures and Algorithms in JAVA
+356	xt0Og8YaON4	0:34	Saddle Point - Question | 2-D Arrays | Data Structures and Algorithms in JAVA
+357	6YIWq2JGzEQ	8:46	Saddle Point - Solution | 2-D Arrays | Data Structures and Algorithms in JAVA
+358	N1RyGhXJ7Zc	0:48	Search in sorted 2-D Array - Question | 2-D Arrays | Data Structures and Algorithms in JAVA
+359	5vP0-g94xEA	4:42	Search in a sorted 2-D Array - Solution | 2-D Arrays | Data Structures and Algorithms in JAVA
+360	RJITdlWR1-g	1:09	Reverse an Array - Question | Functions and Arrays | Data Structures and Algorithms in JAVA
+361	CuvSfyO5iRU	2:41	Reverse an Array - Solution | Functions and Arrays | Data Structures and Algorithms in JAVA
+362	ZictKDbUWak	3:20	Rotate an Array - Question | Functions and Arrays | Data Structures and Algorithms in JAVA
+363	8RErc0VXAo8	9:24	Rotate an Array - Solution | Functions and Arrays | Data Structures and Algorithms in JAVA
+364	TCDPgRgCNr0	1:06	Inverse of an Array - Question | Functions and Arrays | Data Structures and Algorithms in JAVA
+365	1NvhnN56NKc	2:47	Inverse of an Array - Solution | Functions and Array | Data Structures and Algorithms in JAVA
+366	YrE8E1J_rp4	1:44	Subarrays of an Array - Question | Functions and Arrays | Data Structures and Algorithms in JAVA
+367	lUdWGkCUD54	3:57	Subarrays of an Array - Solution | Functions and Arrays | Data Structures and Algorithms in JAVA
+368	vk8sfizNtsY	1:35	Subsets of an Array - Question | Functions and Arrays | Data Structures and Algorithms in JAVA
+369	iKSI_9NHR1M	10:32	Subsets of an Array - Solution | Functions and Arrays | Data Structures and Algorithms in JAVA
+370	j6BgMBIOCLQ	9:43	Binary Search Algorithm | Functions and Arrays | Data Structures and Algorithms in JAVA
+371	kQx7nvN_8e4	1:00	Ceil and Floor - Question | Functions and Arrays | Data Structures and Algorithms in JAVA
+372	qaQRRWXgFIQ	6:49	Ceil and Floor - Solution | Functions and Arrays | Data Structures and Algorithms in JAVA
+373	PFaoQ72ziNk	1:13	First and Last Index - Question | Functions and Arrays | Data Structures and Algorithms in JAVA
+374	9NXZccIWNqU	10:31	First and Last Index - Solution | Functions and Arrays | Data Structures and Algorithms in JAVA
+375	5Q5ed7PWJ8I	19:50	Introduction to Recursion - How Recursion Works | Print Decreasing using Recursion
+376	Y5IobAWmfjQ	10:28	Recursion Motion - Basics of Recursion | Print Increasing using Recursion
+377	V-WSKmGTWxk	1:14	Basics of Recursion | Print Decreasing Increasing Numbers using Recursion
+378	BWr4zBiRtJY	7:06	Recursion Basics | Print Decreasing Increasing Solution using Recursion
+379	zEwwEQi9FAc	0:34	Factorial - Question | Recursion | Data Structures and Algorithms in JAVA
+380	m4rdYPuisKc	6:13	Recursion Basics | Factorial of a number using Recursion in JAVA
+381	EohIyWnQYBY	6:01	Calculate Power (x,n) using Recursion - Solution | Recursion in JAVA
+382	O84uumjBOMY	13:54	Calculate Power using Recursion (Logarithmic) | Recursion in JAVA
+383	R7qja_gZrvI	30:00	Print Zig-Zag | Recursion for Beginners | Algorithms in JAVA
+384	uwrc4H3yaJ4	3:53	Tower of Hanoi - Question | Recursion | Data Structures and Algorithms in JAVA
+385	QDBrZFROuA0	26:21	Tower of Hanoi solved using Recursion | Recursion Euler Tree in JAVA
+386	MOFUK3PyOPw	0:40	Display an Array - Question | Recursion | Data Structures and Algorithms in JAVA
+387	SeU9D35MsK8	6:36	Display Array Elements using Recursion | Algorithms in JAVA | Recursion Playlist
+388	_O6geLdoSV4	0:24	Display Array in Reverse - Question | Recursion | Data Structure and Algorithms in JAVA
+389	SJrfxaYBEFU	5:58	Display Array in Reverse using Recursion | Algorithms in JAVA | Recursion Playlist
+390	obrreX-sQWo	0:24	Maximum of an Array - Question | Recursion | Data Structures and Algorithms in JAVA
+391	XpUiZg9YZQg	9:37	Find Maximum of an Array using Recursion | Algorithms in JAVA
+392	OD39jBFjgdI	0:51	First Index of occurrence - Question | Recursion | Data Structures and Algorithms in JAVA
+393	TU0xUG9eO3Y	15:21	First Index of Occurrence in Array using Recursion | Algorithms in JAVA
+394	xttMLI4Kb3k	14:34	Last Index of Occurrence - Solution | Recursion | Data Structures and Algorithms in JAVA
+395	qr984qKJf4Y	0:49	Last Index of Occurrence - Question | Recursion | Data Structures and Algorithms in JAVA
+396	bQkwHBaNioE	15:34	All Indices in Array - Solution | Recursion | Data Structures and Algorithms in JAVA
+397	TYIZmI5FesU	0:43	All Indices in Array - Question | Recursion | Data Structures and Algorithms in JAVA
+398	Sa5PmCFF_zI	31:10	Get Subsequence - Introduction to Arraylists | Recursion | Data Structures and Algorithms in JAVA
+399	97mF4juql6g	3:03	Get Keypad Combination - Question | Recursion | Data Structures and Algorithms in JAVA
+400	3fjt19bjs3A	24:07	Get Keypad Combination - Solution | Recursion | Data Structures and Algorithms in JAVA
+401	hMJAlbJIS7E	28:47	Get Stairs Path - Solution | Recursion | Data Structures and Algorithms in JAVA
+402	W6cT68K7Hls	1:12	Get Stairs Path - Question | Recursion | Data Structures and Algorithms in JAVA
+403	ox3TswFFKDI	2:52	Get Maze Paths - Question | Recursion | Data Structures and Algorithms in JAVA
+404	7i41gZLXe5k	17:31	Get Maze Paths - Solution | Recursion | Data Structures and Algorithms in JAVA
+405	F6T3tD8Pw20	1:56	Get Maze Paths with Jump - Question | Recursion | Data Structure and Algorithms in JAVA
+406	VaGBRiSdtFI	13:29	Get Maze Paths with Jump - Solution | Recursion | Data Structures and Algorithms in JAVA
+407	Ke8TPhHdHMw	17:32	Print Subsequence | Recursion | Data Structures and Algorithms in JAVA
+408	4yMtvToiJE0	13:27	Print Keypad Combination - Solution | Recursion | Data Structures and Algorithms in JAVA
+409	JxIoGHzzoW8	1:17	Print Stair Paths - Question | Recursion | Data Structures and Algorithms in JAVA
+410	NEuYcztalew	9:49	Print Stair Paths - Solution | Recursion | Data Structure and Algorithms in JAVA
+411	TcCyI-eJMmY	1:09	Print Maze Paths - Question | Recursion | Data Structure and Algorithms in JAVA
+412	MHtAA5UE-6Y	10:52	Print Maze Paths - Solution | Recursion | Data Structure and Algorithms in JAVA
+413	LgFl0hsyWP8	2:34	Print Maze Path with Jumps - Question | Recursion | Data Structure and Algorithms in JAVA
+414	zri_tftYphE	7:53	Print Maze Paths with Jumps - Solution | Recursion | Data Structures and Algorithms in JAVA
+415	K5xJXbnYMBc	2:35	Print Permutations - Question | Recursion | Data Structure and Algorithms in JAVA
+416	sPAT_DbvDj0	7:17	Print Permutations - Solution | Recursion | Data Structures and Algorithms in JAVA
+417	jUo0Qis4FKU	4:39	Print Encodings - Question | Recursion | Data Structures and Algorithms in JAVA
+418	2ClSccwnq1Y	12:30	Print Encodings - Solution | Recursion | Data Structure and Algorithms in JAVA
+419	FkkgY7qQF_s	3:34	Flood Fill - Question | Recursion | Data Structure and Algorithms in JAVA
+420	R1URUB6_y2k	41:24	Flood Fill - Solution | Recursion | Data Structures and Algorithms in JAVA
+421	zNxDJJW40_k	0:59	Target Sum Subsets - Question | Recursion | Data Structure and Algorithms in JAVA
+422	HGDmj5NrrjM	7:37	Target Sum Subsets - Solution | Recursion | Data Structures and Algorithms in JAVA
+423	prZJ0hA43NU	2:42	N Queens - Question | Recursion | Data Structures and Algorithms in JAVA
+424	05y82cP3bJo	30:08	N Queens - Solution | Recursion | Data Structures and Algorithms in JAVA
+425	EgoKDqfpbMg	4:01	Knights Tour - Question | Recursion | Data Structures and Algorithms in JAVA
+426	SP880DBRJ_8	13:46	Knights Tour - Solution | Recursion | Data Structures and Algorithms in JAVA
+427	94dfRrDANRY	25:31	Introduction to Dynamic Programming (DP) | Memoization in Dynamic Programming Algorithm
+428	A6mOASLl2Dg	19:19	Climbing Stairs - Dynamic Programming using Tabulation | Recursive Staircase Problem
+429	uNqoQ0sNZCM	11:51	Climbing Stairs with Jumps using Dynamic Programming | Recursive Staircase Problem
+430	d42uDPBOXSw	1:42	Climb Stairs with Minimum Moves - Question | Dynamic Programming | Data Structure and Algorithms
+431	Zobz9BXpwYE	19:08	Climbing Stairs with Minimum Moves | Dynamic Programming Problem Explained
+432	CVXfXjuBM8I	2:01	Tilt of Binary Tree - Question | Binary Trees | Data Structure and Algorithms in JAVA
+433	gK95sG7Dm-w	8:13	Tilt of a Binary Tree - Solution | Binary Trees | Data Structure and Algorithms in JAVA
+434	MLWawOETrF8	1:46	Is a tree Binary Search Tree - Question | Binary Trees | Data Structure and Algorithms in JAVA
+435	kMrbTnd5W9U	29:29	Is a tree Binary Search Tree - Solution | Binary Trees | Data Structure and Algorithms in JAVA
+436	9X1TYiipolA	2:57	Balanced Binary Tree - Question | Binary Trees | Data Structure and Algorithms in JAVA
+437	lUDgp2D6sf8	10:11	Balanced Binary Tree - Solution | Binary Trees | Data Structure and Algorithms in JAVA
+438	6KeiEYyPOPA	2:57	Largest BST Subtree - Question | Binary Trees | Data Structure and Algorithms in JAVA
+439	UGsJz8fSYp0	28:09	Largest BST Subtree - Solution | Binary Trees | Data Structure and Algorithms in JAVA
+440	D-0souJUBMU	2:26	Minimum Cost Path - Question | Dynamic Programming Leetcode #64
+441	BzTIOsC0xWM	16:55	Minimum Cost Path Dynamic Programming Explained with Code | Leetcode #64
+442	hs0lilfJ7C0	14:26	Path with Maximum Gold - Dynamic Programming | Goldmine Problem Explained
+443	5KdvH15NJjc	1:29	Goldmine - Question | Dynamic Programming | Data Structure and Algorithms in JAVA
+444	wE5nFfdr7Ls	3:39	Introduction to Binary Search Tree | Data Structure and Algorithms in JAVA
+445	yGrs-VuPCYg	7:12	Constructor of BST | Binary Search Tree | Data Structure and Algorithms in JAVA
+446	-Zv2m-dLhpM	0:28	Size, Sum, Max & Min in BST - Question | Binary Search Tree | Data Structure and Algorithms in JAVA
+447	5SSAtwG9IBM	0:28	How to Add Node in BST - Question | Binary Search Tree | Data Structure and Algorithms in JAVA
+448	lraQt-zHOHk	3:29	How to Add Node in BST - Solution | Binary Search Tree | Data Structure and Algorithms in JAVA
+449	5_AZcOOc-kM	9:17	How to Remove Node in BST - Solution | Binary Search Tree | Data Structure and Algorithms in JAVA
+450	0lMnG_9wcsU	1:13	Replace Sum of Larger in BST - Question | Binary Search Tree| Data Structure and Algorithms in JAVA
+451	MLff3CxNVTc	3:42	Replace Sum of Larger in BST - Solution | Binary Search Tree | Data Structure and Algorithms in JAVA
+452	f7AsXoVNJlQ	1:02	How to find LCA in BST - Question | Binary Search Tree | Data Structure and Algorithms in JAVA
+453	5E3MeajU9XQ	3:48	How to find LCA in BST - Solution | Binary Search Tree | Data Structure and Algorithms in JAVA
+454	PqXPLZS_yx4	0:40	How to print in range in BST - Question | Binary Search Tree | Data Structure and Algorithms in JAVA
+455	NEJUsqEFOI4	4:41	How to Print in range in BST - Solution | Binary Search Tree | Data Structure and Algorithms in JAVA
+456	FH7gpdOgc88	1:02	Target Sum Pair in BST - Question | Binary Search Tree | Data Structure and Algorithms in JAVA
+457	ouuGHu9Sjhg	4:06	Target Sum Pair in BST - Solution |Binary Search Tree | Data Structure and Algorithms in JAVA
+458	iK2VFYxFC4o	25:02	Target Sum Pair in BST - More Approaches | Binary Search Tree | Data Structure and Algorithms
+459	3_7me98ivvw	1:51	How to Remove Node in BST - Question | Binary Search Tree | Data Structure and Algorithms in JAVA
+460	ukTRZD-WJH4	8:45	Introduction To Hashmap | Hashmap and Heaps | Data Structure and Algorithms in JAVA
+461	o_21yt_tgHk	0:34	Highest Frequency Character - Question | Hashmap and Heap | Data Structure and Algorithms in JAVA
+462	ea8L1x_JSvM	4:36	Highest Frequency Character - Solution | Hashmap and Heap | Data Structure and Algorithms in JAVA
+463	KruULhITtk4	0:59	Get Common Element 1 - Question | Hashmap and Heap | Data Structure and Algorithms in JAVA
+464	hBX47E5WDIA	0:52	Get Common Element 2 - Question | Hashmap and Heap | Data Structure and Algorithms in JAVA
+465	jMwLFkI2Zbc	3:29	Get Common Element 2 - Solution | Hashmap and Heap | Data Structure and Algorithms in JAVA
+466	YWXbu5uyGXs	14:24	Longest Consecutive Sequence - Solution | Hashmap and Heap | Data Structure and Algorithms in JAVA
+467	vKYXLYAWHA0	5:46	Size, Sum, Max and Min in BST -Solution | Binary Search Tree | Data Structure and Algorithms in JAVA
+468	eSwIfy2xJ1g	4:53	Introduction to Heaps | Hashmap and Heap | Data Structure and Algorithms in JAVA
+469	MJBYYuWK0LM	0:43	How to find K Largest Elements in an Array - Question | Hashmap and Heap | DS and Algorithms in JAVA
+470	taL2G6jDLog	3:28	How to find K Largest Elements in an Array - Solution | Hashmap and Heap | DS and Algorithms in JAVA
+471	1I2uRpdbiK0	2:04	How to Sort a nearly Sorted Array - Question | Hashmap and Heap | D S and Algorithms in JAVA
+472	pptk8cUHHUg	6:55	How to Sort a nearly Sorted Array - Solution | Hashmap and Heap | D S and Algorithms in JAVA
+473	3k7tAOLBhK0	2:19	Median Priority Queue - Question | Hashmap and Heap | Data Structure and Algorithms in JAVA
+474	dshWERdcAdg	17:13	Median Priority Queue - Solution | Hashmap and Heap | Data Structure and Algorithms in JAVA
+475	k_3hDj23DuE	0:45	Merge K sorted Lists - Question | Hashmap and Heap | Data Structure and Algorithms in JAVA
+476	E5WSILx1q0Q	20:41	Merge K sorted Lists - Solution | Hashmap and Heap | Data Structure and Algorithms in JAVA
+477	qroD9lvgGQ4	5:50	Write Priority Queue using Heap- Question | Hashmap and Heap | Data Structure and Algorithms in JAVA
+478	RIjxT24gUv4	31:49	Write Priority Queue using Heap- Solution | Hashmap and Heap | Data Structure and Algorithms in JAVA
+479	CqEsqfidKi0	2:50	Target Sum Subsets - Question | Dynamic Programming | Data Structure and Algorithms in JAVA
+480	tRpkluGqINc	29:20	Target Sum Subsets Dynamic Programming | Subset Sum Problem
+481	Ph1EB07Q4pA	1:15	Coin Change Combination - Question | Dynamic Programming | Data Structure and Algorithms in JAVA
+482	l_nR5X9VmaI	21:52	Coin Change Combination Problem Dynamic Programming Explained | Coin Change Minimum Number of Coins
+483	yc0LunmJA1A	24:14	Coin Change Permutations Problem Dynamic Programming | Total Number of Ways to Get Amount
+484	JyyS9mlMcr4	29:38	Coin Change Problems Analysis | Leetcode 322 v/s 518 Explained | Dynamic Programming In-Depth
+485	bUSaenttI24	29:07	0-1 Knapsack Problem Dynamic Programming Solved with Code | Dynamic Programming Interview Questions
+486	jgps7MXtKRQ	27:52	Unbounded Knapsack using Dynamic Programming Explained with Code
+487	nqrXHJWMeBc	17:23	Count Binary Strings | Binary Strings with no consecutive 0's | Dynamic Programming
+488	0nF-BMYy7tc	10:49	Arrange Buildings Dynamic Programming | Dynamic Programming Tutorials with Code
+489	jFZmBQ569So	31:45	Decode Ways Dynamic Programming | Total Ways to Decode a String | Count Encodings
+490	IV9pbZsi5cc	15:15	Count Subsequences of form A^i B^j C^k | Count A+ B+ C+ Subsequences Dynamic Programming
+491	2ijH5vcKIxQ	44:00	How to implement Hashmap in Java | Hashmap and Heap | Data Structure and Algorithms in JAVA
+492	VFLNBh0bK2A	16:27	Constructor for Linear Time Complexity of Heap | Hashmap and Heap | D S and Algorithms in JAVA
+493	DE835GvxZMQ	32:07	Generic Heap - Comparable vs Comparator | Hashmap and Heap | Data Structure and Algorithms in JAVA
+494	Jv-eGC2xmtU	10:30	Bubble Sort | Time and Space | Data Structure and Algorithms in JAVA
+495	EU9FIt1t-Is	15:41	Selection Sort | Time and Space | Data Structure and Algorithms in JAVA
+496	MMt2x6an_i8	13:19	Insertion Sort | Time and Space | Data Structure and Algorithms in JAVA
+497	VT4bZV24QNo	29:25	Maximum Sum Non Adjacent Elements Dynamic Programming | Greedy Approach
+498	kh48JLieeW8	13:06	Paint House (Leetcode) Dynamic Programming | Explained with Code
+499	jGywRalvoRw	31:19	Paint House - 2 (Many Colors) Dynamic Programming | Explained with Code
+500	HPSykge6EGw	4:20	Get Common Element 1 - Solution | Hashmap and Heap | Data Structure and Algorithms in JAVA
+501	rb73tdVFjYE	1:06	Longest Consecutive Sequence - Question | Hashmap and Heap | Data Structure and Algorithms in JAVA
+502	WMxNhIBA92I	5:47	Merge Two Sorted Arrays | Time and Space | Data Structure and Algorithms in JAVA
+503	aiUHB-3EOg8	6:14	Merge sort | Time and Space | Data Structure and Algorithms in JAVA
+504	if40LxQ8_Xo	22:42	Partioning an Array | Time and Space | Data Structure and Algorithms in JAVA
+505	kdO5Q0nmPjU	11:52	Quick Sort | Time and Space | Data Structure and Algorithms in JAVA
+506	fnbImb8lo88	8:18	Quick Select | Time and Space | Data Structure and Algorithms in JAVA
+507	p-OyKUgIrx4	36:42	Count Sort | Time and Space | Data Structure and Algorithms in JAVA
+508	jFrUwjx4eoA	7:42	Sort 01 | Time and Space | Data Structure and Algorithms in JAVA
+509	MbV26HWqxrs	19:37	Sort 012 | Time and Space | Data Structure and Algorithms in JAVA
+510	ju8vrEAsa3Q	17:30	Paint Fence (Leetcode) Dynamic Programming | Explanation with Code
+511	4t9jv9AkVdE	9:00	Target Sum Pair | Time and Space | Data Structure and Algorithms in JAVA
+512	vF7gk4iaklA	11:59	Pivot of Sorted Rotated Array | Time and Space | Data Structure and Algorithms in JAVA
+513	a5e7RgCdel0	12:57	Radix Sort | Time and Space | Data Structure and Algorithms in JAVA
+514	dVT9JeUMMDE	15:09	Tiling with Dominoes Dynamic Programming | Explanation and Code
+515	_c_R-uIi-zU	10:14	Tiling with M x 1 Tiles Dynamic Programming | Explanation with Code
+516	SHDu0Ufjyk8	23:14	Friends Pairing Problem Dynamic Programming | Explanation with Code
+517	IiAsqfjhZnY	28:38	Partition into Subsets Dynamic Programming | Explanation and Code
+518	4YjEHmw1MX0	14:35	Best Time to Buy and Sell Stocks - One Transaction Allowed - Dynamic Programming
+519	HWJ9kIPpzXs	14:46	Best Time to Buy and Sell Stocks - 2 (Infinite Transactions) Dynamic Programming
+520	pTQB9wbIpfU	30:59	Best Time to Buy and Sell Stocks with Transaction Fee and Infinite Transactions Dynamic Programming
+521	GY0O57llkKQ	24:57	Best Time to Buy and Sell Stocks with Cool down - Infinite Transactions Dynamic Programming
+522	wuzTpONbd-0	45:04	Best Time to Buy and Sell Stocks - Two Transaction Allowed (Hard) | Dynamic Programming
+523	3YILP-PdEJA	48:44	Best Time to Buy and Sell Stocks - K Transaction Allowed Dynamic Programming
+524	t0r04fYdT7U	8:18	Introduction to Graphs in Data Structures | Representation of Graphs in JAVA
+525	mlnnJd9k7oE	27:38	How to Find Path in Graphs using Depth First Search | Graphs in Data Structures
+526	DrQ-eTN2v3A	43:49	How to Find All Paths in Graph using Depth First Search? | Data Structures
+527	PSy0yJQx050	24:25	Easily Solve Graph Problems with DFS!! | Data Structure and Algorithms
+528	8UBwFE8H4Mc	14:53	Get Connected Components of Graphs in JAVA | Data Structure and Algorithms
+529	dRqO3s14_2s	3:03	Is Graph Connected | Graphs | Data Structure and Algorithms
+530	ErPZFxugYkI	16:49	Count Number of Islands using Graphs | Data Structure and Algorithms
+531	nUgp0RG57wQ	24:23	Hamiltonian Path & Cycles in Graphs and Graph Theory
+532	GHnC5qHexsk	11:11	Introduction to Breadth First Traversal (BFS) in Graphs | Algorithms in JAVA
+533	qbQq-k75bcY	15:13	Is a Graph Cyclic? | Graph Data Structure | Cycles in Graphs in JAVA
+534	ZBhZ1DXGrhA	41:36	Is a Graph Bipartite? | Bipartite Graph Algorithm in JAVA | Graph Algorithms
+535	3A1XJbRs_6A	10:22	Spread Infection | Graphs | Data Structure and Algorithms
+536	sD0lLYlGCJE	13:52	Dijkstra Algorithm in Graphs | Single Source Shortest Path in Weights | Graphs Algorithms in JAVA
+537	Vw-sktU1zmc	17:23	Prim's Algorithm - Graphs | Minimum Spanning Tree(MST) in Graphs | Code and Implementation
+538	iUtmQ66IC_0	16:13	Iterative Depth First Traversal | Iterative DFS in Graphs | DFS Code
+539	_q4hA01ZcVQ	20:14	Perfect Friends Problem using Graphs | Data Structures in JAVA
+540	6Vi5Td_a8B8	38:49	Topological Sort Algorithm with DFS | Course Schedule in JAVA | Code and Implementation
+541	YdzCuP6LwVg	19:19	Sort Dates | Time and Space | Data Structure and Algorithms in JAVA
+542	ptT_aX-Id6w	0:35	How to Add Node in BST - Question | Binary Search Tree | Data Structure and Algorithms in JAVA
+543	71NqKy7287g	8:23	Reverse a Linked List - Pointer Iterative | Solution
+544	4ZOV3PYe0y0	19:11	Introduction to Strings, StringBuilders and Arraylists in JAVA
+545	_jM3iMT4k7g	6:18	Print all Palindromic Substrings | Strings and StringBuilders in JAVA
+546	NcQd0cN0JC4	20:56	String Interning and Immutability | Strings and StringBuilders in JAVA
+547	OWVuQEs3xF8	12:10	String Builder - Usage and Performance | Strings and Arraylists
+548	6W1MDK7nPZs	7:29	String Compression Leetcode(Medium) in JAVA | Explanation and Code
+549	jj90JZ_wLoo	5:59	Remove prime numbers from Arraylist | Strings and Arraylists
+550	VQnWqpHpKnE	4:51	Toggle Case of Characters in a String | Explanation and JAVA Code
+551	PHtNm0B9Ig4	4:00	String with ASCII difference of characters | Explanation and Code in JAVA
+552	39SKIuA-ieY	9:36	Permutations of a String - Iterative Solution | String and Stringbuilders in JAVA
+553	PjTHKWlkP6c	6:12	Introduction to Arraylists in JAVA - Usage and Implementation | Arraylists Tutorial
+554	hg8GLWq3ftw	14:12	Arraylists, Stacks and Queues in JAVA | Java Tutorials for C++ Coders

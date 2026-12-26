@@ -1,0 +1,883 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 01: Pehla program se loops tak — DSA Level 1 in C++</title>
+<script>try{var t=localStorage.getItem('dsa1.theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <a class="brand" href="../index.html">DSA Level 1 <b>in C++</b></a>
+  <span class="pill">Day 01 / 45</span>
+  <span class="grow"></span>
+  <span class="pill" id="day-count"></span>
+  <button class="icon-btn" id="theme" type="button" aria-label="Light ya dark theme badlo">◐ Theme</button>
+</div>
+
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Is page ke hisse"></nav>
+
+<main data-day="1">
+
+<header class="day-head">
+  <div class="eyebrow">Module 1 · Programming ki neev · Day 01</div>
+  <h1>Pehla program se loops tak</h1>
+  <p class="lede">Aaj hum screen par likhna, value yaad rakhna, faisla lena aur kaam dohrana seekhenge. Din ke end tak tum prime numbers aur Fibonacci khud nikaal loge. Poora DSA inhi chaar cheezon par khada hai.</p>
+  <div class="meta">
+    <span class="pill">⏱ Lagbhag 4 ghante</span>
+    <span class="pill">6 lessons</span>
+    <span class="pill">5 sawaal</span>
+    <span class="pill">10 animations</span>
+  </div>
+  <ul class="checklist" id="checklist"></ul>
+</header>
+
+<!-- ================================================================ videos -->
+<section id="videos" data-title="Source videos">
+  <div class="sec-head"><h2>Aaj ke source videos</h2></div>
+  <p>Yeh page Pepcoding playlist ke in videos ka syllabus cover karta hai. Explanation yahan naye sire se likhi gayi hai. Video dekhna zaroori nahi hai, par chaho toh saath mein dekh sakte ho.</p>
+<!--videos:1-16-->
+<ul class="videos">
+  <li><span class="len">9:30</span><a href="https://www.youtube.com/watch?v=F8xQ5joLlD0&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Introduction to Java Foundation | Basic Data Structures | Java Foundation Course | Pepcoding</a></li>
+  <li><span class="len">8:30</span><a href="https://www.youtube.com/watch?v=WxsPr2ojbiE&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">How to Print Output in Java | Java Foundation Course | "Hello World" | Lecture -1</a></li>
+  <li><span class="len">1:20</span><a href="https://www.youtube.com/watch?v=_Mj-Pe86Zt8&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">How to Print Z - Question | Java Foundation Course | Lecture 2</a></li>
+  <li><span class="len">2:38</span><a href="https://www.youtube.com/watch?v=7l0XEm3cQpw&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">How to Print Z - Solution Video | Java Foundation Course | Lecture 3</a></li>
+  <li><span class="len">14:51</span><a href="https://www.youtube.com/watch?v=hipkIs4gBkw&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Variables in Java | Java Foundation Course | Lecture 4</a></li>
+  <li><span class="len">11:45</span><a href="https://www.youtube.com/watch?v=lEj9QtrreZo&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Conditional Statements | If, Else if and Else | Java Foundation Course | Lecture 5</a></li>
+  <li><span class="len">1:53</span><a href="https://www.youtube.com/watch?v=zCC3QcXKM3o&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Conditionals - Question | Grading System | Java Foundation Course | Lecture 6</a></li>
+  <li><span class="len">3:32</span><a href="https://www.youtube.com/watch?v=AHuh0LDSsUY&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Conditionals - Solution | Grading System | Java Foundation Course | Lecture 7</a></li>
+  <li><span class="len">10:32</span><a href="https://www.youtube.com/watch?v=27Aa9X5g0tY&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Loops | Java Foundation Course | Lecture 8</a></li>
+  <li><span class="len">8:18</span><a href="https://www.youtube.com/watch?v=1eiyukDzfTs&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Take Input | Java Foundation Course | Lecture 9</a></li>
+  <li><span class="len">2:25</span><a href="https://www.youtube.com/watch?v=3bCf5xSVkbo&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Is a number Prime? - Question | Java Foundation Course | Lecture 10</a></li>
+  <li><span class="len">18:20</span><a href="https://www.youtube.com/watch?v=HXSfAyjWM8A&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Is a number Prime? - Solution | Java Foundation Course | Lecture 11</a></li>
+  <li><span class="len">1:25</span><a href="https://www.youtube.com/watch?v=sVdGn8xfCCM&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Print all Prime Numbers till N - Question | Java Foundation Course | Lecture 12</a></li>
+  <li><span class="len">6:17</span><a href="https://www.youtube.com/watch?v=YOmq-Jr3QIk&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Print all Prime Numbers till N - Solution | Java Foundation Course | Lecture 13</a></li>
+  <li><span class="len">1:28</span><a href="https://www.youtube.com/watch?v=JbLEpRy_vTk&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Print all Fibonacci Numbers till N - Question | Java Foundation Course | Lecture 14</a></li>
+  <li><span class="len">8:31</span><a href="https://www.youtube.com/watch?v=P07sxSfcF40&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Print all Fibonacci Numbers till N - Solution | Java Foundation Course | Lecture 15</a></li>
+</ul>
+<!--/videos-->
+</section>
+
+<!-- ================================================================ intro -->
+<section class="lesson" id="intro" data-id="d01-intro" data-title="Course kaise chalega">
+  <div class="sec-head"><span class="kind lesson">Lesson</span><h2>Yeh course kaise chalega</h2></div>
+
+  <p>DSA ka matlab hai <b>Data Structures and Algorithms</b>. Data structure batata hai ki data ko <i>kaise rakhna</i> hai. Algorithm batata hai ki us data par <i>kaam kaise karna</i> hai. Interview mein yahi poocha jaata hai.</p>
+
+  <p>Level 1 mein yeh sab aayega: basics, recursion, sorting, dynamic programming, stack, queue, linked list, trees, hashmap, heap aur graphs. Kul 45 din.</p>
+
+  <h3>Har sawaal ka ek hi tareeka</h3>
+  <ol>
+    <li><b>Sawaal padho</b> aur sample input / output ko haath se samjho.</li>
+    <li><b>Khud try karo.</b> Kam se kam 10 se 15 minute. Galat hona theek hai. Bina koshish ke solution dekhna sabse badi galti hai.</li>
+    <li><b>Hint kholo</b>, phir bhi atke toh.</li>
+    <li><b>Animation chalao.</b> Dekho ki har line par variables kaise badalte hain. Isko <b>dry run</b> kehte hain.</li>
+    <li><b>Code khud type karo.</b> Copy-paste se haath nahi chalta.</li>
+    <li><b>Complexity bolo:</b> kitna time, kitni memory, aur kyun.</li>
+  </ol>
+
+  <h3>Code kaise chalana hai</h3>
+  <p>Tumhare paas <code>g++</code> (MinGW) hai. Har program ek <code>.cpp</code> file hai. Yeh do command kaafi hain:</p>
+<pre class="snip"><code class="language-bash">g++ -std=c++14 -Wall -Wextra hello.cpp -o hello
+./hello          # cmd mein: hello.exe     PowerShell mein: .\hello.exe</code></pre>
+  <ul>
+    <li><code>g++</code> compiler hai. Yeh tumhara C++ code machine ki bhasha mein badalta hai.</li>
+    <li><code>-std=c++14</code> batata hai ki C++ ka kaunsa version use karna hai. Is course ka saara code C++14 mein hai.</li>
+    <li><code>-Wall -Wextra</code> warnings chalu karta hai. Warning ko halke mein mat lo, aksar wahi bug hota hai.</li>
+    <li><code>-o hello</code> output file ka naam hai.</li>
+  </ul>
+  <p>Is page ka saara code repo ke <code>code/day01/</code> folder mein bhi rakha hai.</p>
+
+  <div class="callout">
+    <p><b>Tum pehle se C/C++ jaante ho?</b> Toh aaj ke lessons tez padh lo, par paanchon sawaal khud zaroor likho. Prime wala <code>div * div &lt;= n</code> aur Fibonacci wala "do dabbe khiskana" aage baar baar kaam aayega.</p>
+  </div>
+</section>
+
+<!-- ================================================================ output -->
+<section class="lesson" id="output" data-id="d01-output" data-title="Screen par print karna">
+  <div class="sec-head"><span class="kind lesson">Lesson</span><h2>Screen par print karna: <code>cout</code></h2></div>
+
+  <p>Program ka sabse pehla kaam hai kuch dikhana. C++ mein iske liye <code>cout</code> hai. Isko "see-out" bolte hain. Socho ki <code>cout</code> ek pipe hai jo seedha screen tak jaata hai. <code>&lt;&lt;</code> se hum us pipe mein cheezein daalte hain.</p>
+
+  <div class="vz" data-viz="d01-hello"></div>
+
+<!--code:hello-->
+<div class="file">code/day01/hello.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-hello">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    cout &lt;&lt; "Hello World" &lt;&lt; endl;
+    cout &lt;&lt; "DSA seekhna shuru!" &lt;&lt; "\n";
+    cout &lt;&lt; 10 + 20 &lt;&lt; "\n";
+    return 0;
+}</code></pre>
+<!--/code-->
+
+  <h3>Har line ka matlab</h3>
+  <div class="tscroll"><table class="t">
+    <tr><th>Line</th><th>Kya karti hai</th></tr>
+    <tr><td><code>#include &lt;iostream&gt;</code></td><td><code>cout</code> aur <code>cin</code> is file mein rehte hain. Iske bina compiler ko pata hi nahi ki <code>cout</code> kya hai.</td></tr>
+    <tr><td><code>using namespace std;</code></td><td><code>cout</code> ka poora naam <code>std::cout</code> hai. Yeh line likhne se hum baar baar <code>std::</code> likhne se bach jaate hain. Chhote programs aur contests mein yeh aam hai.</td></tr>
+    <tr><td><code>int main() { ... }</code></td><td>Program yahin se shuru hota hai. Har program mein ek hi <code>main</code> hota hai.</td></tr>
+    <tr><td><code>cout &lt;&lt; "..."</code></td><td>Double quotes ke andar jo likha hai, waisa ka waisa print hota hai.</td></tr>
+    <tr><td><code>cout &lt;&lt; 10 + 20</code></td><td>Quotes nahi hain, toh pehle hisaab hota hai, phir jawaab (30) print hota hai.</td></tr>
+    <tr><td><code>return 0;</code></td><td>Operating system ko batata hai ki sab theek raha.</td></tr>
+  </table></div>
+
+  <h3><code>endl</code> ya <code>"\n"</code>?</h3>
+  <p>Dono nayi line dete hain. Fark yeh hai ki <code>endl</code> nayi line ke saath output ko turant screen par dhakel deta hai (isko <b>flush</b> kehte hain). Flush dheema hota hai. Jab hazaaron lines print karni hon, <code>endl</code> program ko kaafi slow kar deta hai.</p>
+  <div class="callout ok"><p><b>Niyam:</b> is course mein hum <code>"\n"</code> use karenge. <code>endl</code> tabhi, jab output turant dikhna zaroori ho.</p></div>
+
+  <h3>Aam galtiyan</h3>
+  <ul>
+    <li>Line ke end mein <code>;</code> bhoolna. Compiler agli line par error dikhata hai, isliye upar wali line dekho.</li>
+    <li><code>cout &gt;&gt;</code> likh dena. Yaad rakho: <code>cout</code> ke saath teer screen ki taraf, yaani <code>&lt;&lt;</code>.</li>
+    <li>Text ke liye single quotes lagana. <code>'A'</code> ek character hai, <code>"A"</code> text hai.</li>
+  </ul>
+</section>
+
+<!-- ================================================================ print Z -->
+<section class="problem" id="print-z" data-id="d01-print-z" data-title="Print Z">
+  <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Print Z</h2></div>
+
+  <p>Screen par stars (<code>*</code>) se English ka letter <b>Z</b> banao. Z paanch line ka hona chahiye aur paanch star chauda. Koi input nahi hai.</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>(koi input nahi)</pre></div>
+    <div><h4>Output</h4><pre>*****
+   *
+  *
+ *
+*****</pre></div>
+  </div>
+
+  <div class="callout try"><p><b>Pehle khud try karo (5 minute).</b> Sirf <code>cout</code> chahiye. Output ko dhyan se dekho: har line mein star se pehle kitne spaces hain?</p></div>
+
+  <details><summary>Hint 1</summary><div class="body"><p>Paanch line hain, toh paanch <code>cout</code>. Pehli aur aakhri line mein sirf stars hain.</p></div></details>
+  <details><summary>Hint 2</summary><div class="body"><p>Beech ki teen lines mein ek hi star hai. Usse pehle 3, phir 2, phir 1 space hai. Space ko quotes ke andar likho.</p></div></details>
+
+  <details class="solution"><summary>Solution dekho (pehle khud try kar liya?)</summary><div class="body">
+    <h3>Soch</h3>
+    <p>Screen ko dabbon ki ek jaali samjho. Har dabbe mein ek character aata hai. Space bhi ek character hai, bas dikhta nahi. Z ki tirchhi lakeer banane ke liye star ko har line mein ek dabba baayein khiskana hai. Iske liye har line mein ek space kam karte hain: 3, 2, 1.</p>
+
+    <div class="vz" data-viz="d01-print-z"></div>
+
+<!--code:print-z-->
+<div class="file">code/day01/print-z.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-print-z">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    cout &lt;&lt; "*****" &lt;&lt; "\n";
+    cout &lt;&lt; "   *" &lt;&lt; "\n";
+    cout &lt;&lt; "  *" &lt;&lt; "\n";
+    cout &lt;&lt; " *" &lt;&lt; "\n";
+    cout &lt;&lt; "*****" &lt;&lt; "\n";
+    return 0;
+}</code></pre>
+<!--/code-->
+
+    <h3>Dhyan dene wali baat</h3>
+    <ul>
+      <li>Star ke <b>baad</b> spaces print karne ki zaroorat nahi. Line wahin khatam ho jaati hai.</li>
+      <li>Online judge output ko character se character milata hai. Ek space zyada ya kam, aur jawaab galat.</li>
+    </ul>
+
+    <h3>Complexity</h3>
+    <p>Time O(1), space O(1). Kaam fixed hai, input par depend nahi karta. (O notation Day 14 mein poori tarah aayega. Abhi itna samjho: O(1) matlab "hamesha utna hi kaam".)</p>
+
+    <p><b>Aage ka ishaara:</b> yahan humne har line haath se likhi. Day 3 mein yahi kaam loops se karenge, taaki 5 ki jagah 500 line ka Z bhi ban sake.</p>
+  </div></details>
+</section>
+
+<!-- ================================================================ variables -->
+<section class="lesson" id="variables" data-id="d01-variables" data-title="Variables">
+  <div class="sec-head"><span class="kind lesson">Lesson</span><h2>Variables: memory ke dabbe</h2></div>
+
+  <p>Program ko cheezein yaad rakhni padti hain: marks, naam, ginti. Iske liye <b>variable</b> hota hai. Variable memory mein ek dabba hai jiska ek <b>naam</b> hai, ek <b>type</b> hai, aur jisme ek <b>value</b> rakhi hai.</p>
+
+<pre class="snip"><code class="language-cpp">int age = 21;
+//  │    └── value
+//  └── naam
+// int = type: is dabbe mein sirf poore numbers aayenge</code></pre>
+
+  <p>C++ mein type batana zaroori hai. Type se compiler ko pata chalta hai ki dabba kitna bada banana hai aur usme kya rakha ja sakta hai.</p>
+
+  <div class="tscroll"><table class="t">
+    <tr><th>Type</th><th>Kya rakhta hai</th><th>Size (aam taur par)</th><th>Example</th></tr>
+    <tr><td><code>int</code></td><td>Poora number, lagbhag −2.1 billion se +2.1 billion</td><td>4 bytes</td><td><code>int age = 21;</code></td></tr>
+    <tr><td><code>long long</code></td><td>Bahut bada poora number, lagbhag ±9 × 10<sup>18</sup></td><td>8 bytes</td><td><code>long long pop = 8000000000LL;</code></td></tr>
+    <tr><td><code>double</code></td><td>Point wala number</td><td>8 bytes</td><td><code>double price = 99.5;</code></td></tr>
+    <tr><td><code>char</code></td><td>Ek character</td><td>1 byte</td><td><code>char grade = 'A';</code></td></tr>
+    <tr><td><code>bool</code></td><td><code>true</code> ya <code>false</code></td><td>1 byte</td><td><code>bool passed = true;</code></td></tr>
+    <tr><td><code>string</code></td><td>Text (<code>#include &lt;string&gt;</code> chahiye)</td><td>badalta rehta hai</td><td><code>string name = "Riya";</code></td></tr>
+  </table></div>
+
+  <div class="vz" data-viz="d01-variables"></div>
+
+<!--code:variables-->
+<div class="file">code/day01/variables.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-variables">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    int age = 21;
+    age = age + 1;
+    double price = 99.5;
+    char grade = 'A';
+    bool passed = true;
+    string name = "Riya";
+    int big = 2000000000;
+    long long sum = (long long)big + big;
+    cout &lt;&lt; name &lt;&lt; " " &lt;&lt; age &lt;&lt; " " &lt;&lt; price &lt;&lt; " " &lt;&lt; grade &lt;&lt; " " &lt;&lt; passed &lt;&lt; "\n";
+    cout &lt;&lt; sum &lt;&lt; "\n";
+    return 0;
+}</code></pre>
+<!--/code-->
+
+  <h3>Teen baatein jo pakki yaad rakhni hain</h3>
+  <ol>
+    <li><b><code>=</code> ka matlab "barabar" nahi hai.</b> Iska matlab hai "right side ka hisaab karo aur left wale dabbe mein rakh do". Isiliye <code>age = age + 1</code> galat nahi hai: pehle <code>age + 1</code> nikla (22), phir woh <code>age</code> mein gaya.</li>
+    <li><b>Bina value diye bana <code>int</code> khaali nahi hota.</b> <code>int x;</code> likhne par <code>x</code> mein memory ka purana kachra hota hai. Use padhne se pehle hamesha value do.</li>
+    <li><b><code>int</code> ki ek hadd hai.</b> Sabse badi value 2,147,483,647 hai. Usse aage gaye toh number bigad jaata hai. Isko <b>overflow</b> kehte hain.</li>
+  </ol>
+
+  <div class="callout warn">
+    <p><b>Overflow DSA ka sabse aam chhupa hua bug hai.</b> Program mein <code>big + big</code> ko dekho. Dono <code>int</code> hain, toh jod bhi <code>int</code> mein hoga aur 4 billion usme nahi aata. Isiliye humne likha <code>(long long)big + big</code>: pehle ek ko <code>long long</code> banaya, phir joda.</p>
+    <p>Yeh galat hai: <code>long long sum = big + big;</code>. Yahan jod pehle <code>int</code> mein ho chuka hota hai, bigadne ke baad <code>long long</code> mein jaata hai.</p>
+    <p><b>Niyam:</b> jab bhi jawaab 2 × 10<sup>9</sup> ke paas ya usse bada ho sakta ho (bade numbers ka sum, product, factorial), <code>long long</code> lo.</p>
+  </div>
+
+  <h3>Integer division</h3>
+  <p>Do <code>int</code> ko divide karne par point ke baad wala hissa kat jaata hai. <code>7 / 2</code> ka jawaab <code>3</code> hai, 3.5 nahi. Bacha hua hissa <code>%</code> (modulo) se milta hai: <code>7 % 2</code> ka jawaab <code>1</code> hai. Yeh dono operator aaj prime mein aur kal digits wale sawaalon mein bahut kaam aayenge.</p>
+</section>
+
+<!-- ================================================================ conditionals -->
+<section class="lesson" id="conditionals" data-id="d01-conditionals" data-title="if / else if / else">
+  <div class="sec-head"><span class="kind lesson">Lesson</span><h2>Faisla lena: <code>if</code>, <code>else if</code>, <code>else</code></h2></div>
+
+  <p>Ab tak program seedha upar se neeche chalta tha. Par asli program ko faisle lene padte hain: "agar marks 90 se zyada hain toh yeh karo, warna woh karo". Iske liye <code>if</code> hai.</p>
+
+  <p><code>if</code> ke bracket mein ek <b>condition</b> hoti hai. Condition ka jawaab sirf <code>true</code> ya <code>false</code> hota hai. True hua toh block chalta hai, false hua toh chhoot jaata hai.</p>
+
+  <div class="tscroll"><table class="t">
+    <tr><th>Operator</th><th>Matlab</th><th>Example (n = 7)</th></tr>
+    <tr><td><code>==</code></td><td>barabar hai?</td><td><code>n == 7</code> → true</td></tr>
+    <tr><td><code>!=</code></td><td>barabar nahi hai?</td><td><code>n != 7</code> → false</td></tr>
+    <tr><td><code>&gt;</code> <code>&lt;</code></td><td>bada / chhota</td><td><code>n &gt; 10</code> → false</td></tr>
+    <tr><td><code>&gt;=</code> <code>&lt;=</code></td><td>bada ya barabar / chhota ya barabar</td><td><code>n &lt;= 7</code> → true</td></tr>
+    <tr><td><code>&amp;&amp;</code></td><td>AND: dono sach hon</td><td><code>n &gt; 0 &amp;&amp; n &lt; 5</code> → false</td></tr>
+    <tr><td><code>||</code></td><td>OR: koi ek sach ho</td><td><code>n &lt; 0 || n &gt; 5</code> → true</td></tr>
+    <tr><td><code>!</code></td><td>NOT: ulta kar do</td><td><code>!(n &gt; 5)</code> → false</td></tr>
+  </table></div>
+
+  <p>Neeche wala program ek number padhta hai aur batata hai ki woh positive hai, negative hai ya zero. Alag alag <code>n</code> daal kar dekho ki kaunsa raasta chalta hai. Try karo: <code>7</code>, <code>-3</code>, <code>0</code>.</p>
+
+  <div class="vz" data-viz="d01-if-else"></div>
+
+<!--code:if-else-->
+<div class="file">code/day01/if-else.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-if-else">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+
+    if (n &gt; 0) {
+        cout &lt;&lt; "positive" &lt;&lt; "\n";
+    } else if (n &lt; 0) {
+        cout &lt;&lt; "negative" &lt;&lt; "\n";
+    } else {
+        cout &lt;&lt; "zero" &lt;&lt; "\n";
+    }
+    return 0;
+}</code></pre>
+<!--/code-->
+
+  <h3>Ladder ka niyam</h3>
+  <ul>
+    <li>Conditions <b>upar se neeche</b> check hoti hain.</li>
+    <li>Jo <b>pehli</b> condition true nikalti hai, sirf uska block chalta hai. Uske baad poori ladder chhod di jaati hai.</li>
+    <li><code>else</code> koi sawaal nahi poochta. Woh tab chalta hai jab upar sab false nikle.</li>
+    <li><code>else if</code> aur <code>else</code> dono optional hain.</li>
+  </ul>
+
+  <div class="callout warn">
+    <p><b>Sabse mashhoor galti:</b> <code>if (n = 0)</code>. Ek <code>=</code> value <i>rakhta</i> hai, compare nahi karta. Yeh line <code>n</code> ko 0 bana degi aur condition hamesha false rahegi. Compare ke liye hamesha <code>==</code>. Achhi baat yeh hai ki <code>-Wall</code> is par warning deta hai.</p>
+  </div>
+</section>
+
+<!-- ================================================================ grading -->
+<section class="problem" id="grading" data-id="d01-grading" data-title="Grading System">
+  <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Grading System</h2></div>
+
+  <p>Ek student ke <code>marks</code> diye hain (0 se 100). Neeche ke niyam se uska result print karo:</p>
+  <div class="tscroll"><table class="t">
+    <tr><th>Marks</th><th>Print karo</th></tr>
+    <tr><td>90 se zyada</td><td><code>excellent</code></td></tr>
+    <tr><td>80 se zyada, 90 tak</td><td><code>good</code></td></tr>
+    <tr><td>70 se zyada, 80 tak</td><td><code>fair</code></td></tr>
+    <tr><td>60 se zyada, 70 tak</td><td><code>meets expectations</code></td></tr>
+    <tr><td>60 ya usse kam</td><td><code>below par</code></td></tr>
+  </table></div>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>78</pre></div>
+    <div><h4>Output</h4><pre>fair</pre></div>
+  </div>
+
+  <div class="callout try"><p><b>Pehle khud try karo (10 minute).</b> Likhne ke baad in teen inputs par zaroor chalao: <code>90</code>, <code>91</code>, <code>60</code>. Kinaare wali values par hi galti pakdi jaati hai.</p></div>
+
+  <details><summary>Hint 1</summary><div class="body"><p>Yeh ek <code>if / else if / else</code> ladder hai. Sabse badi shart sabse upar rakho.</p></div></details>
+  <details><summary>Hint 2</summary><div class="body"><p>"80 se zyada, 90 tak" ke liye <code>marks &gt; 80 &amp;&amp; marks &lt;= 90</code> likhne ki zaroorat nahi. Agar program doosri condition tak pahuncha hai, toh pehli condition false thi. Matlab marks 90 ya usse kam hain, yeh pehle se pata hai.</p></div></details>
+
+  <details class="solution"><summary>Solution dekho (pehle khud try kar liya?)</summary><div class="body">
+    <h3>Soch</h3>
+    <p>Number line par chaar deewarein socho: 90, 80, 70, 60. Hum sabse oonchi deewar se poochna shuru karte hain: "kya marks isse upar hain?" Jahan pehli baar "haan" milta hai, wahi grade hai. Har "nahi" humein ek nayi jaankari deta hai: marks us deewar ke neeche hain. Isiliye agli condition mein upper limit dobara likhni nahi padti.</p>
+
+    <div class="vz" data-viz="d01-grading"></div>
+
+<!--code:grading-->
+<div class="file">code/day01/grading.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-grading">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int marks;
+    cin &gt;&gt; marks;
+
+    if (marks &gt; 90) {
+        cout &lt;&lt; "excellent" &lt;&lt; "\n";
+    } else if (marks &gt; 80) {
+        cout &lt;&lt; "good" &lt;&lt; "\n";
+    } else if (marks &gt; 70) {
+        cout &lt;&lt; "fair" &lt;&lt; "\n";
+    } else if (marks &gt; 60) {
+        cout &lt;&lt; "meets expectations" &lt;&lt; "\n";
+    } else {
+        cout &lt;&lt; "below par" &lt;&lt; "\n";
+    }
+    return 0;
+}</code></pre>
+<!--/code-->
+
+    <h3>Order kyun zaroori hai</h3>
+    <p>Maan lo humne ladder ulti likh di, yaani pehle <code>marks &gt; 60</code> poocha. Ab marks 95 hain. 95 &gt; 60 true hai, toh program <code>meets expectations</code> print karke ladder chhod dega. <code>excellent</code> tak kabhi pahunchega hi nahi. Ladder mein sabse <b>kadi</b> shart sabse upar aati hai.</p>
+
+    <h3>Aam galtiyan</h3>
+    <ul>
+      <li><code>&gt;</code> ki jagah <code>&gt;=</code> likh dena. Sawaal "90 se zyada" kehta hai, toh 90 par <code>good</code> aana chahiye, <code>excellent</code> nahi.</li>
+      <li>Paanch alag <code>if</code> likh dena (bina <code>else</code> ke). Tab 95 marks par chaar cheezein print ho jayengi, kyunki har <code>if</code> alag se check hota hai.</li>
+      <li>Output ki spelling ya capital letter mein fark. Judge ke liye <code>Fair</code> aur <code>fair</code> alag hain.</li>
+    </ul>
+
+    <h3>Complexity</h3>
+    <p>Time O(1), space O(1). Zyada se zyada chaar comparisons hote hain.</p>
+  </div></details>
+</section>
+
+<!-- ================================================================ loops -->
+<section class="lesson" id="loops" data-id="d01-loops" data-title="Loops">
+  <div class="sec-head"><span class="kind lesson">Lesson</span><h2>Kaam dohrana: <code>for</code> aur <code>while</code></h2></div>
+
+  <p>1 se 5 tak print karna ho toh paanch <code>cout</code> likh sakte hain. Par 1 se 1,00,000 tak? Aur agar ginti user bataye? Iske liye <b>loop</b> hai. Loop ek block ko tab tak dohrata hai jab tak condition true hai.</p>
+
+  <h3><code>for</code> loop ke teen hisse</h3>
+<pre class="snip"><code class="language-cpp">for (int i = 1;  i &lt;= n;  i++) {
+//   ───┬─────   ───┬───  ─┬─
+//      │           │      └── 3. update: har chakkar ke BAAD chalta hai
+//      │           └── 2. condition: har chakkar se PEHLE check hoti hai
+//      └── 1. shuruaat: sirf EK baar chalta hai
+    cout &lt;&lt; i &lt;&lt; " ";        // body
+}</code></pre>
+
+  <p>Chalne ka order hamesha yahi hota hai: <b>shuruaat → condition → body → update → condition → body → update → …</b> Jis pal condition false hui, loop khatam.</p>
+
+  <h3><code>while</code> loop</h3>
+  <p><code>while</code> mein sirf condition hoti hai. Shuruaat loop se pehle aur update body ke andar hume khud likhna padta hai. Kaam dono se ek jaisa hota hai.</p>
+
+  <p>Neeche ka program pehle <code>for</code> se 1 se n tak print karta hai, phir <code>while</code> se 1 se n tak ka jod nikalta hai. Table mein har chakkar dekho.</p>
+
+  <div class="vz" data-viz="d01-loops"></div>
+
+<!--code:loops-->
+<div class="file">code/day01/loops.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-loops">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+
+    for (int i = 1; i &lt;= n; i++) {
+        cout &lt;&lt; i &lt;&lt; " ";
+    }
+    cout &lt;&lt; "\n";
+
+    int sum = 0;
+    int k = 1;
+    while (k &lt;= n) {
+        sum = sum + k;
+        k++;
+    }
+    cout &lt;&lt; sum &lt;&lt; "\n";
+    return 0;
+}</code></pre>
+<!--/code-->
+
+  <h3>Kab kaunsa?</h3>
+  <ul>
+    <li><b><code>for</code></b>: jab pata ho ki kitni baar chalna hai. "1 se n tak", "array ke har element par".</li>
+    <li><b><code>while</code></b>: jab pata na ho, bas rukne ki shart pata ho. "jab tak number 0 na ho jaye". Kal ke digits wale saare sawaal aise hi hain.</li>
+  </ul>
+
+  <h3><code>break</code> aur <code>continue</code></h3>
+  <ul>
+    <li><code>break</code> loop ko turant tod deta hai. Aaj prime wale sawaal mein kaam aayega.</li>
+    <li><code>continue</code> is chakkar ka baaki hissa chhod kar seedha agle chakkar par jaata hai.</li>
+  </ul>
+
+  <div class="callout warn">
+    <p><b>Teen aam galtiyan:</b></p>
+    <ul>
+      <li><b>Infinite loop:</b> <code>while</code> mein <code>k++</code> bhool gaye toh condition kabhi false nahi hogi. Program atak jaye toh <kbd>Ctrl</kbd> + <kbd>C</kbd> dabao.</li>
+      <li><b>Off-by-one:</b> <code>i &lt; n</code> aur <code>i &lt;= n</code> mein ek chakkar ka fark hai. Hamesha chhote <code>n</code> (jaise 1 ya 2) par haath se gin kar dekho.</li>
+      <li><b><code>for (...);</code></b> ke baad galti se semicolon. Tab loop ki body khaali ho jaati hai aur neeche wala block sirf ek baar chalta hai.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================================================================ input -->
+<section class="lesson" id="input" data-id="d01-input" data-title="Input lena">
+  <div class="sec-head"><span class="kind lesson">Lesson</span><h2>User se input lena: <code>cin</code></h2></div>
+
+  <p><code>cout</code> screen ki taraf jaane wala pipe tha. <code>cin</code> ("see-in") keyboard se aane wala pipe hai. Teer ab ulta hai: <code>cin &gt;&gt; n;</code> matlab "keyboard se jo aaye, <code>n</code> mein daal do".</p>
+
+  <p>Samajhne wali baat yeh hai ki saara input ek lambi line (stream) ki tarah khada rehta hai. <code>cin &gt;&gt;</code> har baar us line se <b>agla tukda</b> uthata hai. Tukde space, tab ya Enter se alag hote hain. Isliye <code>12 30</code> ek line mein do ya do alag lines mein, <code>cin</code> ke liye dono ek jaise hain.</p>
+
+  <div class="vz" data-viz="d01-input"></div>
+
+<!--code:input-->
+<div class="file">code/day01/input.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-input">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    string name;
+    int a, b;
+    cin &gt;&gt; name;
+    cin &gt;&gt; a &gt;&gt; b;
+    cout &lt;&lt; "Hello " &lt;&lt; name &lt;&lt; "\n";
+    cout &lt;&lt; a &lt;&lt; " + " &lt;&lt; b &lt;&lt; " = " &lt;&lt; a + b &lt;&lt; "\n";
+    return 0;
+}</code></pre>
+<!--/code-->
+
+  <h3>Yaad rakhne wali baatein</h3>
+  <ul>
+    <li>Variable ka type decide karta hai ki tukda kaise padha jayega. <code>int</code> mein number, <code>string</code> mein word, <code>char</code> mein ek character.</li>
+    <li><code>cin &gt;&gt; name</code> sirf <b>ek word</b> padhta hai, space par ruk jaata hai. Poori line (spaces ke saath) padhne ke liye <code>getline(cin, name);</code> hota hai. Yeh Day 8 (strings) mein detail se aayega.</li>
+    <li>Online judge mein koi keyboard nahi hota. Judge ek file se input bhejta hai. Isliye <code>"Enter a number: "</code> jaisa kuch print <b>mat</b> karo. Woh bhi output mein gina jayega aur jawaab galat ho jayega.</li>
+  </ul>
+
+  <div class="callout">
+    <p><b>Fast input / output.</b> Jab input bahut bada ho (lakhon numbers), <code>main</code> ki pehli do lines yeh rakho:</p>
+<pre class="snip"><code class="language-cpp">ios::sync_with_stdio(false);
+cin.tie(nullptr);</code></pre>
+    <p>Isse <code>cin</code> aur <code>cout</code> kaafi tez ho jaate hain. Aaj ke sawaalon mein iski zaroorat nahi hai. Abhi bas yaad rakho ki yeh cheez hoti hai.</p>
+  </div>
+</section>
+
+<!-- ================================================================ is prime -->
+<section class="problem" id="is-prime" data-id="d01-is-prime" data-title="Is a Number Prime">
+  <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Is a Number Prime?</h2></div>
+
+  <p><b>Prime number</b> woh hota hai jo 1 se bada ho aur sirf 1 aur khud se poora kat-ta ho. Jaise 2, 3, 5, 7, 11, 13.</p>
+  <p>Pehle ek number <code>t</code> milega. Uske baad <code>t</code> numbers milenge. Har number ke liye ek line print karo: <code>prime</code> ya <code>not prime</code>.</p>
+  <p><b>Constraints:</b> 1 ≤ t ≤ 10,000 aur 2 ≤ n &lt; 10<sup>9</sup>.</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>3
+13
+49
+2</pre></div>
+    <div><h4>Output</h4><pre>prime
+not prime
+prime</pre></div>
+  </div>
+
+  <div class="callout try"><p><b>Pehle khud try karo (15 minute).</b> Pehle seedha tareeka likho jo sahi jawaab de. Phir constraints dekho: n lagbhag 1 billion tak ho sakta hai aur aise 10,000 numbers. Kya tumhara tareeka itna tez hai?</p></div>
+
+  <details><summary>Hint 1</summary><div class="body"><p><code>n % div == 0</code> ka matlab hai ki <code>div</code> ne <code>n</code> ko poora kaat diya. 2 se shuru karke har <code>div</code> try karo. Ek bhi mil gaya toh <code>n</code> prime nahi hai.</p></div></details>
+  <details><summary>Hint 2</summary><div class="body"><p>36 ke divisors jodiyon mein likho: 2 × 18, 3 × 12, 4 × 9, 6 × 6. Har jodi ka chhota number kahan tak jaata hai? Kya bade wale ko alag se check karna zaroori hai?</p></div></details>
+
+  <details class="solution"><summary>Solution dekho (pehle khud try kar liya?)</summary><div class="body">
+    <h3>Tareeka 1: seedha (aur dheema)</h3>
+    <p>2 se <code>n − 1</code> tak har number se bhaag dekar dekho. Koi bhi poora kaat de toh prime nahi.</p>
+<pre class="snip"><code class="language-cpp">bool isPrime = true;
+for (int div = 2; div &lt; n; div++) {
+    if (n % div == 0) {
+        isPrime = false;
+        break;
+    }
+}</code></pre>
+    <p>Yeh sahi hai, par dheema hai. Agar <code>n</code> = 999,999,937 hai (jo prime hai), toh loop lagbhag 1 billion baar chalega. Aur aise 10,000 numbers ho sakte hain. Yeh time limit mein kabhi nahi hoga.</p>
+
+    <h3>Tareeka 2: sirf √n tak</h3>
+    <p>Divisors hamesha <b>jodi</b> mein aate hain. Agar <code>a</code> ne <code>n</code> ko kaata, toh <code>n / a</code> bhi kaat-ta hai. 36 ko dekho:</p>
+    <div class="tscroll"><table class="t">
+      <tr><th>Chhota wala</th><th>Bada wala</th><th>Guna</th></tr>
+      <tr><td>2</td><td>18</td><td>36</td></tr>
+      <tr><td>3</td><td>12</td><td>36</td></tr>
+      <tr><td>4</td><td>9</td><td>36</td></tr>
+      <tr><td>6</td><td>6</td><td>36 ← yahan dono barabar: √36</td></tr>
+    </table></div>
+    <p>Har jodi mein chhota wala hamesha √n ya usse chhota hota hai. Kyun? Agar dono √n se bade hote, toh unka guna n se bada ho jaata. Yeh ho nahi sakta.</p>
+    <p>Iska matlab: <b>agar √n tak koi divisor nahi mila, toh aage bhi nahi milega.</b> Kyunki aage wale har divisor ka ek chhota saathi hota, jo hume pehle hi mil chuka hota.</p>
+
+    <div class="tscroll"><table class="t">
+      <tr><th>n</th><th>Tareeka 1 (n tak)</th><th>Tareeka 2 (√n tak)</th></tr>
+      <tr><td>101</td><td>99 checks</td><td>9 checks</td></tr>
+      <tr><td>1,000,003</td><td>lagbhag 10 lakh</td><td>999</td></tr>
+      <tr><td>999,999,937</td><td>lagbhag 100 crore</td><td>31,621</td></tr>
+    </table></div>
+
+    <h3><code>div * div &lt;= n</code> kyun, <code>sqrt</code> kyun nahi?</h3>
+    <p>"<code>div</code> √n tak jaye" aur "<code>div × div</code> n tak jaye" ek hi baat hai. Par doosre mein sirf poore numbers ka guna hai. <code>sqrt()</code> point wala number deta hai, jisme kabhi kabhi 6 ki jagah 5.9999999 aa sakta hai aur ek divisor chhoot sakta hai. Isliye hum <code>div * div &lt;= n</code> likhte hain.</p>
+
+    <h3>Flag pattern</h3>
+    <p>Hum ek <code>bool</code> rakhte hain: <code>isPrime</code>. Shuru mein maan lete hain ki number prime hai. Loop mein saboot dhoondhte hain ki yeh galat hai. Saboot (ek divisor) mila toh flag <code>false</code> karke <code>break</code>. Loop ke <b>baad</b> flag dekh kar print karte hain. Is pattern ko yaad rakho: "maan lo sach hai, galat saabit karne ki koshish karo".</p>
+
+    <div class="vz" data-viz="d01-is-prime"></div>
+
+<!--code:is-prime-->
+<div class="file">code/day01/is-prime.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-is-prime">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int t;
+    cin &gt;&gt; t;
+
+    for (int i = 0; i &lt; t; i++) {
+        int n;
+        cin &gt;&gt; n;
+
+        bool isPrime = n &gt;= 2;
+        for (int div = 2; div * div &lt;= n; div++) {
+            if (n % div == 0) {
+                isPrime = false;
+                break;
+            }
+        }
+
+        if (isPrime) {
+            cout &lt;&lt; "prime" &lt;&lt; "\n";
+        } else {
+            cout &lt;&lt; "not prime" &lt;&lt; "\n";
+        }
+    }
+    return 0;
+}</code></pre>
+<!--/code-->
+
+    <h3>Zaroori lines</h3>
+    <ul>
+      <li><b>Line 12:</b> <code>bool isPrime = n &gt;= 2;</code> Agar n 2 se chhota hai (0 ya 1) toh flag shuru se hi false. Constraints mein n ≥ 2 hai, par yeh ek line code ko har input ke liye sahi bana deti hai.</li>
+      <li><b>Line 13:</b> n = 2 aur n = 3 ke liye 2 × 2 = 4 pehle hi n se bada hai. Loop ek baar bhi nahi chalta aur flag true rehta hai. Sahi jawaab, bina kisi special case ke.</li>
+      <li><b>Line 16:</b> <code>break</code> ke bina bhi jawaab sahi aata, par loop bekaar mein chalta rehta.</li>
+      <li><b>Line 20:</b> print loop ke <b>bahar</b> hai. Loop ke andar print karoge toh har div par ek line chhap jayegi.</li>
+    </ul>
+
+    <h3>Complexity</h3>
+    <p><b>Time: O(√n)</b> har number ke liye, kyunki andar ka loop zyada se zyada √n baar chalta hai. <code>t</code> numbers ke liye O(t × √n). Sabse bure case mein 10,000 × 31,622 ≈ 32 crore chhote operations, jo time limit mein aa jaata hai.</p>
+    <p><b>Space: O(1)</b>. Sirf gine-chune variables hain, n kitna bhi bada ho.</p>
+
+    <h3>Aam galtiyan</h3>
+    <ul>
+      <li><code>div * div &lt; n</code> likhna (<code>&lt;=</code> ki jagah). Tab 49 prime nikal aayega, kyunki 7 × 7 = 49 check hi nahi hoga. Perfect squares par hamesha test karo.</li>
+      <li>Loop 1 se shuru karna. 1 har number ko kaat-ta hai, toh sab "not prime" ho jayenge.</li>
+      <li>Flag ko <code>t</code> wale loop ke bahar banana. Tab pichhle number ka <code>false</code> agle number mein chala jayega. Har number ke liye naya flag.</li>
+      <li><b>Overflow:</b> yahan n &lt; 10<sup>9</sup> hai, toh <code>div</code> zyada se zyada 31,623 tak jaata hai aur uska square <code>int</code> mein aa jaata hai. Agar n poore <code>int</code> range tak ho sakta, toh <code>div * div</code> overflow kar sakta tha. Tab <code>(long long)div * div &lt;= n</code> likhte hain.</li>
+    </ul>
+  </div></details>
+</section>
+
+<!-- ================================================================ primes till n -->
+<section class="problem" id="primes-range" data-id="d01-primes-range" data-title="Print All Primes till N">
+  <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Print All Primes till N</h2></div>
+
+  <p>Do numbers <code>low</code> aur <code>high</code> diye hain. <code>low</code> se <code>high</code> tak (dono shaamil) jitne prime numbers hain, sab print karo. Har prime nayi line mein.</p>
+  <p><b>Constraints:</b> 2 ≤ low &lt; high &lt; 10<sup>6</sup>.</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>6 24</pre></div>
+    <div><h4>Output</h4><pre>7
+11
+13
+17
+19
+23</pre></div>
+  </div>
+
+  <div class="callout try"><p><b>Pehle khud try karo (10 minute).</b> Pichhla sawaal tumhe ek number ka test karna sikha chuka hai. Ab bas woh test kai numbers par chalana hai.</p></div>
+
+  <details><summary>Hint 1</summary><div class="body"><p>Ek loop <code>n</code> ko <code>low</code> se <code>high</code> tak le jaye. Us loop ke andar pichhle sawaal ka poora prime test rakh do.</p></div></details>
+  <details><summary>Hint 2</summary><div class="body"><p>Dhyan do ki <code>isPrime</code> flag kahan ban raha hai. Use bahar wale loop ke <b>andar</b> banana hai, taaki har naye <code>n</code> ke liye woh phir se true ho.</p></div></details>
+
+  <details class="solution"><summary>Solution dekho (pehle khud try kar liya?)</summary><div class="body">
+    <h3>Soch: loop ke andar loop</h3>
+    <p>Isko <b>nested loop</b> kehte hain. Dono loops ka kaam alag hai, aur yeh fark saaf samajhna zaroori hai:</p>
+    <ul>
+      <li><b>Bahar ka loop</b> number <i>chunta</i> hai: 6, phir 7, phir 8 …</li>
+      <li><b>Andar ka loop</b> us ek number ka <i>test</i> karta hai.</li>
+    </ul>
+    <p>Bahar ke loop ke har ek chakkar mein andar ka loop poora shuru se chalta hai. Jab bhi nested loop likho, khud se poocho: "bahar wala kya chun raha hai, aur andar wala uske saath kya kar raha hai?"</p>
+
+    <div class="vz" data-viz="d01-primes-range"></div>
+
+<!--code:primes-till-n-->
+<div class="file">code/day01/primes-till-n.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-primes-till-n">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int low, high;
+    cin &gt;&gt; low &gt;&gt; high;
+
+    for (int n = low; n &lt;= high; n++) {
+        bool isPrime = n &gt;= 2;
+        for (int div = 2; div * div &lt;= n; div++) {
+            if (n % div == 0) {
+                isPrime = false;
+                break;
+            }
+        }
+
+        if (isPrime) {
+            cout &lt;&lt; n &lt;&lt; "\n";
+        }
+    }
+    return 0;
+}</code></pre>
+<!--/code-->
+
+    <h3>Zaroori lines</h3>
+    <ul>
+      <li><b>Line 9:</b> flag bahar wale loop ke andar ban raha hai. Har <code>n</code> ko apna naya flag milta hai.</li>
+      <li><b>Line 13:</b> <code>break</code> sirf <b>sabse andar wale</b> loop ko todta hai jisme woh likha hai. Bahar wala loop chalta rehta hai aur agla <code>n</code> uthata hai.</li>
+      <li><b>Line 17:</b> print andar wale loop ke baad, par bahar wale loop ke andar.</li>
+    </ul>
+
+    <h3>Complexity</h3>
+    <p><b>Time: O((high − low) × √high).</b> Bahar ka loop (high − low + 1) baar chalta hai. Har baar andar ka loop zyada se zyada √n baar. Sabse bure case mein 10<sup>6</sup> × 1000 = 10<sup>9</sup> lagta hai, par asal mein kaam kaafi kam hota hai. Aadhe numbers even hain aur pehle hi check (div = 2) par <code>break</code> ho jaate hain. Ek tihaai 3 par nikal jaate hain.</p>
+    <p><b>Space: O(1).</b></p>
+
+    <div class="callout">
+      <p><b>Kya isse tez tareeka hai?</b> Haan. Jab ek poori range ke primes chahiye hon, toh <b>Sieve of Eratosthenes</b> use hota hai. Woh har number ko alag se test nahi karta, balki primes ke multiples ko kaat-ta jaata hai. Uske liye array chahiye, jo Day 5 mein aayega. Aaj ke practice set ka aakhri sawaal isi ki taraf le jaata hai.</p>
+    </div>
+
+    <h3>Aam galtiyan</h3>
+    <ul>
+      <li><code>n &lt; high</code> likhna. Sawaal mein dono shaamil hain, toh <code>n &lt;= high</code>.</li>
+      <li>Dono loops mein ek hi variable naam use karna. Bahar <code>n</code>, andar <code>div</code>: naam alag rakho.</li>
+      <li><code>break</code> ke baad yeh sochna ki bahar wala loop bhi ruk gaya. Nahi rukta.</li>
+    </ul>
+  </div></details>
+</section>
+
+<!-- ================================================================ fibonacci -->
+<section class="problem" id="fibonacci" data-id="d01-fibonacci" data-title="Print Fibonacci Numbers till N">
+  <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Print Fibonacci Numbers till N</h2></div>
+
+  <p><b>Fibonacci series</b> 0 aur 1 se shuru hoti hai. Uske baad har number apne pichhle do numbers ka jod hota hai: 0, 1, 1, 2, 3, 5, 8, 13, …</p>
+  <p>Ek number <code>n</code> diya hai. Series ke pehle <code>n</code> numbers print karo, har number nayi line mein.</p>
+  <p><b>Constraints:</b> 1 ≤ n ≤ 40.</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>10</pre></div>
+    <div><h4>Output</h4><pre>0
+1
+1
+2
+3
+5
+8
+13
+21
+34</pre></div>
+  </div>
+
+  <div class="callout try"><p><b>Pehle khud try karo (15 minute).</b> Kaagaz par pehle 6 numbers likho. Har naya number banane ke liye tumhe kitne purane numbers yaad rakhne pade?</p></div>
+
+  <details><summary>Hint 1</summary><div class="body"><p>Agla number banane ke liye sirf pichhle <b>do</b> numbers chahiye. Poori series yaad rakhne ki zaroorat nahi. Do variable kaafi hain.</p></div></details>
+  <details><summary>Hint 2</summary><div class="body"><p>Do variable <code>a</code> aur <code>b</code> rakho. <code>a</code> print karo. Phir dono ko ek kadam aage khiskao: naya <code>a</code> = purana <code>b</code>, naya <code>b</code> = purana <code>a</code> + purana <code>b</code>. Dhyan rakho ki purani value mitne se pehle uska kaam ho jaye.</p></div></details>
+
+  <details class="solution"><summary>Solution dekho (pehle khud try kar liya?)</summary><div class="body">
+    <h3>Soch: do dabbon ki khidki</h3>
+    <p>Series par do dabbon ki ek khidki socho. <code>a</code> khidki ka pehla number hai, <code>b</code> doosra. Har chakkar mein hum <code>a</code> print karte hain aur khidki ko ek kadam daayein khiska dete hain.</p>
+<pre class="snip">0  1  1  2  3  5  8 ...
+a  b                      → print 0
+   a  b                   → print 1
+      a  b                → print 1
+         a  b             → print 2</pre>
+
+    <h3>Teesra variable <code>c</code> kyun?</h3>
+    <p>Khiskane ke liye do kaam karne hain: <code>a</code> ko <code>b</code> banana hai, aur <code>b</code> ko <code>a + b</code>. Problem yeh hai ki agar pehle <code>a = b</code> kar diya, toh purana <code>a</code> mit gaya. Ab <code>a + b</code> galat aayega. Isliye pehle jod nikaal kar ek alag dabbe <code>c</code> mein bacha lete hain. Phir aaram se khiskate hain.</p>
+    <p>Order yaad rakho: <b>pehle c banao, phir a khiskao, phir b.</b></p>
+
+    <div class="vz" data-viz="d01-fibonacci"></div>
+
+<!--code:fibonacci-->
+<div class="file">code/day01/fibonacci.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-fibonacci">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+
+    int a = 0;
+    int b = 1;
+    for (int i = 0; i &lt; n; i++) {
+        cout &lt;&lt; a &lt;&lt; "\n";
+        int c = a + b;
+        a = b;
+        b = c;
+    }
+    return 0;
+}</code></pre>
+<!--/code-->
+
+    <h3>Zaroori lines</h3>
+    <ul>
+      <li><b>Line 10:</b> loop theek <code>n</code> baar chalta hai (i = 0 se n − 1). Har chakkar mein ek number print hota hai.</li>
+      <li><b>Line 11:</b> print sabse pehle hai, khiskane se pehle. Isiliye series 0 se shuru hoti hai.</li>
+      <li><b>Lines 12 se 14:</b> yeh teen lines milkar ek "khisko" hain. Inka order badla toh series bigad jayegi.</li>
+    </ul>
+
+    <h3>Complexity</h3>
+    <p><b>Time: O(n).</b> Loop n baar chalta hai aur har baar fixed kaam hota hai.</p>
+    <p><b>Space: O(1).</b> Sirf teen variables, n kitna bhi ho.</p>
+
+    <h3>Aam galtiyan</h3>
+    <ul>
+      <li><code>a = b; b = a + b;</code> likhna (bina <code>c</code> ke). Ab <code>b = b + b</code> ho gaya. Output aayega 0, 1, 2, 4, 8 … jo Fibonacci nahi hai.</li>
+      <li>Loop <code>i &lt;= n</code> tak chalana. Tab n + 1 numbers print honge.</li>
+      <li><b>Overflow:</b> Fibonacci bahut tez badhti hai. Series ka 48th number (2,971,215,073) <code>int</code> mein nahi aata. Yahan n ≤ 40 hai toh <code>int</code> theek hai. Bade n ke liye <code>long long</code> lo (woh bhi 94th number par haar jaata hai).</li>
+    </ul>
+
+    <div class="callout">
+      <p><b>Yeh pattern aage kahan milega?</b> "Sirf pichhle do jawaab yaad rakho aur khidki khiskate jao" Dynamic Programming ka sabse pehla idea hai. Day 17 mein Climb Stairs bilkul isi code se solve hoga.</p>
+    </div>
+  </div></details>
+</section>
+
+<!-- ================================================================ java to c++ -->
+<section id="java-cpp" data-title="Java se C++">
+  <div class="sec-head"><h2>Video Java mein hai, yahan C++: aaj ka fark</h2></div>
+  <p>Agar tum saath mein video dekh rahe ho, toh yeh table Java ki line ko C++ mein badalne mein madad karegi. Logic dono mein ek hi hai.</p>
+  <div class="tscroll"><table class="t">
+    <tr><th>Kaam</th><th>Java (video mein)</th><th>C++ (is course mein)</th></tr>
+    <tr><td>Program ka dhaancha</td><td><code>public class Main { public static void main(String[] args) { } }</code></td><td><code>int main() { return 0; }</code></td></tr>
+    <tr><td>Print (bina nayi line)</td><td><code>System.out.print(x);</code></td><td><code>cout &lt;&lt; x;</code></td></tr>
+    <tr><td>Print (nayi line ke saath)</td><td><code>System.out.println(x);</code></td><td><code>cout &lt;&lt; x &lt;&lt; "\n";</code></td></tr>
+    <tr><td>Input</td><td><code>Scanner scn = new Scanner(System.in); int n = scn.nextInt();</code></td><td><code>int n; cin &gt;&gt; n;</code></td></tr>
+    <tr><td>True / false type</td><td><code>boolean</code></td><td><code>bool</code></td></tr>
+    <tr><td>Bada integer</td><td><code>long</code> (8 bytes)</td><td><code>long long</code> (8 bytes)</td></tr>
+    <tr><td>Text</td><td><code>String</code></td><td><code>string</code> (<code>#include &lt;string&gt;</code>)</td></tr>
+    <tr><td>Bina value ka local variable</td><td>Compiler use karne hi nahi deta</td><td>Kachra value hoti hai. Khud dhyan rakhna padta hai.</td></tr>
+    <tr><td><code>int</code> overflow</td><td>Chupchaap ghoom kar negative ho jaata hai</td><td>Undefined behaviour: kuch bhi ho sakta hai. Hone hi mat do.</td></tr>
+  </table></div>
+</section>
+
+<!-- ================================================================ practice -->
+<section id="practice" data-id="d01-practice" data-title="Practice set">
+  <div class="sec-head"><span class="kind problem">Practice</span><h2>Practice set: ab bina sahare ke</h2></div>
+  <p>Yeh sawaal is page par solve nahi kiye gaye hain. Inhe khud lagao. Order aasaan se mushkil hai. Kam se kam pehle chaar aaj hi karo.</p>
+  <p>LeetCode par <code>main</code> nahi likhna hota. Wahan ek function diya hota hai jisme input parameter mein aata hai aur jawaab <code>return</code> karna hota hai. Logic wahi rehta hai jo aaj seekha.</p>
+
+  <div class="tscroll"><table class="t">
+    <tr><th>#</th><th>Sawaal</th><th>Kya practice hoga</th><th>Target</th></tr>
+    <tr><td>1</td><td><a href="https://leetcode.com/problems/fizz-buzz/" rel="noopener">LeetCode 412. Fizz Buzz</a></td><td>Loop + if-else ladder, ladder ka order</td><td>O(n)</td></tr>
+    <tr><td>2</td><td><a href="https://leetcode.com/problems/number-of-steps-to-reduce-a-number-to-zero/" rel="noopener">LeetCode 1342. Number of Steps to Reduce a Number to Zero</a></td><td><code>while</code> loop, <code>%</code> aur <code>/</code></td><td>O(log n)</td></tr>
+    <tr><td>3</td><td><a href="https://leetcode.com/problems/fibonacci-number/" rel="noopener">LeetCode 509. Fibonacci Number</a></td><td>Do dabbe khiskana, par ab sirf n-th number return karna hai</td><td>O(n) time, O(1) space</td></tr>
+    <tr><td>4</td><td><a href="https://leetcode.com/problems/power-of-two/" rel="noopener">LeetCode 231. Power of Two</a></td><td>Loop mein baar baar divide karna, kinaare ke cases (0, negative)</td><td>O(log n)</td></tr>
+    <tr><td>5</td><td>Khud banao: <b>n ke saare divisors</b> badhte order mein print karo (jaise 36 → 1 2 3 4 6 9 12 18 36)</td><td>√n wali jodi ka idea, perfect square ka dhyan</td><td>O(√n)</td></tr>
+    <tr><td>6</td><td><a href="https://leetcode.com/problems/count-primes/" rel="noopener">LeetCode 204. Count Primes</a> (mushkil)</td><td>Aaj ka tareeka yahan time limit paar kar dega. Socho kyun. Poora solution Day 5 ke baad banega.</td><td>O(n log log n)</td></tr>
+  </table></div>
+
+  <details><summary>Sawaal 1 ka hint</summary><div class="body"><p>15 ka multiple 3 ka bhi hai aur 5 ka bhi. Agar pehle "3 ka multiple?" pooch liya toh 15 par galat jawaab aayega. Grading System yaad karo: sabse kadi shart sabse upar.</p></div></details>
+  <details><summary>Sawaal 2 ka hint</summary><div class="body"><p><code>while (n != 0)</code>. Andar: even hai toh <code>n = n / 2</code>, warna <code>n = n - 1</code>. Har baar ek counter badhao.</p></div></details>
+  <details><summary>Sawaal 3 ka hint</summary><div class="body"><p>Aaj wala hi loop n baar chalao, par print mat karo. Loop ke baad <code>a</code> mein n-th Fibonacci number hoga. Kaagaz par n = 0, 1, 2 ke liye check karo.</p></div></details>
+  <details><summary>Sawaal 4 ka hint</summary><div class="body"><p>Jab tak n even hai, 2 se divide karte jao. End mein 1 bacha toh power of two hai. n ≤ 0 ke liye seedha false.</p></div></details>
+  <details><summary>Sawaal 5 ka hint</summary><div class="body"><p>Pehla loop: div = 1 se √n tak, jo kaate use print karo (yeh chhote wale hain). Doosra loop: div ko √n se wapas 1 tak lao aur <code>n / div</code> print karo (yeh bade wale hain). Agar <code>div * div == n</code> ho toh use do baar mat chhapo.</p></div></details>
+  <details><summary>Sawaal 6 ka hint</summary><div class="body"><p>n = 5,000,000 tak ho sakta hai. Har number par √n ka test bahut zyada kaam hai. Ulta socho: 2 prime hai, toh 4, 6, 8 … sab kaat do. 3 prime hai, toh 6, 9, 12 … kaat do. Jo bach gaye woh prime hain. Iske liye har number ka ek true / false dabba chahiye, yaani array.</p></div></details>
+</section>
+
+<!-- ================================================================ quiz -->
+<section id="quiz" data-id="d01-quiz" data-title="Quiz">
+  <div class="sec-head"><span class="kind lesson">Quiz</span><h2>Quiz: 5 sawaal, bina code dekhe</h2></div>
+  <p>Pehle jawaab zor se bolo ya likho. Phir kholo.</p>
+
+  <details><summary>1. Prime test mein <code>div * div &lt;= n</code> kyun kaafi hai? <code>div &lt; n</code> tak jaana kyun zaroori nahi?</summary><div class="body">
+    <p>Kyunki divisors jodi mein aate hain aur har jodi ka chhota number √n ya usse chhota hota hai. Agar √n tak koi nahi mila, toh aage wala koi divisor ho hi nahi sakta, warna uska chhota saathi pehle mil chuka hota. Isse kaam n se ghat kar √n reh jaata hai.</p>
+  </div></details>
+
+  <details><summary>2. Grading System mein ladder ulti likh di: sabse pehle <code>marks &gt; 60</code>. 95 marks par kya print hoga, aur kyun?</summary><div class="body">
+    <p><code>meets expectations</code>. Ladder mein pehli true condition ka block chalta hai aur baaki chhoot jaate hain. 95 &gt; 60 pehle hi true ho gaya, toh <code>marks &gt; 90</code> tak program pahunchta hi nahi.</p>
+  </div></details>
+
+  <details><summary>3. <code>int big = 2000000000; long long s = big + big;</code> Isme kya galat hai?</summary><div class="body">
+    <p>Right side mein dono <code>int</code> hain, toh jod <code>int</code> mein hota hai aur overflow ho jaata hai. Bigdi hui value uske <b>baad</b> <code>long long</code> mein jaati hai. Sahi tareeka: <code>(long long)big + big</code>, taaki jod hi <code>long long</code> mein ho.</p>
+  </div></details>
+
+  <details><summary>4. Fibonacci mein agar <code>c</code> hata kar <code>a = b; b = a + b;</code> likh dein, toh n = 5 par kya print hoga?</summary><div class="body">
+    <p>0, 1, 2, 4, 8. Pehli line ke baad <code>a</code> aur <code>b</code> barabar ho jaate hain, toh doosri line asal mein <code>b = b + b</code> ban jaati hai. Purana <code>a</code> mit chuka tha. Isiliye pehle jod ko <code>c</code> mein bachate hain.</p>
+  </div></details>
+
+  <details><summary>5. Primes till N mein <code>bool isPrime</code> ko bahar wale loop se bhi bahar bana diya. Kya bigdega?</summary><div class="body">
+    <p>Flag sirf ek baar true banega. Jaise hi pehla non-prime mila, woh false ho jayega aur phir kabhi true nahi hoga. Uske baad ka koi prime print nahi hoga. Flag har naye number ke liye dobara set hona chahiye, isliye woh bahar wale loop ke andar banta hai.</p>
+  </div></details>
+</section>
+
+<!-- ================================================================ summary -->
+<section id="summary" data-title="Summary">
+  <div class="sec-head"><h2>Aaj kya seekha</h2></div>
+  <p>Aaj chaar buniyaadi cheezein aayi: <code>cout</code> / <code>cin</code> se baat karna, variables mein value rakhna, <code>if-else</code> se faisla lena, aur loops se dohrana. In par teen patterns bane jo aage baar baar milenge.</p>
+
+  <div class="tscroll"><table class="t">
+    <tr><th>Pattern</th><th>Kab use karna hai</th><th>Aaj kahan aaya</th></tr>
+    <tr><td><b>Kadi shart pehle</b> (ladder ka order)</td><td>Jab ranges ya cases ek doosre ke andar aate hon</td><td>Grading System</td></tr>
+    <tr><td><b>Flag + break</b> ("maan lo sach hai, galat saabit karo")</td><td>Jab ek bhi ulta example mil jaye toh jawaab tay ho jaye</td><td>Is Prime</td></tr>
+    <tr><td><b>√n tak check</b> (<code>div * div &lt;= n</code>)</td><td>Divisors, factors, prime wale sawaal</td><td>Is Prime, Primes till N</td></tr>
+    <tr><td><b>Nested loop:</b> bahar chunta hai, andar test karta hai</td><td>Jab har item par ek poora chhota kaam karna ho</td><td>Primes till N</td></tr>
+    <tr><td><b>Khidki khiskana</b> (a, b, c)</td><td>Jab agla jawaab sirf pichhle kuch jawaabon se banta ho</td><td>Fibonacci</td></tr>
+    <tr><td><b>Overflow ka dhyan</b> (<code>long long</code>)</td><td>Jab sum, product ya series 2 × 10<sup>9</sup> ke paas ja sakti ho</td><td>Variables, Fibonacci</td></tr>
+  </table></div>
+
+  <div class="callout ok"><p><b>Kal (Day 2):</b> digits ke saath khel. Number ko <code>% 10</code> aur <code>/ 10</code> se todna, ulta karna, ghumana, aur GCD, LCM, prime factorization. Aaj ka <code>while</code> loop aur <code>%</code> kal ke har sawaal mein lagega.</p></div>
+</section>
+
+<nav class="daynav" aria-label="Din badlo">
+  <a href="../index.html" aria-disabled="true">← Pichhla din</a>
+  <a href="../index.html">Home</a>
+  <a href="../index.html" aria-disabled="true">Day 02 (jald aa raha hai) →</a>
+</nav>
+
+</main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="../assets/viz.js"></script>
+<script src="day01.viz.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
