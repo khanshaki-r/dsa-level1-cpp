@@ -1,0 +1,1174 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 04: Functions aur Number System — DSA Level 1 in C++</title>
+<script>try{var t=localStorage.getItem('dsa1.theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <a class="brand" href="../index.html">DSA Level 1 <b>in C++</b></a>
+  <span class="pill">Day 04 / 45</span>
+  <span class="grow"></span>
+  <span class="pill" id="day-count"></span>
+  <button class="icon-btn" id="theme" type="button" aria-label="Light ya dark theme badlo">◐ Theme</button>
+</div>
+
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Is page ke hisse"></nav>
+
+<main data-day="4">
+
+<header class="day-head">
+  <div class="eyebrow">Module 1 · Programming ki neev · Day 04</div>
+  <h1>Functions aur Number System</h1>
+  <p class="lede">Aaj do cheezein hain. Pehli: kaam ke ek tukde ko naam dena, yaani <b>function</b>, aur yeh dekhna ki call hone par memory mein kya hota hai. Doosri: number ko 10 ke alawa kisi aur <b>base</b> mein likhna, jodna, ghatana aur guna karna. Aaj ka har sawaal ek function ke roop mein likha jayega.</p>
+  <div class="meta">
+    <span class="pill">⏱ Lagbhag 5 ghante</span>
+    <span class="pill">3 lessons</span>
+    <span class="pill">7 sawaal</span>
+    <span class="pill">10 animations</span>
+  </div>
+  <ul class="checklist" id="checklist"></ul>
+</header>
+
+<!-- ================================================================ videos -->
+<section id="videos" data-title="Source videos">
+  <div class="sec-head"><h2>Aaj ke source videos</h2></div>
+  <p>Yeh page Pepcoding playlist ke in videos ka syllabus cover karta hai. Explanation yahan naye sire se likhi gayi hai. Video dekhna zaroori nahi hai, par chaho toh saath mein dekh sakte ho.</p>
+<!--videos:75-90-->
+<ul class="videos">
+  <li><span class="len">19:28</span><a href="https://www.youtube.com/watch?v=tXbgyBCLteM&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Introduction to Functions</a></li>
+  <li><span class="len">0:28</span><a href="https://www.youtube.com/watch?v=TJvWrEMuO5k&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Digits Frequency | Question</a></li>
+  <li><span class="len">3:49</span><a href="https://www.youtube.com/watch?v=U3VZNsMJpD4&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Digits Frequency | Solution</a></li>
+  <li><span class="len">11:58</span><a href="https://www.youtube.com/watch?v=JadYRRWY8Go&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Introduction to Number System</a></li>
+  <li><span class="len">0:48</span><a href="https://www.youtube.com/watch?v=N6TpoQemKF4&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Decimal to any Base | Question</a></li>
+  <li><span class="len">12:34</span><a href="https://www.youtube.com/watch?v=lOsmPMihcTM&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Decimal to any Base | Solution</a></li>
+  <li><span class="len">1:01</span><a href="https://www.youtube.com/watch?v=FybIe62OI6M&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Any base to decimal | Question</a></li>
+  <li><span class="len">6:08</span><a href="https://www.youtube.com/watch?v=F0aTGc2vS5s&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Any base to Decimal | Solution</a></li>
+  <li><span class="len">0:37</span><a href="https://www.youtube.com/watch?v=2-d3DcBFzug&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Any base to any base | Question</a></li>
+  <li><span class="len">3:33</span><a href="https://www.youtube.com/watch?v=LJ697zHLL0M&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Any base to any base | Solution</a></li>
+  <li><span class="len">3:32</span><a href="https://www.youtube.com/watch?v=LmQeZ74pT_c&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Any base addition | Question</a></li>
+  <li><span class="len">13:11</span><a href="https://www.youtube.com/watch?v=YVpTjZRShqo&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Any base Addition | Solution</a></li>
+  <li><span class="len">1:54</span><a href="https://www.youtube.com/watch?v=J4mKYhm5r-A&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Any base subtraction | Question</a></li>
+  <li><span class="len">9:42</span><a href="https://www.youtube.com/watch?v=TJtXba11yNU&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Any base subtraction | Solution</a></li>
+  <li><span class="len">2:50</span><a href="https://www.youtube.com/watch?v=gB7H8BQ1s1w&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Any base multiplication | Question</a></li>
+  <li><span class="len">8:57</span><a href="https://www.youtube.com/watch?v=_jcwos0_pSg&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Any base multiplication | Solution</a></li>
+</ul>
+<!--/videos-->
+</section>
+
+<!-- ================================================================ warm-up -->
+<section id="warmup" data-title="Warm-up">
+  <div class="sec-head"><h2>Warm-up: 15 se 30 minute</h2></div>
+  <p>Naya shuru karne se pehle teen purane sawaal dobara likho. Solution mat kholo, pehle khaali file mein yaad se likho. Jahan atko, wahi tumhari kamzor jagah hai.</p>
+  <ul>
+    <li><a href="day01.html#fibonacci">Print Fibonacci Numbers till N</a> (Day 1)</li>
+    <li><a href="day02.html#inverse-number">Inverse of a Number</a> (Day 2)</li>
+    <li><a href="day03.html#pattern-10">Pattern 10</a> (Day 3)</li>
+  </ul>
+</section>
+
+<!-- ================================================================ functions -->
+<section class="lesson" id="functions" data-id="d04-functions" data-title="Functions aur call stack">
+  <div class="sec-head"><span class="kind lesson">Lesson</span><h2>Functions: kaam ko naam do</h2></div>
+
+  <p>Ek sawaal se shuru karte hain. <code>n</code> cheezon mein se <code>r</code> cheezein chunne ke tareeke ginne hain. Formula hai <b>nCr = n! / (r! × (n − r)!)</b>. Yahan <code>n!</code> ka matlab hai 1 × 2 × 3 × … × n, jise factorial kehte hain.</p>
+  <p>Ab tak jo aata hai usse yeh program aisa banega:</p>
+
+<pre class="snip"><code class="language-cpp">int nFact = 1;
+for (int i = 1; i &lt;= n; i++) nFact = nFact * i;
+
+int rFact = 1;
+for (int i = 1; i &lt;= r; i++) rFact = rFact * i;
+
+int nmrFact = 1;
+for (int i = 1; i &lt;= n - r; i++) nmrFact = nmrFact * i;
+
+cout &lt;&lt; nFact / (rFact * nmrFact) &lt;&lt; "\n";</code></pre>
+
+  <p>Ek hi loop teen baar likha hai. Sirf naam aur upper limit badli hai. Isme teen dikkatein hain:</p>
+  <ul>
+    <li><b>Galti ki jagah teen guna.</b> Ek loop mein <code>&lt;=</code> ki jagah <code>&lt;</code> likh diya toh dhoondhna mushkil hai ki kaunse mein.</li>
+    <li><b>Badlaav teen jagah.</b> Kal factorial ko <code>long long</code> banana ho toh teeno loops badalne padenge.</li>
+    <li><b>Padhne wale ko mehnat.</b> Use har loop padh kar samajhna padega ki "achha, yeh factorial hai".</li>
+  </ul>
+  <p>Hal yeh hai ki factorial nikalne ke kaam ko ek baar likho, use ek <b>naam</b> do, aur jahan zaroorat ho wahan naam lekar bula lo. Isi naam diye hue kaam ko <b>function</b> kehte hain.</p>
+
+  <h3>Function ka dhaancha</h3>
+<pre class="snip"><code class="language-cpp">int factorial(int n) {
+//│     │        └── parameter: function ka apna dabba. Call ke waqt isme value aati hai.
+//│     └── naam: isi naam se function ko bulayenge
+//└── return type: function kis type ka jawaab lautayega
+    int fact = 1;
+    for (int i = 1; i &lt;= n; i++) {
+        fact = fact * i;
+    }
+    return fact;      // jawaab wapas bhejo. Function yahin khatam.
+}</code></pre>
+
+  <div class="tscroll"><table class="t">
+    <tr><th>Shabd</th><th>Matlab</th><th>Example</th></tr>
+    <tr><td><b>Definition</b></td><td>Function ka poora code: naam, parameters aur body.</td><td>Upar ka poora block</td></tr>
+    <tr><td><b>Parameter</b></td><td>Function ke bracket mein likha variable. Yeh function ka apna local dabba hai.</td><td><code>int n</code></td></tr>
+    <tr><td><b>Call</b></td><td>Function ko naam lekar chalana.</td><td><code>factorial(5)</code></td></tr>
+    <tr><td><b>Argument</b></td><td>Call ke waqt di gayi value. Yeh parameter mein copy hoti hai.</td><td><code>5</code></td></tr>
+    <tr><td><b>Return value</b></td><td>Jo jawaab function wapas bhejta hai. Call ki jagah par yahi value aa jaati hai.</td><td><code>120</code></td></tr>
+    <tr><td><b><code>void</code></b></td><td>Return type jab function kuch lautata hi nahi, bas kaam karta hai (jaise print).</td><td><code>void printLine(int n)</code></td></tr>
+  </table></div>
+
+  <p><code>int x = factorial(5);</code> ko aise padho: pehle right side chalegi, yaani function. Woh 120 lautayega. Phir line <code>int x = 120;</code> jaisi ban jayegi.</p>
+
+  <h3>Function ke teen fayde</h3>
+  <ol>
+    <li><b>Naam.</b> <code>factorial(n)</code> padhte hi samajh aa jaata hai ki kya ho raha hai. Loop padhna nahi padta.</li>
+    <li><b>Dobara use.</b> Ek baar likho, jitni baar chaho bulao, har baar alag input ke saath.</li>
+    <li><b>Alag se test.</b> <code>factorial(0)</code>, <code>factorial(1)</code>, <code>factorial(5)</code> ko akele chala kar jaanch lo. Sahi nikla toh aage us par bharosa kar sakte ho. Galti hui toh ek hi jagah theek karni hai.</li>
+  </ol>
+
+  <h3>Call stack: function call hone par memory mein kya hota hai</h3>
+  <p>Yeh aaj ka sabse zaroori hissa hai. Recursion (Day 9) poora isi par khada hai, isliye ise abhi pakka kar lo.</p>
+  <p>Jab bhi koi function call hota hai, computer uske liye memory ka ek naya tukda banata hai. Ise <b>frame</b> kehte hain. Frame mein us function ke parameters aur local variables rehte hain. Frames ek ke upar ek rakhe jaate hain, thaali ke dher ki tarah. Is dher ko <b>call stack</b> kehte hain.</p>
+
+<pre class="snip">   factorial(5)    ← sabse upar: yahi abhi chal raha hai
+   nCr(5, 2)       ← line 13 par ruka hai, factorial ke jawaab ka intezaar
+   main()          ← line 22 par ruka hai, nCr ke jawaab ka intezaar</pre>
+
+  <p>Chaar niyam hain:</p>
+  <ol>
+    <li><b>Har call ka apna naya frame.</b> Usme parameters ki apni copy hoti hai. <code>main</code> ka <code>n</code>, <code>nCr</code> ka <code>n</code> aur <code>factorial</code> ka <code>n</code> teen alag dabbe hain. Naam ek hai, bas.</li>
+    <li><b>Sirf sabse upar wala frame chalta hai.</b> Neeche wale sab apni apni line par ruke rehte hain.</li>
+    <li><b>Bulane wala intezaar karta hai.</b> Jis line par call hua tha, woh line tab tak poori nahi hoti jab tak function laut nahi aata.</li>
+    <li><b><code>return</code> par frame hat jaata hai (pop).</b> Uske saare dabbe khatam. Return value bulane wale ko mil jaati hai aur woh wahin se aage chalta hai jahan ruka tha.</li>
+  </ol>
+  <p>Jo frame sabse baad mein aaya, woh sabse pehle jaata hai. Stack ka yahi matlab hai: last in, first out.</p>
+
+  <p>Neeche wala program nCr nikalta hai. <code>main</code> bulata hai <code>nCr</code> ko, aur <code>nCr</code> teen baar bulata hai <code>factorial</code> ko. Animation mein frames ko aate aur jaate dekho. "Variables" wala panel hamesha usi function ke dabbe dikhata hai jo abhi chal raha hai.</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>5 2</pre></div>
+    <div><h4>Output</h4><pre>10</pre></div>
+  </div>
+
+  <div class="vz" data-viz="d04-functions"></div>
+
+<!--code:functions-->
+<div class="file">code/day04/functions.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-functions">#include &lt;iostream&gt;
+using namespace std;
+
+int factorial(int n) {
+    int fact = 1;
+    for (int i = 1; i &lt;= n; i++) {
+        fact = fact * i;
+    }
+    return fact;
+}
+
+int nCr(int n, int r) {
+    int nFact = factorial(n);
+    int rFact = factorial(r);
+    int nmrFact = factorial(n - r);
+    return nFact / (rFact * nmrFact);
+}
+
+int main() {
+    int n, r;
+    cin &gt;&gt; n &gt;&gt; r;
+    int ans = nCr(n, r);
+    cout &lt;&lt; ans &lt;&lt; "\n";
+    return 0;
+}</code></pre>
+<!--/code-->
+
+  <h3>Zaroori baatein</h3>
+  <ul>
+    <li><b>Line 13 se 15:</b> <code>factorial</code> teen baar call hua, teen alag inputs ke saath. Har baar naya frame bana aur kaam ke baad hat gaya. Pichhli call ka <code>fact</code> agli call mein nahi bachta.</li>
+    <li><b>Line 9 aur 16:</b> <code>return</code> do kaam karta hai. Value wapas bhejta hai aur function ko usi pal khatam kar deta hai. <code>return</code> ke baad likhi line kabhi nahi chalti.</li>
+    <li><b>Line 22:</b> <code>main</code> ko pata hi nahi ki <code>nCr</code> andar kya karta hai. Use bas itna pata hai: do number do, ek jawaab milega. Isi ko function par <b>bharosa</b> karna kehte hain. Recursion mein yahi bharosa "faith" ban kar lautega.</li>
+    <li><b>Function upar, <code>main</code> neeche.</b> C++ compiler file ko upar se neeche padhta hai. Jis function ko bula rahe ho, woh compiler ko pehle dikh chuka hona chahiye. Isiliye <code>factorial</code> sabse upar hai, phir <code>nCr</code>, phir <code>main</code>. Doosra tareeka (prototype) neeche <a href="#java-cpp">Java se C++</a> wale hisse mein hai.</li>
+  </ul>
+
+  <div class="callout warn">
+    <p><b>Teen aam galtiyan:</b></p>
+    <ul>
+      <li><b><code>return</code> bhool jaana.</b> Agar <code>int</code> wala function bina <code>return</code> ke khatam ho jaye toh C++ mein kachra value milti hai. <code>-Wall</code> is par warning deta hai ("control reaches end of non-void function"). Warning ko error samjho.</li>
+      <li><b>Function ke andar print karna jab jawaab lautana tha.</b> <code>factorial</code> agar 120 print kar de par return na kare, toh <code>nCr</code> us 120 ka kuch nahi kar sakta. Hisaab karne wale function <code>return</code> karte hain. Print karna <code>main</code> ka kaam hai.</li>
+      <li><b>Overflow.</b> 13! = 6,227,020,800 <code>int</code> mein nahi aata. Yeh program n ≤ 12 tak hi sahi hai. Bade n ke liye <code>long long</code> lo (woh 20! tak chalta hai).</li>
+    </ul>
+  </div>
+
+  <div class="callout ok"><p><b>Aaj se niyam:</b> har sawaal ka logic ek function mein hoga. <code>main</code> sirf teen kaam karega: input padhna, function bulana, jawaab print karna. LeetCode aur interview mein bhi tumse sirf function hi likhwaya jaata hai.</p></div>
+</section>
+
+<!-- ================================================================ pass by value -->
+<section class="lesson" id="pass-by-value" data-id="d04-pass-by-value" data-title="Pass by value">
+  <div class="sec-head"><span class="kind lesson">Lesson</span><h2>Pass by value: function ko copy milti hai</h2></div>
+
+  <p>Ek sawaal jo har interview mein kisi na kisi roop mein aata hai: agar function apne parameter ko badal de, toh kya bulane wale ka variable bhi badal jaata hai?</p>
+  <p>Neeche ka program yahi jaanchta hai. <code>main</code> ke paas <code>a</code> hai. Woh <code>addTen(a)</code> bulata hai, jo apne parameter mein 10 jod deta hai. Chalane se pehle socho: aakhri line kya print karegi?</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>5</pre></div>
+    <div><h4>Output</h4><pre>andar x = 15
+bahar a = 5</pre></div>
+  </div>
+
+  <div class="vz" data-viz="d04-pass-by-value"></div>
+
+<!--code:pass-by-value-->
+<div class="file">code/day04/pass-by-value.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-pass-by-value">#include &lt;iostream&gt;
+using namespace std;
+
+void addTen(int x) {
+    x = x + 10;
+    cout &lt;&lt; "andar x = " &lt;&lt; x &lt;&lt; "\n";
+}
+
+int main() {
+    int a;
+    cin &gt;&gt; a;
+    addTen(a);
+    cout &lt;&lt; "bahar a = " &lt;&lt; a &lt;&lt; "\n";
+    return 0;
+}</code></pre>
+<!--/code-->
+
+  <h3>Kya hua, aur kyun</h3>
+  <p>Call ke waqt <code>a</code> ka dabba function ko nahi diya gaya. <code>a</code> ki <b>value</b> (5) padhi gayi aur <code>addTen</code> ke naye dabbe <code>x</code> mein copy kar di gayi. Uske baad dono dabbon ka aapas mein koi rishta nahi raha. <code>x</code> 15 bana, phir frame ke saath khatam ho gaya. <code>a</code> ko kisi ne chhua hi nahi.</p>
+  <p>Isko <b>pass by value</b> kehte hain. C++ mein <code>int</code>, <code>double</code>, <code>char</code>, <code>bool</code> jaise saare saade types isi tarah jaate hain, jab tak tum kuch aur na kaho.</p>
+
+  <h3>Yeh achhi baat kyun hai</h3>
+  <p>Agle sawaal (Digit Frequency) mein function apne <code>n</code> ko <code>n = n / 10</code> karke zero tak kaat dega. Agar isse <code>main</code> ka <code>n</code> bhi zero ho jaata, toh <code>main</code> use baad mein use hi nahi kar paata. Copy milne ki wajah se function apne parameter ke saath jo chahe kar sakta hai. Bulane wala surakshit hai.</p>
+
+  <div class="callout">
+    <p><b>Aur jab sach mein asli dabba badalna ho?</b> C++ mein iske liye <b>pass by reference</b> hai: parameter ke type ke baad <code>&amp;</code> lagate hain, jaise <code>void addTen(int&amp; x)</code>. Tab <code>x</code> koi naya dabba nahi hota, <code>a</code> ka hi doosra naam hota hai, aur upar wala program <code>bahar a = 15</code> print karta. Yeh Day 5 mein arrays ke saath detail mein aayega. Aaj ke saare functions pass by value hain.</p>
+  </div>
+
+  <div class="callout warn">
+    <p><b>Mashhoor jaal:</b> <code>void swap(int a, int b)</code> likh kar andar <code>a</code> aur <code>b</code> ki adla-badli karna. Function ke andar adla-badli ho jaati hai, par bahar kuch nahi badalta, kyunki function ke paas sirf copies thi. Is par poore teen "Swap Game" Day 26 mein aayenge.</p>
+  </div>
+</section>
+
+<!-- ================================================================ digit frequency -->
+<section class="problem" id="digit-frequency" data-id="d04-digit-frequency" data-title="Digit Frequency">
+  <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Digit Frequency</h2></div>
+
+  <p>Ek number <code>n</code> aur ek digit <code>d</code> diye hain. Batao ki <code>n</code> mein digit <code>d</code> kitni baar aata hai. Iske liye ek function likho: <code>int digitFrequency(int n, int d)</code>. <code>main</code> input padhega, function bulayega aur jawaab print karega.</p>
+  <p><b>Constraints:</b> 0 &lt; n ≤ 10<sup>9</sup> aur 0 ≤ d ≤ 9.</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>994543234
+4</pre></div>
+    <div><h4>Output</h4><pre>3</pre></div>
+  </div>
+
+  <div class="callout try"><p><b>Pehle khud try karo (10 minute).</b> Day 2 mein tumne number ke digits ek ek karke nikale the. Wahi loop hai, bas ab woh ek function ke andar rahega aur ginti lautayega.</p></div>
+
+  <details><summary>Hint 1</summary><div class="body"><p><code>n % 10</code> aakhri digit deta hai. <code>n / 10</code> aakhri digit kaat deta hai. Jab tak <code>n &gt; 0</code> hai, yeh do kaam dohrao.</p></div></details>
+  <details><summary>Hint 2</summary><div class="body"><p>Ek <code>count</code> rakho. Har digit ko <code>d</code> se milao, barabar ho toh <code>count++</code>. Loop ke baad <code>return count;</code>. Function ke andar <code>cout</code> mat likho.</p></div></details>
+
+  <details class="solution"><summary>Solution dekho (pehle khud try kar liya?)</summary><div class="body">
+    <h3>Soch</h3>
+    <p>Number ke digits ko daayein se baayein ek ek karke dekhna hai. Har digit par ek hi sawaal: "kya tum <code>d</code> ho?" Haan toh ginti badhao. Jab number poora kat jaye (0 ho jaye), ginti lauta do.</p>
+    <p>Function apne <code>n</code> ko kaat-ta jaata hai. Yeh theek hai, kyunki uske paas <code>main</code> ke <code>n</code> ki copy hai. Animation mein neeche <code>main</code> ke frame par nazar rakho: uska <code>n</code> shuru se end tak 994543234 hi rehta hai.</p>
+
+    <div class="vz" data-viz="d04-digit-frequency"></div>
+
+<!--code:digit-frequency-->
+<div class="file">code/day04/digit-frequency.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-digit-frequency">#include &lt;iostream&gt;
+using namespace std;
+
+int digitFrequency(int n, int d) {
+    int count = 0;
+    while (n &gt; 0) {
+        int digit = n % 10;
+        if (digit == d) {
+            count++;
+        }
+        n = n / 10;
+    }
+    return count;
+}
+
+int main() {
+    int n, d;
+    cin &gt;&gt; n &gt;&gt; d;
+    int f = digitFrequency(n, d);
+    cout &lt;&lt; f &lt;&lt; "\n";
+    return 0;
+}</code></pre>
+<!--/code-->
+
+    <h3>Zaroori lines</h3>
+    <ul>
+      <li><b>Line 4:</b> function do cheezein leta hai aur ek <code>int</code> lautata hai. Signature padh kar hi pata chal jaata hai ki function kya karta hai.</li>
+      <li><b>Line 7 aur 11:</b> Day 2 wali jodi. <code>% 10</code> se digit nikalo, <code>/ 10</code> se use kaat do.</li>
+      <li><b>Line 13:</b> <code>return</code> loop ke <b>bahar</b> hai. Loop ke andar likh dete toh function pehle hi digit ke baad laut jaata.</li>
+      <li><b>Line 19:</b> <code>main</code> ko loop ka kuch pata nahi. Usne kaam diya aur jawaab le liya.</li>
+    </ul>
+
+    <h3>Complexity</h3>
+    <p><b>Time: O(digits)</b>, yaani O(log<sub>10</sub> n). Loop har digit ke liye ek baar chalta hai. 10<sup>9</sup> tak ke number mein zyada se zyada 10 digits hote hain.</p>
+    <p><b>Space: O(1).</b> Function ke frame mein gine-chune variables hain.</p>
+
+    <h3>Aam galtiyan</h3>
+    <ul>
+      <li><b>n = 0.</b> Loop <code>n &gt; 0</code> par chalta hai, toh 0 ke liye ek baar bhi nahi chalega aur <code>digitFrequency(0, 0)</code> 0 dega, jabki 0 mein ek zero hai. Is sawaal mein n &gt; 0 diya hai, isliye chalta hai. Agar 0 bhi aa sakta ho toh use alag se sambhalo. Animation mein <code>n = 0, d = 0</code> daal kar dekho.</li>
+      <li><b>Aage ke zero.</b> <code>int</code> mein 007 aur 7 ek hi cheez hain. Aage ke zero kabhi gine nahi jaate.</li>
+      <li><code>if (digit = d)</code> likh dena. Ek <code>=</code> value rakhta hai. Compare ke liye <code>==</code>.</li>
+    </ul>
+  </div></details>
+</section>
+
+<!-- ================================================================ number systems -->
+<section class="lesson" id="number-systems" data-id="d04-number-systems" data-title="Number systems">
+  <div class="sec-head"><span class="kind lesson">Lesson</span><h2>Number systems: base kya hota hai</h2></div>
+
+  <p>634 likha dekh kar tum turant "chhe sau chauntees" padh lete ho. Par asal mein tum ek hisaab kar rahe ho:</p>
+<pre class="snip">634  =  6 × 100  +  3 × 10  +  4 × 1</pre>
+  <p>Har digit ki keemat is par depend karti hai ki woh <b>kis jagah</b> par hai. Sabse daayein jagah ki keemat 1 hai. Uske baayein wali ki 10, phir 100, phir 1000. Har jagah apne daayein wali se <b>10 guna</b> keemat ki hai. Is 10 ko <b>base</b> kehte hain, aur is system ko <b>decimal</b> (base 10).</p>
+  <p>10 hi kyun? Koi ganit ka niyam nahi hai. Hamare paas das ungliyan hain, bas. Base kuch bhi ho sakta hai, aur niyam har base mein wahi rehte hain:</p>
+
+  <div class="callout ok">
+    <p><b>Base b ke do niyam:</b></p>
+    <ul>
+      <li>Digits sirf <b>0 se b − 1</b> tak hote hain. Kul b digits. Digit "b" hota hi nahi.</li>
+      <li>Har jagah apne daayein wali jagah se <b>b guna</b> keemat ki hoti hai: 1, b, b², b³, …</li>
+    </ul>
+  </div>
+
+  <div class="tscroll"><table class="t">
+    <tr><th>System</th><th>Base</th><th>Digits</th><th>Jagah ki keemat (daayein se)</th><th>Example</th></tr>
+    <tr><td><b>Decimal</b></td><td>10</td><td>0 se 9</td><td>1, 10, 100, 1000</td><td>634 = 6 × 100 + 3 × 10 + 4 × 1</td></tr>
+    <tr><td><b>Binary</b></td><td>2</td><td>0, 1</td><td>1, 2, 4, 8, 16, 32</td><td>111001<sub>2</sub> = 32 + 16 + 8 + 0 + 0 + 1 = 57</td></tr>
+    <tr><td><b>Octal</b></td><td>8</td><td>0 se 7</td><td>1, 8, 64, 512</td><td>1172<sub>8</sub> = 1 × 512 + 1 × 64 + 7 × 8 + 2 × 1 = 634</td></tr>
+  </table></div>
+  <p>Neeche chhota sa number base batata hai: 111001<sub>2</sub> matlab "111001, base 2 mein". Dhyan do ki 634 aur 1172<sub>8</sub> <b>ek hi ginti</b> hain. Cheezein utni hi hain, bas likhne ka tareeka alag hai. Jaise ek hi insaan ke do naam.</p>
+
+  <h3>Teeno mein saath saath ginti</h3>
+  <p>Ginti ka niyam har base mein ek hai: sabse daayein wala digit badhao. Jab woh aakhri digit (b − 1) ke baad bhar jaye, use 0 karo aur baayein wali jagah mein 1 badha do (carry). Decimal mein 9 ke baad 10 aata hai. Binary mein 1 ke baad hi 10 aa jaata hai. Octal mein 7 ke baad.</p>
+
+  <div class="tscroll"><table class="t">
+    <tr><th>Decimal</th><th>Binary</th><th>Octal</th><th>Kya hua</th></tr>
+    <tr><td>0</td><td>0</td><td>0</td><td></td></tr>
+    <tr><td>1</td><td>1</td><td>1</td><td></td></tr>
+    <tr><td>2</td><td>10</td><td>2</td><td>Binary ki pehli jagah bhar gayi (digit 2 nahi hota)</td></tr>
+    <tr><td>3</td><td>11</td><td>3</td><td></td></tr>
+    <tr><td>4</td><td>100</td><td>4</td><td>Binary ki do jagah bhar gayi</td></tr>
+    <tr><td>5</td><td>101</td><td>5</td><td></td></tr>
+    <tr><td>6</td><td>110</td><td>6</td><td></td></tr>
+    <tr><td>7</td><td>111</td><td>7</td><td></td></tr>
+    <tr><td>8</td><td>1000</td><td>10</td><td>Octal ki pehli jagah bhar gayi (digit 8 nahi hota)</td></tr>
+    <tr><td>9</td><td>1001</td><td>11</td><td></td></tr>
+    <tr><td>10</td><td>1010</td><td>12</td><td>Decimal ki pehli jagah bhar gayi</td></tr>
+    <tr><td>11</td><td>1011</td><td>13</td><td></td></tr>
+    <tr><td>12</td><td>1100</td><td>14</td><td></td></tr>
+    <tr><td>13</td><td>1101</td><td>15</td><td></td></tr>
+    <tr><td>14</td><td>1110</td><td>16</td><td></td></tr>
+    <tr><td>15</td><td>1111</td><td>17</td><td></td></tr>
+    <tr><td>16</td><td>10000</td><td>20</td><td>Binary ki chaar jagah bhar gayi</td></tr>
+  </table></div>
+
+  <p>Yahi niyam neeche ke chhote program mein likha hai. Yeh teen jagah wala meter hai, gaadi ke meter jaisa. Base badal kar chalao: <code>2</code>, <code>8</code>, <code>3</code>, <code>10</code>. Har base mein dekho ki carry kab banta hai.</p>
+
+  <div class="vz" data-viz="d04-counting"></div>
+
+<!--code:counting-->
+<div class="file">code/day04/counting.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-counting">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int b, n;
+    cin &gt;&gt; b &gt;&gt; n;
+
+    // three places, worth b*b, b and 1
+    int d2 = 0, d1 = 0, d0 = 0;
+    for (int i = 0; i &lt;= n; i++) {
+        cout &lt;&lt; i &lt;&lt; " = " &lt;&lt; d2 &lt;&lt; d1 &lt;&lt; d0 &lt;&lt; "\n";
+
+        d0++;
+        // digit b does not exist: reset, carry left
+        if (d0 == b) {
+            d0 = 0;
+            d1++;
+        }
+        if (d1 == b) {
+            d1 = 0;
+            d2++;
+        }
+    }
+    return 0;
+}</code></pre>
+<!--/code-->
+
+  <p>Is program mein teen hi jagah hain, isliye yeh base b mein b³ − 1 tak hi gin sakta hai (binary mein 7 tak, octal mein 511 tak). Aaj ke sawaalon mein jagah ki koi hadd nahi hogi.</p>
+
+  <h3>Programmer ko isse kya lena dena</h3>
+  <ul>
+    <li><b>Computer sirf binary jaanta hai.</b> Memory chhote chhote switches se bani hai jo ya toh band (0) hain ya chalu (1). Ek switch ko <b>bit</b> kehte hain. Tumhara har <code>int</code>, <code>char</code> aur <code>bool</code> andar se bits ki ek line hai.</li>
+    <li><b><code>int</code> ki hadd yahin se aati hai.</b> <code>int</code> mein 32 bits hote hain. Ek bit sign ke liye, baaki 31 se sabse bada number 2<sup>31</sup> − 1 = 2,147,483,647 banta hai. Day 1 wala overflow isi wajah se hota hai.</li>
+    <li><b>Octal aur hexadecimal binary ko chhota likhne ke tareeke hain.</b> Octal ka ek digit theek 3 bits ke barabar hai, hexadecimal (base 16) ka ek digit 4 bits ke. Isliye memory address, rang (<code>#FF8800</code>) aur file permission (<code>chmod 755</code>) inhi mein likhe jaate hain.</li>
+    <li><b>Bits wale sawaal</b> interview mein alag se aate hain (bit manipulation). Unki neev yahi hai: number ko binary mein dekh paana.</li>
+  </ul>
+
+  <h3>Aaj ka tareeka: base-b number ko <code>int</code> mein rakhna</h3>
+  <p>Aaj ke saare sawaalon mein ek samjhauta hai. Base-b ka number hum ek saade <code>int</code> mein rakhenge, is tarah ki <code>int</code> ke <b>decimal digits hi base-b ke digits</b> hon. Matlab octal 1172 ko hum <code>int x = 1172;</code> likhenge.</p>
+  <p>Computer ke liye yeh "ek hazaar ek sau bahattar" hi hai. Use nahi pata ki hum ise octal maan rahe hain. Yeh matlab hamare dimaag mein hai, aur hamare code ko use nibhana hai. Is samjhaute ke teen nateeje hain:</p>
+  <ul>
+    <li><b>Digit alag karne ke liye hamesha <code>% 10</code> aur <code>/ 10</code></b>, base chahe jo ho. Kyunki digits <code>int</code> mein decimal jagahon par baithe hain.</li>
+    <li><b>Digit ko jawaab mein rakhne ke liye 10 ki power</b> (1, 10, 100, …). Wajah wahi hai.</li>
+    <li><b>Base 10 tak hi.</b> Base 16 ke digit A se F <code>int</code> ke ek decimal digit mein nahi aate.</li>
+  </ul>
+
+  <div class="callout warn">
+    <p><b>Overflow yahan bahut jaldi aata hai.</b> <code>int</code> mein 10 digits tak hi aate hain, aur surakshit hadd 9 digits hai. Binary mein sirf 511 (111111111<sub>2</sub>) tak ka number 9 digits mein aata hai. 1024 likhne ke liye 11 digits chahiye, jo <code>int</code> mein aa hi nahi sakta.</p>
+    <p><b>Kab <code>long long</code> lo:</b> jab jawaab 9 digits se lamba ho sakta ho. <code>long long</code> 18 digits tak sambhal leta hai (binary mein lagbhag 2.6 lakh tak). Usse bhi lambe numbers ke liye digits ko <code>string</code> ya array mein rakhte hain. Asli interview sawaal (jaise LeetCode 67, Add Binary) isiliye string dete hain. Tareeka wahi rehta hai jo aaj seekhoge.</p>
+  </div>
+
+  <div class="callout">
+    <p><b>C++ mein bana banaya tool.</b> Sirf print karna ho toh <code>cout &lt;&lt; oct &lt;&lt; 634;</code> seedha <code>1172</code> chhaap deta hai, aur <code>cout &lt;&lt; hex &lt;&lt; 255;</code> <code>ff</code>. Code mein binary number <code>0b111001</code> aur hexadecimal <code>0x39</code> likh sakte ho. Ek jaal: <b>0 se shuru hone wala number octal maana jaata hai</b>. <code>int x = 010;</code> mein x ki value 8 hai, 10 nahi. Aaj hum yeh tools use nahi karenge. Hume tareeka khud likhna hai.</p>
+  </div>
+</section>
+
+<!-- ================================================================ decimal to any base -->
+<section class="problem" id="decimal-to-any-base" data-id="d04-decimal-to-any-base" data-title="Decimal to Any Base">
+  <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Decimal to Any Base</h2></div>
+
+  <p>Ek decimal number <code>n</code> aur ek base <code>b</code> diye hain. <code>n</code> ko base <code>b</code> mein badal kar print karo. Function likho: <code>int decimalToAnyBase(int n, int b)</code>. Jawaab upar bataye tareeke se <code>int</code> mein lautana hai.</p>
+  <p><b>Constraints:</b> 2 ≤ b ≤ 10, n ≥ 0, aur jawaab 9 digits se lamba na ho (b = 2 ke liye n ≤ 511).</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>634
+8</pre></div>
+    <div><h4>Output</h4><pre>1172</pre></div>
+  </div>
+
+  <div class="callout try"><p><b>Pehle khud try karo (15 minute).</b> Kaagaz par 634 ko 8 se bhaag do. Bhaagphal aur shesh (remainder) likho. Bhaagphal ko phir 8 se bhaag do. Shesh ko dhyan se dekho.</p></div>
+
+  <details><summary>Hint 1</summary><div class="body"><p><code>n % b</code> base-b ka <b>sabse daayein wala</b> digit deta hai. <code>n / b</code> us digit ko hata kar baaki number deta hai. Yeh Day 2 wala hi loop hai, bas 10 ki jagah <code>b</code>.</p></div></details>
+  <details><summary>Hint 2</summary><div class="body"><p>Digits ulte order mein milte hain: pehle sabse daayein wala. Unhe sahi jagah rakhne ke liye ek <code>power</code> rakho jo 1 se shuru ho aur har chakkar mein 10 guna ho. Har digit ko <code>digit * power</code> karke <code>ans</code> mein jodo.</p></div></details>
+
+  <details class="solution"><summary>Solution dekho (pehle khud try kar liya?)</summary><div class="body">
+    <h3>Soch: baar baar bhaag do, shesh likhte jao</h3>
+    <p>634 cheezein hain. Unke 8-8 ke group banao. 79 group bante hain aur 2 cheezein akeli bachti hain. Octal mein sabse daayein jagah ki keemat 1 hai, yaani wahan akeli cheezein gini jaati hain. Toh sabse daayein wala digit <b>2</b> hai.</p>
+    <p>Ab 79 groups ke phir 8-8 ke bade group banao (har bada group 64 cheezon ka). 9 bade group, 7 chhote group bache. Yeh 7 "×8 wali jagah" ka digit hai. Aise hi aage.</p>
+
+    <div class="tscroll"><table class="t">
+      <tr><th>n</th><th>n / 8 (bhaagphal)</th><th>n % 8 (shesh = digit)</th><th>Kis jagah ka digit</th></tr>
+      <tr><td>634</td><td>79</td><td><b>2</b></td><td>× 1</td></tr>
+      <tr><td>79</td><td>9</td><td><b>7</b></td><td>× 8</td></tr>
+      <tr><td>9</td><td>1</td><td><b>1</b></td><td>× 64</td></tr>
+      <tr><td>1</td><td>0</td><td><b>1</b></td><td>× 512</td></tr>
+    </table></div>
+    <p>Shesh ko <b>neeche se upar</b> padho: 1172. Yahi jawaab hai.</p>
+
+    <h3>Shesh daayein se baayein kyun nikalte hain</h3>
+    <p>Kisi bhi base-b number mein sabse daayein wali jagah ko chhod kar baaki har jagah ki keemat b ka multiple hai (b, b², b³, …). Toh jab poore number ko b se bhaag dete ho, baaki saari jagahein poori kat jaati hain. Shesh mein sirf sabse daayein wala digit bachta hai. Isiliye <code>n % b</code> hamesha <b>aakhri</b> digit deta hai, aur <code>n / b</code> number ko ek jagah daayein khiska deta hai. Ek line mein poora hisaab:</p>
+<pre class="snip">634 = 79 × 8 + 2
+    = (9 × 8 + 7) × 8 + 2          = 9 × 64 + 7 × 8 + 2
+    = ((1 × 8 + 1) × 8 + 7) × 8 + 2 = 1 × 512 + 1 × 64 + 7 × 8 + 2 × 1</pre>
+
+    <h3>Code mein "neeche se upar" kaise padhein</h3>
+    <p>Kaagaz par hum shesh ulte padh lete hain. Code mein digits ek ek karke milte hain, pehle sabse daayein wala. Isliye har digit ko uski sahi jagah par rakhne ke liye <code>power</code> use karte hain: pehla digit × 1, doosra × 10, teesra × 100. <code>power</code> 10 ka hai (b ka nahi), kyunki jawaab <code>int</code> ke decimal digits mein rakha ja raha hai.</p>
+
+    <div class="vz" data-viz="d04-decimal-to-any-base"></div>
+
+<!--code:decimal-to-any-base-->
+<div class="file">code/day04/decimal-to-any-base.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-decimal-to-any-base">#include &lt;iostream&gt;
+using namespace std;
+
+int decimalToAnyBase(int n, int b) {
+    int ans = 0;
+    int power = 1;
+    while (n &gt; 0) {
+        int digit = n % b;
+        n = n / b;
+        ans = ans + digit * power;
+        power = power * 10;
+    }
+    return ans;
+}
+
+int main() {
+    int n, b;
+    cin &gt;&gt; n &gt;&gt; b;
+    int ans = decimalToAnyBase(n, b);
+    cout &lt;&lt; ans &lt;&lt; "\n";
+    return 0;
+}</code></pre>
+<!--/code-->
+
+    <h3>Zaroori lines</h3>
+    <ul>
+      <li><b>Line 8:</b> <code>n % b</code>. Yahan <code>b</code> hai, kyunki hume base-b ke digit chahiye.</li>
+      <li><b>Line 9:</b> <code>n / b</code>. Mila hua digit hata diya. Bache number par wahi kaam.</li>
+      <li><b>Line 10:</b> digit apni jagah par baitha. <code>ans = ans * 10 + digit</code> yahan galat hoga, usse digits ulte ho jayenge (2711).</li>
+      <li><b>Line 11:</b> <code>power * 10</code>. Yahan <code>10</code> hai, <code>b</code> nahi.</li>
+    </ul>
+
+    <h3>Complexity</h3>
+    <p><b>Time: O(log<sub>b</sub> n).</b> Har chakkar mein n ko b se bhaag diya jaata hai, toh chakkar utne hi lagte hain jitne base-b mein digits hain. 634 ke liye base 8 mein 4 chakkar, base 2 mein 10.</p>
+    <p><b>Space: O(1).</b></p>
+
+    <h3>Aam galtiyan</h3>
+    <ul>
+      <li><code>n % 10</code> likh dena. Tab tum decimal ke digit nikaal rahe ho aur jawaab wahi number wapas aa jayega.</li>
+      <li><code>power = power * b</code> likh dena. Yeh agle sawaal ki line hai, is sawaal ki nahi.</li>
+      <li><b>n = 0.</b> Loop nahi chalta aur <code>ans</code> 0 hi rehta hai. Sahi hai, 0 har base mein 0 hai.</li>
+      <li><b>Overflow.</b> Lesson wali baat yaad rakho. Binary mein 511 se bada number is function se mat nikalo. Zaroorat ho toh <code>ans</code> aur <code>power</code> ko <code>long long</code> banao aur return type bhi.</li>
+    </ul>
+  </div></details>
+</section>
+
+<!-- ================================================================ any base to decimal -->
+<section class="problem" id="any-base-to-decimal" data-id="d04-any-base-to-decimal" data-title="Any Base to Decimal">
+  <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Any Base to Decimal</h2></div>
+
+  <p>Ab ulta. Ek number <code>n</code> diya hai jo base <code>b</code> mein likha hai. Uski decimal value print karo. Function: <code>int anyBaseToDecimal(int n, int b)</code>.</p>
+  <p><b>Constraints:</b> 2 ≤ b ≤ 10, n ≥ 0, n ke saare digits b se chhote hain, n 8 digits tak.</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>111001
+2</pre></div>
+    <div><h4>Output</h4><pre>57</pre></div>
+  </div>
+
+  <div class="callout try"><p><b>Pehle khud try karo (10 minute).</b> Lesson ki table mein 111001<sub>2</sub> = 57 haath se nikala gaya tha. Wahi hisaab loop mein likhna hai.</p></div>
+
+  <details><summary>Hint 1</summary><div class="body"><p>Har digit ko uski jagah ki keemat se guna karo aur sab jod do. Jagah ki keemat daayein se 1, b, b², b³ hoti hai.</p></div></details>
+  <details><summary>Hint 2</summary><div class="body"><p>Digit nikalne ke liye <code>n % 10</code> (kyunki number <code>int</code> mein decimal digits ki tarah rakha hai). <code>power</code> 1 se shuru karo aur har chakkar mein <code>b</code> se guna karo.</p></div></details>
+
+  <details class="solution"><summary>Solution dekho (pehle khud try kar liya?)</summary><div class="body">
+    <h3>Soch: digit × jagah ki keemat</h3>
+<pre class="snip">digit:    1     1     1     0     0     1
+keemat:  32    16     8     4     2     1
+hissa:   32 +  16 +   8 +   0 +   0 +   1  =  57</pre>
+    <p>Daayein se shuru karo. Pehle digit ki keemat 1 hai. Har agle digit ki keemat pichhli se b guna. Digit × keemat ko jodte jao.</p>
+
+    <h3>Pichhle sawaal ka aaina</h3>
+    <p>Dono functions ka dhaancha ek hai. Sirf <code>b</code> aur <code>10</code> ki jagah badal gayi hai. Yeh table ratne ki nahi, samajhne ki hai:</p>
+    <div class="tscroll"><table class="t">
+      <tr><th>Kaam</th><th>Decimal → base b</th><th>Base b → decimal</th><th>Kyun</th></tr>
+      <tr><td>Digit nikalna</td><td><code>n % b</code></td><td><code>n % 10</code></td><td>Pehle mein base-b ke digit <i>banane</i> hain. Doosre mein digit pehle se <code>int</code> ki decimal jagahon par <i>rakhe</i> hain.</td></tr>
+      <tr><td>Number chhota karna</td><td><code>n / b</code></td><td><code>n / 10</code></td><td>Jisse digit nikala, usi se kaato.</td></tr>
+      <tr><td><code>power</code> badhana</td><td><code>× 10</code></td><td><code>× b</code></td><td>Pehle mein digit ko <code>int</code> ki decimal jagah par rakhna hai. Doosre mein digit ki asli keemat (b ki power) chahiye.</td></tr>
+    </table></div>
+
+    <div class="vz" data-viz="d04-any-base-to-decimal"></div>
+
+<!--code:any-base-to-decimal-->
+<div class="file">code/day04/any-base-to-decimal.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-any-base-to-decimal">#include &lt;iostream&gt;
+using namespace std;
+
+int anyBaseToDecimal(int n, int b) {
+    int ans = 0;
+    int power = 1;
+    while (n &gt; 0) {
+        int digit = n % 10;
+        n = n / 10;
+        ans = ans + digit * power;
+        power = power * b;
+    }
+    return ans;
+}
+
+int main() {
+    int n, b;
+    cin &gt;&gt; n &gt;&gt; b;
+    int ans = anyBaseToDecimal(n, b);
+    cout &lt;&lt; ans &lt;&lt; "\n";
+    return 0;
+}</code></pre>
+<!--/code-->
+
+    <h3>Zaroori lines</h3>
+    <ul>
+      <li><b>Line 8 aur 9:</b> <code>% 10</code> aur <code>/ 10</code>. Base yahan aata hi nahi.</li>
+      <li><b>Line 10:</b> digit ka hissa juda. Digit 0 ho toh kuch nahi judta, par <code>power</code> phir bhi badhna chahiye.</li>
+      <li><b>Line 11:</b> <code>power * b</code>. Poore function mein base sirf isi ek line mein use hota hai.</li>
+    </ul>
+
+    <h3>Complexity</h3>
+    <p><b>Time: O(digits)</b>, yaani O(log<sub>10</sub> n). Har digit ke liye ek chakkar. <b>Space: O(1).</b></p>
+
+    <h3>Aam galtiyan</h3>
+    <ul>
+      <li><code>n % b</code> likh dena. 111001 % 2 = 1 sahi lagta hai, par 111001 / 2 = 55500 ho jaata hai aur sab bigad jaata hai.</li>
+      <li><code>pow(b, i)</code> use karna. <code>pow</code> point wala number (<code>double</code>) deta hai aur kabhi kabhi 124.9999 jaisa jawaab aata hai jo <code>int</code> mein 124 ban jaata hai. Poore numbers ki power hamesha guna karke khud banao.</li>
+      <li><b>Galat digit.</b> Function yeh jaanch nahi karta ki digits b se chhote hain. <code>anyBaseToDecimal(19, 2)</code> bina shikayat 11 de dega, jabki 19 binary number hai hi nahi. Practice set ka pehla sawaal isi jaanch par hai.</li>
+    </ul>
+  </div></details>
+</section>
+
+<!-- ================================================================ any base to any base -->
+<section class="problem" id="any-base-to-any-base" data-id="d04-any-base-to-any-base" data-title="Any Base to Any Base">
+  <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Any Base to Any Base</h2></div>
+
+  <p>Ek number <code>n</code> diya hai jo base <code>b1</code> mein likha hai. Use base <code>b2</code> mein badal kar print karo.</p>
+  <p><b>Constraints:</b> 2 ≤ b1, b2 ≤ 10, n ke saare digits b1 se chhote hain, jawaab 9 digits tak.</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>111001
+2
+3</pre></div>
+    <div><h4>Output</h4><pre>2010</pre></div>
+  </div>
+
+  <div class="callout try"><p><b>Pehle khud try karo (5 minute).</b> Naya loop likhne se pehle ruko. Tumhare paas pehle se do functions hain jo jaanche ja chuke hain.</p></div>
+
+  <details><summary>Hint 1</summary><div class="body"><p>Seedha base 2 se base 3 jaana mushkil hai. Par base 2 se decimal jaana aata hai, aur decimal se base 3 bhi.</p></div></details>
+  <details><summary>Hint 2</summary><div class="body"><p><code>int dec = anyBaseToDecimal(n, b1);</code> phir <code>decimalToAnyBase(dec, b2);</code>. Bas.</p></div></details>
+
+  <details class="solution"><summary>Solution dekho (pehle khud try kar liya?)</summary><div class="body">
+    <h3>Soch: decimal ko pul banao</h3>
+<pre class="snip">111001 (base 2)  ──anyBaseToDecimal──▶  57 (decimal)  ──decimalToAnyBase──▶  2010 (base 3)</pre>
+    <p>Decimal hi kyun? Kyunki <code>int</code> par <code>+</code>, <code>*</code>, <code>/</code>, <code>%</code> jo bhi hisaab hota hai, woh number ki asli value par hota hai. Pehla function likhe hue digits se asli value nikalta hai. Doosra asli value ko naye base ke digits mein likhta hai.</p>
+    <p>Is sawaal ka asli sabak base nahi hai. Sabak yeh hai: <b>naya sawaal aaye toh pehle dekho ki purane functions se kaam ban sakta hai ya nahi.</b> Yahan humne ek bhi naya loop nahi likha.</p>
+
+    <div class="vz" data-viz="d04-any-base-to-any-base"></div>
+
+<!--code:any-base-to-any-base-->
+<div class="file">code/day04/any-base-to-any-base.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-any-base-to-any-base">#include &lt;iostream&gt;
+using namespace std;
+
+int anyBaseToDecimal(int n, int b) {
+    int ans = 0;
+    int power = 1;
+    while (n &gt; 0) {
+        int digit = n % 10;
+        n = n / 10;
+        ans = ans + digit * power;
+        power = power * b;
+    }
+    return ans;
+}
+
+int decimalToAnyBase(int n, int b) {
+    int ans = 0;
+    int power = 1;
+    while (n &gt; 0) {
+        int digit = n % b;
+        n = n / b;
+        ans = ans + digit * power;
+        power = power * 10;
+    }
+    return ans;
+}
+
+int anyBaseToAnyBase(int n, int b1, int b2) {
+    int dec = anyBaseToDecimal(n, b1);
+    int ans = decimalToAnyBase(dec, b2);
+    return ans;
+}
+
+int main() {
+    int n, b1, b2;
+    cin &gt;&gt; n &gt;&gt; b1 &gt;&gt; b2;
+    int ans = anyBaseToAnyBase(n, b1, b2);
+    cout &lt;&lt; ans &lt;&lt; "\n";
+    return 0;
+}</code></pre>
+<!--/code-->
+
+    <h3>Zaroori lines</h3>
+    <ul>
+      <li><b>Line 29 aur 30:</b> poora solution yahi do lines hain. Stack teen frame gehra jaata hai: <code>main</code> → <code>anyBaseToAnyBase</code> → helper.</li>
+      <li>Dono helpers mein parameter ka naam <code>n</code> aur <code>b</code> hai, aur <code>anyBaseToAnyBase</code> mein bhi <code>n</code> hai. Koi takraav nahi, kyunki har frame ke dabbe alag hain.</li>
+      <li>Helpers <code>anyBaseToAnyBase</code> se <b>upar</b> likhe hain, taaki compiler unhe pehle dekh le.</li>
+    </ul>
+
+    <h3>Complexity</h3>
+    <p><b>Time: O(digits)</b>. Pehla function n ke digits jitna chalta hai, doosra jawaab ke digits jitna. <b>Space: O(1)</b>, stack par zyada se zyada teen chhote frame.</p>
+
+    <h3>Aam galtiyan</h3>
+    <ul>
+      <li>Bases ka order ulta dena: <code>anyBaseToDecimal(n, b2)</code>. Pehle function ko woh base chahiye jisme number <b>abhi</b> likha hai.</li>
+      <li>Beech ki decimal value ko seedha print kar dena aur doosra kadam bhool jaana.</li>
+      <li>b1 == b2 ho toh jawaab wahi number aata hai. Alag se sambhalne ki zaroorat nahi.</li>
+    </ul>
+
+    <div class="callout"><p><b>Chhota raasta (sirf jaankari ke liye):</b> binary se octal jaana ho toh daayein se 3-3 bits ke group banao, har group ek octal digit hai: 111 001 → 7 1 → 71<sub>8</sub>. Yeh sirf tab chalta hai jab ek base doosre ki power ho (8 = 2³). Aam case mein decimal wala pul hi lagta hai.</p></div>
+  </div></details>
+</section>
+
+<!-- ================================================================ addition -->
+<section class="problem" id="any-base-addition" data-id="d04-any-base-addition" data-title="Any Base Addition">
+  <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Any Base Addition</h2></div>
+
+  <p>Ek base <code>b</code> aur do numbers <code>n1</code>, <code>n2</code> diye hain. Dono base <code>b</code> mein likhe hain. Unka jod base <code>b</code> mein hi print karo. Function: <code>int getSum(int b, int n1, int n2)</code>.</p>
+  <p><b>Constraints:</b> 2 ≤ b ≤ 10, n1 aur n2 ≥ 0 aur base b ke sahi numbers hain, jawaab 9 digits tak.</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>8
+777
+1</pre></div>
+    <div><h4>Output</h4><pre>1000</pre></div>
+  </div>
+
+  <div class="callout try"><p><b>Pehle khud try karo (20 minute).</b> Kaagaz par 478 + 256 waise jodo jaise school mein jodte the. Har column mein tum kya karte ho, use shabdon mein likho. Phir socho: base 8 mein kya badlega?</p></div>
+
+  <details><summary>Hint 1</summary><div class="body"><p>Decimal mein 8 + 6 = 14 aaye toh 4 likhte ho aur 1 carry lete ho, kyunki 14 = 1 × 10 + 4. Base b mein wahi baat: sum = carry × b + digit. Toh digit = <code>sum % b</code> aur carry = <code>sum / b</code>.</p></div></details>
+  <details><summary>Hint 2</summary><div class="body"><p>Loop kab ruke? Jab dono numbers khatam ho jayein <b>aur</b> carry bhi 0 ho. Sample ko dekho: 777 + 1 mein numbers teen column mein khatam ho jaate hain, par jawaab chaar digit ka hai.</p></div></details>
+
+  <details class="solution"><summary>Solution dekho (pehle khud try kar liya?)</summary><div class="body">
+    <h3>Soch: school wala column addition</h3>
+    <p>Daayein column se shuru karo. Har column mein teen cheezein jodo: upar ka digit, neeche ka digit, aur pichhle column se aaya carry. Jo jod aaya, use base b ke hisaab se do hisson mein todo:</p>
+    <ul>
+      <li><code>sum % b</code>: is column mein likhne wala digit.</li>
+      <li><code>sum / b</code>: agle column mein jaane wala carry.</li>
+    </ul>
+    <p>Base 8 mein 7 + 1 = 8. Par 8 octal ka digit hai hi nahi. 8 = 1 × 8 + 0, toh 0 likho aur 1 carry. Yeh bilkul waisa hai jaise decimal mein 9 + 1 = 10 par 0 likh kar 1 carry lete ho.</p>
+
+<pre class="snip">carry:   1 1 1 0
+            7 7 7
+         +      1
+         --------
+          1 0 0 0      (base 8)</pre>
+
+    <h3>Loop ki shart mein teen cheezein kyun</h3>
+    <p><code>while (n1 &gt; 0 || n2 &gt; 0 || carry &gt; 0)</code></p>
+    <ul>
+      <li><code>n1 &gt; 0 || n2 &gt; 0</code>: jab tak kisi ek mein bhi digit bache hain. Chhota number pehle khatam ho jaye toh koi dikkat nahi: <code>0 % 10</code> 0 hi deta hai, toh uske digit apne aap 0 maan liye jaate hain.</li>
+      <li><code>carry &gt; 0</code>: dono khatam ho gaye par aakhri column se carry bacha hai. Use bhi likhna hai. 777 + 1 mein chautha digit isi se aata hai.</li>
+    </ul>
+
+    <div class="vz" data-viz="d04-any-base-addition"></div>
+
+<!--code:any-base-addition-->
+<div class="file">code/day04/any-base-addition.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-any-base-addition">#include &lt;iostream&gt;
+using namespace std;
+
+int getSum(int b, int n1, int n2) {
+    int ans = 0;
+    int carry = 0;
+    int power = 1;
+    while (n1 &gt; 0 || n2 &gt; 0 || carry &gt; 0) {
+        int d1 = n1 % 10;
+        int d2 = n2 % 10;
+        n1 = n1 / 10;
+        n2 = n2 / 10;
+
+        int sum = d1 + d2 + carry;
+        int digit = sum % b;
+        carry = sum / b;
+
+        ans = ans + digit * power;
+        power = power * 10;
+    }
+    return ans;
+}
+
+int main() {
+    int b, n1, n2;
+    cin &gt;&gt; b &gt;&gt; n1 &gt;&gt; n2;
+    int ans = getSum(b, n1, n2);
+    cout &lt;&lt; ans &lt;&lt; "\n";
+    return 0;
+}</code></pre>
+<!--/code-->
+
+    <h3>Zaroori lines</h3>
+    <ul>
+      <li><b>Line 9 se 12:</b> dono numbers se ek ek digit nikala aur kaata. <code>% 10</code> aur <code>/ 10</code>, kyunki digits <code>int</code> mein decimal jagahon par hain.</li>
+      <li><b>Line 14:</b> yeh jod aam (decimal) ginti mein hota hai. <code>d1</code>, <code>d2</code> aur <code>carry</code> chhote saade numbers hain.</li>
+      <li><b>Line 15 aur 16:</b> base sirf yahin aata hai. <code>% b</code> aur <code>/ b</code>.</li>
+      <li><b>Line 16:</b> <code>carry</code> har chakkar mein naye sire se set hota hai. Use alag se 0 karne ki zaroorat nahi.</li>
+    </ul>
+
+    <h3>Complexity</h3>
+    <p><b>Time: O(digits)</b>, jahan digits lambe wale number ke hain (plus ek, carry ke liye). <b>Space: O(1).</b></p>
+
+    <h3>Aam galtiyan</h3>
+    <ul>
+      <li>Shart mein <code>carry &gt; 0</code> bhoolna. Tab 777 + 1 ka jawaab 0 aata hai: teeno columns mein 0 likha gaya aur aakhri carry kho gaya.</li>
+      <li><code>sum % 10</code> aur <code>sum / 10</code> likh dena. Tab tum decimal mein jod rahe ho.</li>
+      <li><code>n1 + n2</code> seedha likh dena. <code>+</code> ko base ka kuch nahi pata. 777 + 1 = 778 dega, aur 8 toh octal ka digit bhi nahi hai.</li>
+      <li><code>&amp;&amp;</code> laga dena <code>||</code> ki jagah. Tab loop chhote number ke saath hi ruk jayega.</li>
+    </ul>
+
+    <div class="callout">
+      <p><b>Doosra raasta:</b> pichhle sawaal ki tarah decimal ka pul bhi chalta hai: dono ko decimal banao, <code>+</code> karo, wapas base b mein badlo. Chhote numbers ke liye sahi hai. Par column wala tareeka zyada zaroori hai, kyunki woh tab bhi chalta hai jab number itna lamba ho ki kisi <code>int</code> ya <code>long long</code> mein aaye hi na. Tab digits string, array ya linked list mein hote hain aur yahi loop lagta hai: kal ka "Sum of Two Arrays", Day 30 ka "Add Two Lists" aur LeetCode 67 (Add Binary).</p>
+    </div>
+  </div></details>
+</section>
+
+<!-- ================================================================ subtraction -->
+<section class="problem" id="any-base-subtraction" data-id="d04-any-base-subtraction" data-title="Any Base Subtraction">
+  <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Any Base Subtraction</h2></div>
+
+  <p>Ek base <code>b</code> aur do numbers <code>n1</code>, <code>n2</code> diye hain, dono base <code>b</code> mein. <code>n2</code> hamesha <code>n1</code> se bada ya barabar hai. <b>n2 − n1</b> base <code>b</code> mein print karo. Function: <code>int getDifference(int b, int n1, int n2)</code>.</p>
+  <p><b>Constraints:</b> 2 ≤ b ≤ 10, 0 ≤ n1 ≤ n2, dono base b ke sahi numbers hain, n2 9 digits tak.</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>8
+1
+100</pre></div>
+    <div><h4>Output</h4><pre>77</pre></div>
+  </div>
+
+  <div class="callout try"><p><b>Pehle khud try karo (20 minute).</b> Order dhyan se padho: pehle chhota number (n1) aata hai, phir bada (n2), aur nikalna n2 − n1 hai. Kaagaz par decimal mein 100 − 1 karo aur dekho ki udhaar (borrow) kaise chalta hai.</p></div>
+
+  <details><summary>Hint 1</summary><div class="body"><p>Har column mein: upar ka digit (n2 ka) minus neeche ka digit (n1 ka). Agar jawaab negative aaye toh baayein column se 1 udhaar lo. Woh 1 is column mein aakar <code>b</code> ke barabar hota hai.</p></div></details>
+  <details><summary>Hint 2</summary><div class="body"><p>Ek <code>borrow</code> rakho jo 0 ya −1 ho. <code>digit = d2 + borrow - d1</code>. Agar <code>digit &lt; 0</code>: <code>digit += b</code> aur <code>borrow = -1</code>. Warna <code>borrow = 0</code>. Loop <code>n2 &gt; 0</code> tak.</p></div></details>
+
+  <details class="solution"><summary>Solution dekho (pehle khud try kar liya?)</summary><div class="body">
+    <h3>Soch: column subtraction aur udhaar</h3>
+    <p>Addition mein column bhar jaye toh faaltu hissa <b>aage bhejte</b> hain (carry). Subtraction mein column chhota pad jaye toh aage wale se <b>maangte</b> hain (borrow). Dono mein wahi niyam kaam karta hai: baayein jagah ka 1, daayein jagah ke b ke barabar hai.</p>
+
+<pre class="snip">borrow:  -1 -1  0
+            1  0  0       ← n2 (bada, upar)
+         −        1       ← n1 (chhota, neeche)
+         ----------
+            0  7  7       (base 8)  →  int mein 77</pre>
+
+    <ul>
+      <li><b>Column 1:</b> 0 − 1 = −1. Negative. Udhaar lo: −1 + 8 = 7. Likho 7. Agle column ke liye borrow = −1.</li>
+      <li><b>Column 2:</b> 0 + (−1) − 0 = −1. Phir negative. −1 + 8 = 7. Likho 7. borrow = −1.</li>
+      <li><b>Column 3:</b> 1 + (−1) − 0 = 0. Negative nahi. Likho 0. borrow = 0.</li>
+    </ul>
+    <p>Yahan ek sundar baat hai. Column 2 ke paas dene ko kuch tha hi nahi (uska digit 0 tha), phir bhi usne udhaar "de diya" aur khud negative ho gaya. Phir usne apne baayein wale se maang liya. Udhaar ki yeh zanjeer <code>borrow</code> variable ke zariye apne aap aage badhti hai. Alag se kuch likhna nahi padta.</p>
+
+    <div class="vz" data-viz="d04-any-base-subtraction"></div>
+
+<!--code:any-base-subtraction-->
+<div class="file">code/day04/any-base-subtraction.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-any-base-subtraction">#include &lt;iostream&gt;
+using namespace std;
+
+// returns n2 - n1 in base b (n2 &gt;= n1)
+int getDifference(int b, int n1, int n2) {
+    int ans = 0;
+    int borrow = 0;
+    int power = 1;
+    while (n2 &gt; 0) {
+        int d1 = n1 % 10;
+        int d2 = n2 % 10;
+        n1 = n1 / 10;
+        n2 = n2 / 10;
+
+        int digit = d2 + borrow - d1;
+        if (digit &lt; 0) {
+            digit = digit + b;
+            borrow = -1;
+        } else {
+            borrow = 0;
+        }
+
+        ans = ans + digit * power;
+        power = power * 10;
+    }
+    return ans;
+}
+
+int main() {
+    int b, n1, n2;
+    cin &gt;&gt; b &gt;&gt; n1 &gt;&gt; n2;
+    int ans = getDifference(b, n1, n2);
+    cout &lt;&lt; ans &lt;&lt; "\n";
+    return 0;
+}</code></pre>
+<!--/code-->
+
+    <h3>Zaroori lines</h3>
+    <ul>
+      <li><b>Line 9:</b> shart sirf <code>n2 &gt; 0</code>. n2 bada hai, toh uske digits khatam hone tak n1 ke bhi khatam ho chuke honge. Aur aakhri column kabhi udhaar nahi maangta, isliye <code>borrow</code> ko shart mein rakhne ki zaroorat nahi.</li>
+      <li><b>Line 15:</b> <code>d2 + borrow - d1</code>. <code>borrow</code> 0 ya −1 hai, isliye use <b>joda</b> jaata hai.</li>
+      <li><b>Line 17:</b> <code>digit + b</code>. Udhaar mein b milta hai, 10 nahi.</li>
+      <li><b>Line 20:</b> <code>else</code> mein <code>borrow = 0</code>. Yeh na ho toh ek baar ka −1 hamesha ke liye chipak jayega.</li>
+      <li><b>Line 23:</b> sabse baayein column ka 0 bhi <code>ans</code> mein "juda", par 0 × 100 = 0 hai. Isiliye jawaab 077 nahi, 77 dikhta hai. Aage ke zero apne aap gaayab.</li>
+    </ul>
+
+    <h3>Complexity</h3>
+    <p><b>Time: O(digits)</b>, n2 ke digits. <b>Space: O(1).</b></p>
+
+    <h3>Aam galtiyan</h3>
+    <ul>
+      <li><code>d1 - d2</code> likh dena. Sawaal n2 − n1 hai, toh upar wala digit <code>d2</code> hai.</li>
+      <li><code>digit + 10</code> likhna. Base 10 mein chalega, baaki sab mein galat.</li>
+      <li>Negative number par <code>%</code> lagana. C++ mein <code>-1 % 8</code> ka jawaab <code>-1</code> hota hai, 7 nahi. Isliye yahan <code>if</code> se sambhala gaya hai, <code>digit % b</code> se nahi.</li>
+      <li>n1 bada de dena. Tab aakhri column bhi udhaar maangega aur dene wala koi nahi hoga. Jawaab bematlab aayega. Function is case ke liye bana hi nahi hai.</li>
+    </ul>
+  </div></details>
+</section>
+
+<!-- ================================================================ multiplication -->
+<section class="problem" id="any-base-multiplication" data-id="d04-any-base-multiplication" data-title="Any Base Multiplication">
+  <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Any Base Multiplication</h2></div>
+
+  <p>Ek base <code>b</code> aur do numbers <code>n1</code>, <code>n2</code> diye hain, dono base <code>b</code> mein. Unka guna (product) base <code>b</code> mein print karo. Function: <code>int getProduct(int b, int n1, int n2)</code>.</p>
+  <p><b>Constraints:</b> 2 ≤ b ≤ 10, n1 aur n2 ≥ 0 aur base b ke sahi numbers hain, jawaab 9 digits tak (n1 mein 4 aur n2 mein 3 digits tak hamesha surakshit hai).</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>5
+1220
+31</pre></div>
+    <div><h4>Output</h4><pre>43320</pre></div>
+  </div>
+
+  <div class="callout try"><p><b>Pehle khud try karo (30 minute).</b> Yeh aaj ka sabse bada sawaal hai. Seedha code mat likho. Pehle kaagaz par 123 × 45 school wale tareeke se karo aur likho ki usme kaun kaun se alag kaam hain. Har kaam ek function banega. Ek kaam tumhare paas pehle se likha hua hai.</p></div>
+
+  <details><summary>Hint 1</summary><div class="body"><p>School wale guna mein teen kaam hain. (1) Poore upar wale number ko neeche ke <b>ek digit</b> se guna karna. (2) Us line ko sahi jagah tak baayein khiskana. (3) Saari lines ko jodna. Teesra kaam <code>getSum</code> hai.</p></div></details>
+  <details><summary>Hint 2</summary><div class="body"><p>Ek digit se guna bilkul addition jaisa loop hai: <code>prod = d1 * d2 + carry</code>, digit = <code>prod % b</code>, carry = <code>prod / b</code>. Khiskana matlab <code>int</code> ko 10 ki power se guna karna. Aur lines ko <code>+</code> se nahi, <code>getSum(b, …)</code> se jodna hai.</p></div></details>
+
+  <details class="solution"><summary>Solution dekho (pehle khud try kar liya?)</summary><div class="body">
+    <h3>Soch (upar se): teen kaam, teen functions</h3>
+<pre class="snip">           1 2 2 0          ← n1
+       ×       3 1          ← n2
+       -----------
+           1 2 2 0          ← 1220 × 1              (partial product 1)
+     + 4 2 1 0 0            ← 1220 × 3, ek jagah baayein khiska kar   (partial product 2)
+       -----------
+       4 3 3 2 0            (base 5)</pre>
+    <div class="tscroll"><table class="t">
+      <tr><th>Kaam</th><th>Function</th><th>Naya hai?</th></tr>
+      <tr><td>n1 ko n2 ke ek digit se guna karna</td><td><code>getProductWithSingleDigit(b, n1, d2)</code></td><td>Haan, par dhaancha addition jaisa hai</td></tr>
+      <tr><td>Partial product ko khiskana</td><td><code>single * power</code> (power = 1, 10, 100, …)</td><td>Ek guna</td></tr>
+      <tr><td>Partial products ko jodna</td><td><code>getSum(b, ans, …)</code></td><td>Nahi. Any Base Addition se seedha uthaya</td></tr>
+      <tr><td>n2 ke digits par ghoomna aur upar ke teeno ko jodna</td><td><code>getProduct(b, n1, n2)</code></td><td>Haan, chhota sa manager</td></tr>
+    </table></div>
+
+    <h3>Soch (neeche se): ek digit se guna</h3>
+    <p>Base 5 mein 1220 × 3, daayein se:</p>
+    <ul>
+      <li>0 × 3 + carry 0 = 0. Likho 0, carry 0.</li>
+      <li>2 × 3 + 0 = 6. Base 5 mein 6 = 1 × 5 + 1. Likho 1, carry 1.</li>
+      <li>2 × 3 + 1 = 7 = 1 × 5 + 2. Likho 2, carry 1.</li>
+      <li>1 × 3 + 1 = 4. Likho 4, carry 0.</li>
+    </ul>
+    <p>Jawaab 4210. Niyam addition wala hi hai: jo bana use <code>% b</code> aur <code>/ b</code> se todo. Fark do hain. Jod ki jagah guna hai. Aur carry ab 1 se bada bhi ho sakta hai (base 10 mein 9 × 9 = 81, carry 8).</p>
+    <p>Loop ki shart <code>n1 &gt; 0 || carry &gt; 0</code> hai. Yahan sirf ek number chal raha hai, doosra toh ek digit hai. Aakhri carry ke liye wahi baat jo addition mein thi.</p>
+
+    <h3>Khiskana aur jodna</h3>
+    <p>n2 ka pehla digit × 1 wali jagah ka hai, doosra × b wali jagah ka, teesra × b² wali ka. Toh doosre digit ka partial product ek jagah baayein khiskana hai. Hamare <code>int</code> wale tareeke mein ek jagah baayein khiskana matlab <b>10 se guna</b> (4210 → 42100). Isiliye <code>getProduct</code> mein bhi ek <code>power</code> hai jo 1, 10, 100 hota jaata hai.</p>
+    <p>Phir <code>ans = getSum(b, ans, single * power)</code>. <code>ans</code> chalta hua jod hai: har naya partial product usme base b ke niyam se judta hai.</p>
+
+    <p>Animation mein <b>P</b> wali line partial product hai, jo digit digit banti hai aur phir khisakti hai. <b>=</b> wali line ab tak ka jod hai. Call stack mein dekho ki <code>getProduct</code> kaise baari baari do helpers ko bulata hai. Yahan dabbe bahut hain, isliye har function ke saare dabbe uske frame ke andar likhe hain, aur neeche wala Variables panel sirf woh chaar dabbe bada karke dikhata hai jo us waqt kaam aa rahe hain.</p>
+
+    <div class="vz" data-viz="d04-any-base-multiplication"></div>
+
+<!--code:any-base-multiplication-->
+<div class="file">code/day04/any-base-multiplication.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-any-base-multiplication">#include &lt;iostream&gt;
+using namespace std;
+
+int getSum(int b, int n1, int n2) {
+    int ans = 0;
+    int carry = 0;
+    int power = 1;
+    while (n1 &gt; 0 || n2 &gt; 0 || carry &gt; 0) {
+        int d1 = n1 % 10;
+        int d2 = n2 % 10;
+        n1 = n1 / 10;
+        n2 = n2 / 10;
+
+        int sum = d1 + d2 + carry;
+        int digit = sum % b;
+        carry = sum / b;
+
+        ans = ans + digit * power;
+        power = power * 10;
+    }
+    return ans;
+}
+
+int getProductWithSingleDigit(int b, int n1, int d2) {
+    int ans = 0;
+    int carry = 0;
+    int power = 1;
+    while (n1 &gt; 0 || carry &gt; 0) {
+        int d1 = n1 % 10;
+        n1 = n1 / 10;
+
+        int prod = d1 * d2 + carry;
+        int digit = prod % b;
+        carry = prod / b;
+
+        ans = ans + digit * power;
+        power = power * 10;
+    }
+    return ans;
+}
+
+int getProduct(int b, int n1, int n2) {
+    int ans = 0;
+    int power = 1;
+    while (n2 &gt; 0) {
+        int d2 = n2 % 10;
+        n2 = n2 / 10;
+
+        int single = getProductWithSingleDigit(b, n1, d2);
+        ans = getSum(b, ans, single * power);
+        power = power * 10;
+    }
+    return ans;
+}
+
+int main() {
+    int b, n1, n2;
+    cin &gt;&gt; b &gt;&gt; n1 &gt;&gt; n2;
+    int ans = getProduct(b, n1, n2);
+    cout &lt;&lt; ans &lt;&lt; "\n";
+    return 0;
+}</code></pre>
+<!--/code-->
+
+    <h3>Zaroori lines</h3>
+    <ul>
+      <li><b>Line 4 se 22:</b> <code>getSum</code> bina ek akshar badle Any Base Addition se aaya hai. Jaancha hua function dobara use karne ka yahi fayda hai.</li>
+      <li><b>Line 28:</b> shart mein <code>carry &gt; 0</code>. 4 × 4 base 5 mein 31 hota hai: ek digit × ek digit bhi do digit de sakta hai.</li>
+      <li><b>Line 32 se 34:</b> ek digit se guna ka dil. <code>d1 * d2 + carry</code> aam ginti mein, phir <code>% b</code> aur <code>/ b</code>.</li>
+      <li><b>Line 49:</b> stack yahan teen frame gehra hota hai: <code>main</code> → <code>getProduct</code> → <code>getProductWithSingleDigit</code>.</li>
+      <li><b>Line 50:</b> pehle <code>single * power</code> ka hisaab hota hai (khiskana), phir <code>getSum</code> call hota hai, phir uska jawaab <code>ans</code> mein jaata hai.</li>
+      <li><b>Teen alag <code>ans</code>, teen alag <code>power</code>.</b> Teeno functions mein yahi naam hain aur koi kisi se nahi takrata. Har frame ke dabbe uske apne hain.</li>
+    </ul>
+
+    <h3>Complexity</h3>
+    <p>Maan lo n1 mein p digits hain aur n2 mein q. Bahar ka loop q baar chalta hai. Har baar ek digit se guna (lagbhag p chakkar) aur ek <code>getSum</code> (zyada se zyada p + q chakkar) hota hai.</p>
+    <p><b>Time: O(q × (p + q)).</b> Dono lagbhag barabar lambe hon toh O(digits²). <b>Space: O(1)</b>, stack kabhi teen frame se gehra nahi jaata.</p>
+
+    <h3>Aam galtiyan</h3>
+    <ul>
+      <li><b><code>ans = ans + single * power</code> likh dena.</b> Yeh sabse aam galti hai. <code>+</code> decimal mein jodta hai, carry 10 par banata hai, b par nahi. Base 5 mein 44 × 11 karo: partial products 44 aur 440 hain. <code>+</code> se 484 aata hai (8 toh base 5 ka digit bhi nahi). <code>getSum</code> se sahi jawaab 1034 aata hai.</li>
+      <li><b>Khiskana bhoolna.</b> Tab saare partial products ek hi jagah jud jaate hain.</li>
+      <li><b><code>power * b</code> likhna.</b> Khiskana <code>int</code> ki decimal jagah mein hota hai, toh 10.</li>
+      <li><b>n2 ke digit 0 par ghabrana.</b> Tab <code>single</code> 0 aata hai aur <code>getSum</code> mein kuch nahi judta. Par <code>power</code> phir bhi 10 guna hona chahiye, warna agla partial product galat jagah baithega. Code mein yeh apne aap hota hai.</li>
+      <li><b>Overflow.</b> p digit × q digit ka jawaab p + q digits tak ka ho sakta hai. 5 digit × 5 digit = 10 digit, jo <code>int</code> mein nahi aayega. Bade numbers ke liye teeno functions mein <code>long long</code> lo (18 digits tak), aur usse aage string.</li>
+    </ul>
+
+    <div class="callout">
+      <p><b>Yeh sawaal itna zaroori kyun hai?</b> Number system ke liye nahi. Isliye ki yahan pehli baar ek bada kaam chhote functions mein toda gaya, aur har function ko alag se socha aur jaancha ja sakta tha. Aage ke har bade sawaal (N Queens, Merge Sort, Dijkstra) mein yahi karna hai: pehle kaam ke tukde pehchano, phir har tukde ko function banao.</p>
+    </div>
+  </div></details>
+</section>
+
+<!-- ================================================================ java to c++ -->
+<section id="java-cpp" data-title="Java se C++">
+  <div class="sec-head"><h2>Video Java mein hai, yahan C++: aaj ka fark</h2></div>
+  <p>Logic dono mein ek hai. Functions ke maamle mein do cheezein alag hain: function kahan rehta hai, aur file mein kis order mein likha jaata hai.</p>
+  <div class="tscroll"><table class="t">
+    <tr><th>Baat</th><th>Java (video mein)</th><th>C++ (is course mein)</th></tr>
+    <tr><td>Function kahan likhte hain</td><td>Hamesha class ke andar: <code>public static int factorial(int n) { }</code>. Wahan ise <b>method</b> kehte hain.</td><td>Class ke bahar, seedha file mein: <code>int factorial(int n) { }</code>. Ise <b>free function</b> kehte hain. <code>public</code> ya <code>static</code> likhne ki zaroorat nahi.</td></tr>
+    <tr><td>File mein order</td><td>Koi fark nahi padta. <code>main</code> upar ho aur <code>factorial</code> neeche, tab bhi chalta hai.</td><td>Function use hone se <b>pehle</b> compiler ko dikhna chahiye. Ya toh use <code>main</code> se upar likho, ya upar sirf uska prototype likh do.</td></tr>
+    <tr><td><code>int</code> jaise types ka pass hona</td><td>Pass by value (copy)</td><td>Pass by value (copy). C++ mein <code>int&amp;</code> se reference bhi de sakte ho (Day 5).</td></tr>
+    <tr><td><code>return</code> bhool gaye</td><td>Compile hi nahi hota</td><td>Compile ho jaata hai, <code>-Wall</code> sirf warning deta hai, aur chalne par kachra value milti hai.</td></tr>
+    <tr><td>Input</td><td><code>int n = scn.nextInt();</code></td><td><code>int n; cin &gt;&gt; n;</code></td></tr>
+  </table></div>
+
+  <h3>Prototype: function ka sirf parichay</h3>
+  <p>Agar tumhe <code>main</code> sabse upar chahiye, toh function ki pehli line semicolon ke saath upar likh do. Ise <b>prototype</b> ya declaration kehte hain. Yeh compiler se kehta hai: "is naam ka function hai, yeh leta hai aur yeh lautata hai. Poora code neeche milega."</p>
+<pre class="snip"><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int factorial(int n);          // prototype: sirf parichay, body nahi
+
+int main() {
+    cout &lt;&lt; factorial(5) &lt;&lt; "\n";   // compiler ko pata hai ki factorial kya hai
+    return 0;
+}
+
+int factorial(int n) {         // definition: poora code
+    int fact = 1;
+    for (int i = 1; i &lt;= n; i++) {
+        fact = fact * i;
+    }
+    return fact;
+}</code></pre>
+  <p>Is course mein hum functions ko <code>main</code> se upar hi likhenge, jaise aaj kiya. Tab prototype ki zaroorat nahi padti.</p>
+</section>
+
+<!-- ================================================================ practice -->
+<section id="practice" data-id="d04-practice" data-title="Practice set">
+  <div class="sec-head"><span class="kind problem">Practice</span><h2>Practice set: ab bina sahare ke</h2></div>
+  <p>Yeh sawaal is page par solve nahi kiye gaye hain. Inhe khud lagao. Order aasaan se mushkil hai. Kam se kam pehle chaar aaj hi karo. Har ek ko function ke roop mein likho.</p>
+
+  <div class="tscroll"><table class="t">
+    <tr><th>#</th><th>Sawaal</th><th>Kya practice hoga</th><th>Target</th></tr>
+    <tr><td>1</td><td>Khud banao: <code>bool isValidInBase(int n, int b)</code>. True lautao agar n ka har digit b se chhota hai (jaise 1172, 8 → true; 1182, 8 → false).</td><td>Digit loop, flag, jaldi <code>return</code></td><td>O(digits)</td></tr>
+    <tr><td>2</td><td><a href="https://leetcode.com/problems/sum-of-digits-in-base-k/" rel="noopener">LeetCode 1837. Sum of Digits in Base K</a></td><td>Decimal to any base wala loop, par digits ko jodna hai</td><td>O(log<sub>k</sub> n)</td></tr>
+    <tr><td>3</td><td><a href="https://leetcode.com/problems/number-of-1-bits/" rel="noopener">LeetCode 191. Number of 1 Bits</a></td><td>Digit Frequency + binary: n ke binary roop mein 1 kitni baar hai</td><td>O(log n)</td></tr>
+    <tr><td>4</td><td><a href="https://leetcode.com/problems/base-7/" rel="noopener">LeetCode 504. Base 7</a></td><td>Decimal to any base, par negative number aur 0 bhi sambhalne hain. Jawaab string mein</td><td>O(log n)</td></tr>
+    <tr><td>5</td><td><a href="https://leetcode.com/problems/excel-sheet-column-number/" rel="noopener">LeetCode 171. Excel Sheet Column Number</a></td><td>Any base to decimal, base 26 ke saath (A = 1, …, Z = 26)</td><td>O(length)</td></tr>
+    <tr><td>6</td><td><a href="https://leetcode.com/problems/add-binary/" rel="noopener">LeetCode 67. Add Binary</a> (mushkil)</td><td>Any Base Addition, par digits string mein hain aur number bahut lamba ho sakta hai</td><td>O(max length)</td></tr>
+  </table></div>
+
+  <details><summary>Sawaal 1 ka hint</summary><div class="body"><p>Digit Frequency wala loop. Jaise hi koi digit <code>&gt;= b</code> mile, turant <code>return false;</code>. Loop poora chal gaya toh <code>return true;</code>. Function mein <code>return</code> hi <code>break</code> ka kaam kar deta hai.</p></div></details>
+  <details><summary>Sawaal 2 ka hint</summary><div class="body"><p>Tumhe base-k ka number banana hi nahi hai. Bas <code>n % k</code> ko ek sum mein jodte jao aur <code>n = n / k</code> karo. <code>power</code> ki zaroorat nahi.</p></div></details>
+  <details><summary>Sawaal 3 ka hint</summary><div class="body"><p><code>n % 2</code> binary ka aakhri digit hai. Woh 1 ho toh count badhao. Phir <code>n = n / 2</code>. Binary number banane ki zaroorat nahi, isliye overflow ka darr bhi nahi.</p></div></details>
+  <details><summary>Sawaal 4 ka hint</summary><div class="body"><p>Pehle sign yaad rakh lo aur number ko positive bana lo. Phir aaj wala loop. 0 ke liye alag se <code>"0"</code> lautao, kyunki loop 0 par chalta hi nahi. Digit ko character banane ke liye <code>char('0' + digit)</code>, aur use string ke <b>aage</b> jodo.</p></div></details>
+  <details><summary>Sawaal 5 ka hint</summary><div class="body"><p>String ko baayein se padho aur har akshar par <code>ans = ans * 26 + (c - 'A' + 1)</code> karo. Yeh wahi "digit × jagah ki keemat" hai, bas baayein se chalne par <code>power</code> rakhne ki jagah purane jawaab ko base se guna kar dete hain.</p></div></details>
+  <details><summary>Sawaal 6 ka hint</summary><div class="body"><p>Do index rakho jo dono strings ke end se shuru hon. Loop ki shart wahi teen hisson wali: pehla index bacha hai, ya doosra, ya carry. Digit nikalne ke liye <code>s[i] - '0'</code>. Jawaab ulta banega, end mein use palat do. Strings Day 8 mein detail se aayengi. Tab yeh sawaal dobara dekhna.</p></div></details>
+</section>
+
+<!-- ================================================================ quiz -->
+<section id="quiz" data-id="d04-quiz" data-title="Quiz">
+  <div class="sec-head"><span class="kind lesson">Quiz</span><h2>Quiz: 5 sawaal, bina code dekhe</h2></div>
+  <p>Pehle jawaab zor se bolo ya likho. Phir kholo.</p>
+
+  <details><summary>1. <code>main</code> ne <code>nCr(5, 2)</code> bulaya aur abhi <code>factorial(3)</code> chal raha hai. Stack par kitne frame hain? <code>factorial</code> apna <code>n</code> badal de toh <code>nCr</code> ka <code>n</code> kyun nahi badlega?</summary><div class="body">
+    <p>Teen frame: neeche <code>main</code> (line 22 par ruka), beech mein <code>nCr</code> (line 15 par ruka), upar <code>factorial(3)</code>. Pehle ke do factorial frame aa kar ja chuke hain. <code>factorial</code> ka <code>n</code> uske apne frame ka dabba hai jisme call ke waqt value copy hui thi (pass by value). Naam ek hone se dabbe ek nahi ho jaate.</p>
+  </div></details>
+
+  <details><summary>2. Decimal to Any Base mein <code>n % b</code> sabse pehle <b>sabse daayein</b> wala digit hi kyun deta hai?</summary><div class="body">
+    <p>Base b mein sabse daayein jagah ko chhod kar har jagah ki keemat b ka multiple hai. Toh b se bhaag dene par baaki saari jagahein poori kat jaati hain aur shesh mein sirf sabse daayein wala digit bachta hai. <code>n / b</code> phir number ko ek jagah daayein khiska deta hai, toh agla <code>% b</code> agla digit deta hai.</p>
+  </div></details>
+
+  <details><summary>3. Ek function mein <code>n % b</code> ke saath <code>power * 10</code> hai, doosre mein <code>n % 10</code> ke saath <code>power * b</code>. Yeh ulta-pulta kyun?</summary><div class="body">
+    <p>Kyunki base-b ka number <code>int</code> mein decimal digits ki tarah rakha hai. Decimal → base b mein hume base-b ke digit <i>banane</i> hain (<code>% b</code>) aur unhe <code>int</code> ki decimal jagahon par <i>rakhna</i> hai (<code>× 10</code>). Base b → decimal mein digit pehle se decimal jagahon par rakhe hain (<code>% 10</code>) aur hume unki asli keemat chahiye (<code>× b</code>).</p>
+  </div></details>
+
+  <details><summary>4. Any Base Addition ke loop se <code>carry &gt; 0</code> hata diya. Base 8 mein 777 + 1 ka kya jawaab aayega, aur kyun?</summary><div class="body">
+    <p>0. Teeno columns mein sum 8 banta hai, toh har baar digit 0 likha jaata hai aur carry 1 banta hai. Teesre column ke baad n1 aur n2 dono 0 hain, toh loop ruk jaata hai. Aakhri carry kabhi likha hi nahi gaya. Jawaab 000, yaani 0. Sahi jawaab 1000 hai.</p>
+  </div></details>
+
+  <details><summary>5. Multiplication mein partial products ko <code>getSum</code> se kyun jodte hain? <code>ans + single * power</code> mein kya kharabi hai, jabki 1220 × 31 (base 5) par woh bhi 43320 deta hai?</summary><div class="body">
+    <p><code>+</code> decimal mein jodta hai, yaani carry tab banata hai jab column 10 tak pahunche. Base b mein carry b par banna chahiye. 1220 + 42100 mein koi bhi column 5 tak nahi pahunchta, isliye wahan dono tareeke ek hi jawaab dete hain. Yeh sirf ittefaq hai. Base 5 mein 44 × 11 par <code>+</code> se 484 aata hai, jo base 5 ka number bhi nahi hai. Sahi jawaab 1034 hai. Sabak: ek sample pass hone se code sahi saabit nahi hota. Aisa input socho jo carry banaye.</p>
+  </div></details>
+</section>
+
+<!-- ================================================================ summary -->
+<section id="summary" data-title="Summary">
+  <div class="sec-head"><h2>Aaj kya seekha</h2></div>
+  <p>Aaj do cheezein aayi. Function: kaam ko naam dena, use dobara use karna, aur yeh jaanna ki har call ka apna frame hota hai. Number system: base b mein har jagah apne daayein wali se b guna keemat ki hai, aur isi ek baat se badalna, jodna, ghatana aur guna karna nikal aata hai.</p>
+
+  <div class="tscroll"><table class="t">
+    <tr><th>Pattern</th><th>Kab use karna hai</th><th>Aaj kahan aaya</th></tr>
+    <tr><td><b>Logic function mein, <code>main</code> sirf input / call / print</b></td><td>Hamesha. LeetCode aur interview isi roop mein poochte hain</td><td>Saare sawaal</td></tr>
+    <tr><td><b>Call stack</b>: har call ka naya frame, <code>return</code> par pop</td><td>Jab samajhna ho ki kaunsa variable kiska hai aur program kahan ruka hai. Recursion ki neev</td><td>Functions lesson, Any Base Multiplication</td></tr>
+    <tr><td><b>Pass by value</b>: function ko copy milti hai</td><td>Function apna parameter befikr hokar kaat sakta hai</td><td>Pass by value lesson, Digit Frequency</td></tr>
+    <tr><td><b>Baar baar bhaag</b>: <code>n % b</code> digit, <code>n / b</code> baaki</td><td>Kisi value ke digits kisi base mein chahiye hon</td><td>Decimal to Any Base</td></tr>
+    <tr><td><b>Digit × jagah ki keemat</b>, <code>power</code> har baar guna</td><td>Likhe hue digits se asli value banani ho</td><td>Any Base to Decimal</td></tr>
+    <tr><td><b><code>power</code> se digit ko jagah dena</b> (<code>ans += digit * power</code>)</td><td>Digits daayein se baayein mil rahe hon aur number usi order mein banana ho</td><td>Paanchon number system wale sawaal</td></tr>
+    <tr><td><b>Pul wala tareeka</b>: A → beech ka roop → B</td><td>Seedha raasta mushkil ho par dono aadhe raaste aate hon</td><td>Any Base to Any Base</td></tr>
+    <tr><td><b>Column ka hisaab, carry ya borrow ke saath</b>: <code>% b</code> likho, <code>/ b</code> aage bhejo</td><td>Digit digit karke jodna, ghatana, guna karna. Lambe numbers, arrays, linked lists</td><td>Addition, Subtraction, Multiplication</td></tr>
+    <tr><td><b>Bade kaam ko chhote functions mein todna</b></td><td>Jab sawaal mein kai alag kaam dikhein. Purane functions dobara use karo</td><td>Any Base to Any Base, Any Base Multiplication</td></tr>
+  </table></div>
+
+  <div class="callout ok"><p><b>Kal (Day 5):</b> arrays. Ek naam ke neeche bahut saare dabbe, ek line mein. Array memory mein kaise baithta hai, function ko kaise diya jaata hai (yahan pass by reference aayega), aur phir sawaal: span, find element, bar chart, reverse, rotate, inverse. "Sum of Two Arrays" aur "Difference of Two Arrays" mein aaj wala carry aur borrow phir milega, bas digits ab array mein honge.</p></div>
+</section>
+
+<nav class="daynav" aria-label="Din badlo">
+  <a href="day03.html">← Day 03</a>
+  <a href="../index.html">Home</a>
+  <a href="day05.html">Day 05 →</a>
+</nav>
+
+</main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="../assets/viz.js"></script>
+<script src="day04.viz.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,1358 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 05: Arrays: shuruaat — DSA Level 1 in C++</title>
+<script>try{var t=localStorage.getItem('dsa1.theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <a class="brand" href="../index.html">DSA Level 1 <b>in C++</b></a>
+  <span class="pill">Day 05 / 45</span>
+  <span class="grow"></span>
+  <span class="pill" id="day-count"></span>
+  <button class="icon-btn" id="theme" type="button" aria-label="Light ya dark theme badlo">◐ Theme</button>
+</div>
+
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Is page ke hisse"></nav>
+
+<main data-day="5">
+
+<header class="day-head">
+  <div class="eyebrow">Module 1 · Programming ki neev · Day 05</div>
+  <h1>Arrays: shuruaat</h1>
+  <p class="lede">Ab tak har value ka apna alag dabba tha. Aaj ek hi naam ke neeche bahut saare dabbe rakhna seekhenge: array. Pehle samjhenge ki array memory mein kaise baithta hai aur function ko dene par kya hota hai. Phir aath sawaal, jinse chhe patterns niklenge jo poore course mein kaam aayenge.</p>
+  <div class="meta">
+    <span class="pill">⏱ Lagbhag 5 ghante</span>
+    <span class="pill">2 lessons</span>
+    <span class="pill">8 sawaal</span>
+    <span class="pill">10 animations</span>
+  </div>
+  <ul class="checklist" id="checklist"></ul>
+</header>
+
+<!-- ================================================================ videos -->
+<section id="videos" data-title="Source videos">
+  <div class="sec-head"><h2>Aaj ke source videos</h2></div>
+  <p>Yeh page Pepcoding playlist ke in videos ka syllabus cover karta hai. Explanation yahan naye sire se likhi gayi hai. Video dekhna zaroori nahi hai, par chaho toh saath mein dekh sakte ho.</p>
+<!--videos:91-102,360-365-->
+<ul class="videos">
+  <li><span class="len">6:21</span><a href="https://www.youtube.com/watch?v=RdcvXoM3ZYM&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Introduction to Arrays</a></li>
+  <li><span class="len">15:08</span><a href="https://www.youtube.com/watch?v=QolHb2UaFJc&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Arrays - Memory</a></li>
+  <li><span class="len">0:57</span><a href="https://www.youtube.com/watch?v=8erugyv3WDA&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Span of an Array | Question</a></li>
+  <li><span class="len">5:45</span><a href="https://www.youtube.com/watch?v=1SsXm5TI8W4&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Span of an Array | Solution</a></li>
+  <li><span class="len">1:09</span><a href="https://www.youtube.com/watch?v=awuSQW2F0AM&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Find Element in Array | Question</a></li>
+  <li><span class="len">3:53</span><a href="https://www.youtube.com/watch?v=3AcyounXhfg&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Find element in an Array | Solution</a></li>
+  <li><span class="len">0:54</span><a href="https://www.youtube.com/watch?v=85gIj4eBdBA&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Bar Chart | Question</a></li>
+  <li><span class="len">7:36</span><a href="https://www.youtube.com/watch?v=L-0IxqvYQKs&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Bar Chart | Solution</a></li>
+  <li><span class="len">1:18</span><a href="https://www.youtube.com/watch?v=aSb29e8OoZs&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Sum of two arrays | Question</a></li>
+  <li><span class="len">11:23</span><a href="https://www.youtube.com/watch?v=BzJK1zNXwcU&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Sum of two arrays | Solution</a></li>
+  <li><span class="len">1:24</span><a href="https://www.youtube.com/watch?v=LQom9iFG1F0&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Difference of two arrays | Question</a></li>
+  <li><span class="len">15:56</span><a href="https://www.youtube.com/watch?v=jKyuWD8XKjw&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Difference of two arrays | Solution</a></li>
+  <li><span class="len">1:09</span><a href="https://www.youtube.com/watch?v=RJITdlWR1-g&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Reverse an Array - Question | Functions and Arrays | Data Structures and Algorithms in JAVA</a></li>
+  <li><span class="len">2:41</span><a href="https://www.youtube.com/watch?v=CuvSfyO5iRU&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Reverse an Array - Solution | Functions and Arrays | Data Structures and Algorithms in JAVA</a></li>
+  <li><span class="len">3:20</span><a href="https://www.youtube.com/watch?v=ZictKDbUWak&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Rotate an Array - Question | Functions and Arrays | Data Structures and Algorithms in JAVA</a></li>
+  <li><span class="len">9:24</span><a href="https://www.youtube.com/watch?v=8RErc0VXAo8&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Rotate an Array - Solution | Functions and Arrays | Data Structures and Algorithms in JAVA</a></li>
+  <li><span class="len">1:06</span><a href="https://www.youtube.com/watch?v=TCDPgRgCNr0&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Inverse of an Array - Question | Functions and Arrays | Data Structures and Algorithms in JAVA</a></li>
+  <li><span class="len">2:47</span><a href="https://www.youtube.com/watch?v=1NvhnN56NKc&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Inverse of an Array - Solution | Functions and Array | Data Structures and Algorithms in JAVA</a></li>
+</ul>
+<!--/videos-->
+</section>
+
+<!-- ================================================================ warm-up -->
+<section id="warmup" data-title="Warm-up">
+  <div class="sec-head"><h2>Warm-up: 20 minute, sirf yaad se</h2></div>
+  <p>Naya shuru karne se pehle teen purane sawaal dobara likho. Solution mat kholo. Jahan atko, wahi tumhari kamzor jagah hai.</p>
+  <ul>
+    <li><a href="day01.html#is-prime">Is a Number Prime?</a> (Day 1). Yaad karo: loop kahan tak chalta hai aur kyun.</li>
+    <li><a href="day02.html#gcd-lcm">GCD and LCM</a> (Day 2). Bhaag dete jao jab tak bacha hua 0 na ho jaye.</li>
+    <li><a href="day04.html#any-base-addition">Any Base Addition</a> (Day 4). Isko dhyan se karo: aaj ke do sawaal isi carry wale idea par chalte hain.</li>
+  </ul>
+</section>
+
+<!-- ================================================================ arrays -->
+<section class="lesson" id="arrays" data-id="d05-arrays" data-title="Arrays">
+  <div class="sec-head"><span class="kind lesson">Lesson</span><h2>Array: ek naam, bahut saare dabbe</h2></div>
+
+  <p>Maan lo ek class ke 100 students ke marks rakhne hain. Ab tak ke tareeke se 100 variable banane padenge: <code>m1</code>, <code>m2</code>, … <code>m100</code>. Yeh likhna hi mushkil hai. Usse badi dikkat yeh hai ki in par loop nahi chal sakta. "Sabka jod nikalo" ke liye bhi 100 naam haath se likhne padenge. Aur agar students kitne hain yeh user bataye, toh yeh tareeka chalega hi nahi.</p>
+
+  <p>Iska hal <b>array</b> hai. Array mein <b>naam ek hota hai aur dabbe bahut saare</b>. Har dabbe ka ek number hota hai jise <b>index</b> kehte hain. Index hamesha <b>0 se shuru</b> hota hai.</p>
+
+<pre class="snip">index:      0      1      2      3      4
+arr:     [ 10 ] [ 20 ] [ 30 ] [ 40 ] [ 50 ]
+address:  1000   1004   1008   1012   1016      (maan lo arr 1000 par shuru hota hai)</pre>
+
+  <p><code>arr[2]</code> ka matlab hai "arr ka index 2 wala dabba", yaani 30. Index ki jagah variable bhi aa sakta hai: <code>arr[i]</code>. Yahi asli taaqat hai, kyunki ab ek loop <code>i</code> ko 0 se n − 1 tak ghuma kar saare dabbon par kaam kar sakta hai.</p>
+
+  <h3>Array ki chaar pakki baatein</h3>
+  <ol>
+    <li><b>Sab dabbe ek hi type ke hote hain.</b> <code>int</code> ka array hai toh har dabba <code>int</code> hai, yaani har dabba 4 bytes ka.</li>
+    <li><b>Dabbe memory mein ek ke baad ek, sat kar baithe hote hain.</b> Beech mein koi khaali jagah nahi.</li>
+    <li><b>Index 0 se shuru hota hai.</b> n dabbon ka aakhri index n − 1 hai, n nahi.</li>
+    <li><b>Kisi bhi dabbe tak seedha pahunch sakte ho.</b> <code>arr[i]</code> ka kharcha O(1) hai, array kitna bhi bada ho.</li>
+  </ol>
+
+  <h3><code>arr[i]</code> O(1) kyun hai?</h3>
+  <p>Kyunki computer dabba <i>dhoondhta</i> nahi, uska address <i>nikaal</i> leta hai. Pehli do baaton ki wajah se yeh ek chhota sa hisaab hai:</p>
+<pre class="snip">arr[i] ka address = array ka shuruaati address + i × (ek dabbe ka size)
+
+arr[3] ka address = 1000 + 3 × 4 = 1012</pre>
+  <p>Ek guna aur ek jod. Array mein 5 dabbe hon ya 50 lakh, kaam utna hi hai. Isi ko <b>address arithmetic</b> kehte hain. Index 0 se shuru hone ki wajah bhi yahi hai: index asal mein batata hai ki shuruaat se <i>kitne dabbe chhod kar</i> jaana hai. Pehle dabbe ke liye 0 dabbe chhodne hain.</p>
+
+  <h3>C++ mein array: <code>vector</code></h3>
+  <p>C++ mein array banane ke do tareeke hain: purana <b>raw array</b> (<code>int arr[5];</code>) aur <b><code>std::vector</code></b>. Is poore course mein hum <code>vector&lt;int&gt;</code> use karenge. Wajah table mein hai.</p>
+
+  <div class="tscroll"><table class="t">
+    <tr><th>Baat</th><th>Raw array <code>int arr[5];</code></th><th><code>vector&lt;int&gt; arr(n);</code></th></tr>
+    <tr><td>Size kab tay hota hai</td><td>Code likhte waqt. Standard C++ mein <code>int arr[n];</code> (jahan n input se aaye) allowed nahi hai. g++ ise chala deta hai, par har compiler nahi.</td><td>Program chalte waqt. n input se aa sakta hai.</td></tr>
+    <tr><td>Apna size pata hai?</td><td>Nahi. Size alag variable mein rakhna padta hai.</td><td>Haan: <code>arr.size()</code></td></tr>
+    <tr><td>Shuruaati values</td><td>Function ke andar bana ho toh kachra</td><td>Sab 0</td></tr>
+    <tr><td>Function ko dena</td><td>Size kho jaata hai (agla lesson)</td><td>Poori cheez jaati hai, size ke saath</td></tr>
+    <tr><td>Baad mein bada ho sakta hai?</td><td>Nahi</td><td>Haan, <code>push_back</code> se (Day 8)</td></tr>
+  </table></div>
+
+  <p><code>vector</code> ke itne tareeke abhi ke liye kaafi hain:</p>
+<pre class="snip"><code class="language-cpp">#include &lt;vector&gt;
+
+vector&lt;int&gt; arr(n);            // n dabbe, sab 0
+vector&lt;int&gt; ones(n, 1);        // n dabbe, sab 1
+vector&lt;int&gt; marks = {10, 20, 30};   // seedhi values, size 3
+
+arr[i] = 7;                    // index i par likhna
+int x = arr[i];                // index i se padhna
+int len = (int)arr.size();     // kitne dabbe hain</code></pre>
+
+  <p>Neeche ka program <code>n</code> padhta hai, phir <code>n</code> numbers ek array mein bharta hai, phir unhe print karta hai. Yeh teen kaam (banana, bharna, ghoomna) aaj ke har sawaal ki shuruaat hain. Animation mein address wala hisaab bhi dekho.</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>5
+10 20 30 40 50</pre></div>
+    <div><h4>Output</h4><pre>10
+20
+30
+40
+50</pre></div>
+  </div>
+
+  <div class="vz" data-viz="d05-array-basics"></div>
+
+<!--code:array-basics-->
+<div class="file">code/day05/array-basics.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-array-basics">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+
+    vector&lt;int&gt; arr(n);
+    for (int i = 0; i &lt; n; i++) {
+        cin &gt;&gt; arr[i];
+    }
+
+    for (int i = 0; i &lt; (int)arr.size(); i++) {
+        cout &lt;&lt; arr[i] &lt;&lt; "\n";
+    }
+    return 0;
+}</code></pre>
+<!--/code-->
+
+  <h3>Zaroori lines</h3>
+  <ul>
+    <li><b>Line 2:</b> <code>#include &lt;vector&gt;</code>. Iske bina compiler <code>vector</code> ko nahi pehchanta.</li>
+    <li><b>Line 9:</b> <code>vector&lt;int&gt; arr(n);</code> Gol bracket mein size hai. <code>&lt;int&gt;</code> batata hai ki har dabbe ka type kya hai.</li>
+    <li><b>Lines 10 se 12:</b> array ka sabse aam loop: <code>i = 0</code> se shuru, <code>i &lt; n</code> tak. <code>i &lt;= n</code> likha toh ek dabba aage nikal jaoge.</li>
+    <li><b>Line 14:</b> yahan <code>n</code> ki jagah <code>arr.size()</code> se bhi wahi kaam hua. Jab array kisi function ke paas jaata hai toh uske paas <code>n</code> nahi hota, <code>arr.size()</code> hota hai.</li>
+  </ul>
+
+  <div class="callout">
+    <p><b><code>(int)arr.size()</code> kyun likha?</b> <code>size()</code> jo number deta hai woh <b>unsigned</b> hota hai, yaani kabhi negative nahi ho sakta. <code>int i</code> ko unsigned se compare karne par <code>-Wall</code> warning deta hai. Isse bada khatra yeh hai: khaali vector par <code>arr.size() - 1</code> ka jawaab −1 nahi, ek bahut bada positive number aata hai. Isliye is course mein size ko pehle <code>int</code> bana lete hain.</p>
+  </div>
+
+  <h3>Input ek line mein ho ya alag lines mein?</h3>
+  <p>Day 1 mein dekha tha ki <code>cin &gt;&gt;</code> ke liye space aur Enter ek jaise hain. Isliye <code>10 20 30 40 50</code> ek line mein ho ya paanch lines mein, yahi code chalega. Aaj ke har sawaal ka input isi shakal ka hai: pehle <code>n</code>, phir <code>n</code> numbers.</p>
+
+  <h3>Sirf padhna ho toh: range-for</h3>
+  <p>Jab index ki zaroorat na ho aur bas har value chahiye, toh yeh chhota roop bhi hai. Aaj ke sawaalon mein index chahiye, isliye hum index wala loop hi likhenge.</p>
+<pre class="snip"><code class="language-cpp">for (int val : arr) {       // "arr ki har value ke liye"
+    cout &lt;&lt; val &lt;&lt; "\n";
+}</code></pre>
+
+  <h3>Raw array ek baar dekh lo</h3>
+  <p>Purane code aur kai interview sawaalon mein yeh milega, isliye pehchan zaroori hai:</p>
+<pre class="snip"><code class="language-cpp">int marks[5];                  // 5 int, andar kachra hai
+int days[5] = {1, 2, 3};       // 1 2 3 0 0 (bache hue 0)
+marks[0] = 10;                 // use karna bilkul vector jaisa
+int len = sizeof(days) / sizeof(days[0]);   // 20 / 4 = 5. Sirf wahin chalta hai jahan array bana hai.</code></pre>
+
+  <div class="callout warn">
+    <p><b>Sabse zaroori baat: array ke bahar mat jao.</b> <code>arr</code> mein 5 dabbe hain toh sahi index sirf 0 se 4 hain. <code>arr[5]</code>, <code>arr[-1]</code> ya <code>arr[100]</code> likhna galat hai.</p>
+    <p>Java mein aisa karne par program turant <code>ArrayIndexOutOfBoundsException</code> de kar ruk jaata hai. <b>C++ mein aisa kuch nahi hota.</b> C++ check hi nahi karta. Woh address ka hisaab lagata hai aur us jagah jo bhi pada ho, use padh ya badal deta hai. Isko <b>undefined behaviour</b> kehte hain. Program kabhi sahi chalta dikhega, kabhi galat jawaab dega, kabhi crash hoga, aur kabhi kisi doosre variable ki value chupchaap badal dega. Yeh C++ ke sabse mushkil bugs hain kyunki galti ek jagah hoti hai aur nuksaan kahin aur dikhta hai.</p>
+    <p><b>Niyam:</b> har <code>arr[x]</code> likhte waqt khud se poocho: "kya x pakka 0 aur size − 1 ke beech hai?" Bug dhoondhte waqt <code>arr[i]</code> ki jagah <code>arr.at(i)</code> likh sakte ho. <code>at</code> index check karta hai aur galat index par program rok deta hai.</p>
+  </div>
+
+  <h3>Array ke kaam aur unka kharcha</h3>
+  <div class="tscroll"><table class="t">
+    <tr><th>Kaam</th><th>Kharcha</th><th>Kyun</th></tr>
+    <tr><td><code>arr[i]</code> padhna ya likhna</td><td>O(1)</td><td>Address ka seedha hisaab</td></tr>
+    <tr><td>Saare elements par ghoomna</td><td>O(n)</td><td>n dabbe, har ek par ek baar</td></tr>
+    <tr><td>Koi value dhoondhna (bina sort kiye)</td><td>O(n)</td><td>Bure case mein har dabba dekhna padega</td></tr>
+    <tr><td>Beech mein naya element ghusana ya hatana</td><td>O(n)</td><td>Baad ke saare elements ko ek jagah khiskana padta hai</td></tr>
+  </table></div>
+
+  <h3>Aam galtiyan</h3>
+  <ul>
+    <li><code>for (int i = 0; i &lt;= n; i++)</code>. Aakhri chakkar <code>arr[n]</code> ko chhuta hai, jo array ke bahar hai.</li>
+    <li><code>vector&lt;int&gt; arr[n];</code> likh dena (chaukor bracket). Yeh n dabbon ka vector nahi, <b>n alag vectors</b> ka raw array hai. Size hamesha gol bracket mein: <code>arr(n)</code>.</li>
+    <li><code>vector&lt;int&gt; arr;</code> ke baad seedha <code>arr[0] = 5;</code>. Bina size ka vector khaali hota hai, usme index 0 hai hi nahi.</li>
+    <li><code>n</code> padhne se <b>pehle</b> <code>vector&lt;int&gt; arr(n);</code> likh dena. Tab n mein kachra hota hai.</li>
+  </ul>
+</section>
+
+<!-- ================================================================ arrays in memory -->
+<section class="lesson" id="arrays-memory" data-id="d05-arrays-memory" data-title="Arrays in memory">
+  <div class="sec-head"><span class="kind lesson">Lesson</span><h2>Array memory mein, aur function ko array dena</h2></div>
+
+  <p>Ek seedha sawaal: tumne apna array ek function ko diya. Function ne <code>arr[0]</code> badal diya. Function se wapas aane par <b>tumhara</b> array badla hua milega ya nahi?</p>
+  <p>Jawaab hai: depend karta hai ki tumne function ka parameter kaise likha. C++ mein yeh faisla tumhare haath mein hai. Ise samajhne ke liye pehle dekhna hoga ki array memory mein kahan rehta hai.</p>
+
+  <h3>Stack aur heap</h3>
+  <p>Program ki memory ke do hisse aaj ke kaam ke hain:</p>
+  <ul>
+    <li><b>Stack.</b> Day 4 mein dekha tha ki har function call ka apna <b>frame</b> banta hai. Function ke local variables (<code>int n</code>, <code>int i</code>) isi frame mein rehte hain. Function khatam, frame khatam, variables khatam. Stack tez hai par chhota hota hai (aam taur par kuch MB).</li>
+    <li><b>Heap.</b> Yeh badi, khuli memory hai. Yahan se program chalte waqt jitni chahiye utni jagah maangi ja sakti hai.</li>
+  </ul>
+
+  <p><code>vector&lt;int&gt; marks(3);</code> likhne par do cheezein banti hain:</p>
+<pre class="snip">STACK (main ka frame)                  HEAP
+┌───────────────────────────┐
+│ n = 3                     │
+│ marks: [ pointer | size ]─┼────────►  [ 10 ] [ 20 ] [ 30 ]
+└───────────────────────────┘</pre>
+  <ul>
+    <li>Frame mein ek <b>chhota sa vector object</b>. Isme bas itni jaankari hai: elements kahan hain (ek pointer) aur kitne hain. Array mein 3 elements hon ya 30 lakh, yeh object utna hi chhota rehta hai.</li>
+    <li>Heap par <b>asli elements</b>, ek ke baad ek.</li>
+  </ul>
+  <p>Elements heap par isliye hain kyunki unka size program chalne par pata chalta hai, aur woh bahut bada ho sakta hai. Function ke andar <code>int big[5000000];</code> (raw array, lagbhag 20 MB) likhoge toh woh stack par banega aur program aksar wahin crash ho jayega. <code>vector&lt;int&gt; big(5000000);</code> aaram se chalta hai. Jab vector ka frame khatam hota hai, vector apni heap wali memory khud wapas kar deta hai. Tumhe kuch free nahi karna padta.</p>
+
+  <h3>Function ko vector dene ke teen tareeke</h3>
+  <div class="tscroll"><table class="t">
+    <tr><th>Parameter</th><th>Naam</th><th>Kya hota hai</th><th>Kharcha</th><th>Caller ka array badlega?</th></tr>
+    <tr><td><code>vector&lt;int&gt; arr</code></td><td>by value</td><td>Poore array ki nayi copy banti hai. Function copy par kaam karta hai.</td><td>O(n) time aur memory, har call par</td><td>Nahi</td></tr>
+    <tr><td><code>vector&lt;int&gt;&amp; arr</code></td><td>by reference</td><td>Koi copy nahi. <code>arr</code> caller ke array ka hi doosra naam hai.</td><td>O(1)</td><td>Haan</td></tr>
+    <tr><td><code>const vector&lt;int&gt;&amp; arr</code></td><td>const reference</td><td>Koi copy nahi, wahi array. Par function use badalne ki koshish kare toh compiler error deta hai.</td><td>O(1)</td><td>Nahi (badal hi nahi sakta)</td></tr>
+  </table></div>
+
+  <p>Fark sirf ek character ka hai: <code>&amp;</code>. Neeche ke program mein do function hain jo bilkul ek jaise dikhte hain. Dono <code>arr[0] = 99</code> karte hain. Ek by value leta hai, doosra by reference. Animation mein dekho ki heap par kaunsa array badalta hai.</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>3
+10 20 30</pre></div>
+    <div><h4>Output</h4><pre>10 20 30
+99 20 30 </pre></div>
+  </div>
+
+  <div class="vz" data-viz="d05-array-memory"></div>
+
+<!--code:array-memory-->
+<div class="file">code/day05/array-memory.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-array-memory">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+void display(const vector&lt;int&gt;&amp; arr) {
+    for (int i = 0; i &lt; (int)arr.size(); i++) {
+        cout &lt;&lt; arr[i] &lt;&lt; " ";
+    }
+    cout &lt;&lt; "\n";
+}
+
+void changeCopy(vector&lt;int&gt; arr) {
+    arr[0] = 99;
+}
+
+void changeOriginal(vector&lt;int&gt;&amp; arr) {
+    arr[0] = 99;
+}
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+    vector&lt;int&gt; marks(n);
+    for (int i = 0; i &lt; n; i++) {
+        cin &gt;&gt; marks[i];
+    }
+
+    changeCopy(marks);
+    display(marks);
+
+    changeOriginal(marks);
+    display(marks);
+    return 0;
+}</code></pre>
+<!--/code-->
+
+  <h3>Zaroori lines</h3>
+  <ul>
+    <li><b>Line 12:</b> <code>void changeCopy(vector&lt;int&gt; arr)</code>. <code>&amp;</code> nahi hai. Call hote hi heap par naya array banta hai aur saare elements copy hote hain. Line 13 usi copy ko badalti hai. Function khatam hote hi copy mit jaati hai.</li>
+    <li><b>Line 16:</b> <code>void changeOriginal(vector&lt;int&gt;&amp; arr)</code>. <code>&amp;</code> hai. Koi naya array nahi banta. Line 17 seedha <code>main</code> ke <code>marks</code> ko badalti hai.</li>
+    <li><b>Line 5:</b> <code>void display(const vector&lt;int&gt;&amp; arr)</code>. Print karne ke liye copy banana fizool hai, isliye reference. Aur print karne wale function ko array badalna nahi chahiye, isliye <code>const</code>. Agar display ke andar galti se <code>arr[0] = 5;</code> likh do toh program compile hi nahi hoga.</li>
+  </ul>
+
+  <div class="callout ok">
+    <p><b>Is course ka niyam (aaj se har sawaal mein):</b></p>
+    <ul>
+      <li>Function array ko <b>sirf padhega</b>: <code>const vector&lt;int&gt;&amp;</code>. Yeh default hai.</li>
+      <li>Function ko caller ka array <b>badalna hai</b>: <code>vector&lt;int&gt;&amp;</code>.</li>
+      <li>By value (<code>vector&lt;int&gt;</code>) tabhi, jab function ko sach mein apni alag copy chahiye.</li>
+    </ul>
+    <p>Chhoti cheezein (<code>int</code>, <code>char</code>, <code>bool</code>, <code>double</code>) by value hi dete hain. Unki copy sasti hai.</p>
+  </div>
+
+  <h3>Function se array wapas lena</h3>
+  <p>Function ke andar bana vector <code>return</code> kiya ja sakta hai: <code>vector&lt;int&gt; make() { vector&lt;int&gt; res(5); return res; }</code>. Yeh sasta hai. Compiler elements ki copy nahi banata, heap wala array seedha caller ko saunp deta hai. Aaj Inverse of an Array mein yeh use hoga.</p>
+
+  <h3>Raw array function mein: pointer ban jaata hai</h3>
+<pre class="snip"><code class="language-cpp">void change(int arr[], int n) {    // yeh asal mein "int* arr" hai
+    arr[0] = 99;                   // caller ka hi array badla
+}
+
+int main() {
+    int marks[3] = {10, 20, 30};
+    change(marks, 3);              // sirf pehle element ka address gaya
+    cout &lt;&lt; marks[0] &lt;&lt; "\n";      // 99
+    return 0;
+}</code></pre>
+  <p>Raw array ko function mein dene par poora array nahi jaata. Sirf uske <b>pehle element ka address</b> jaata hai. Isko kehte hain "array decays to a pointer". Iske do nateeje hain:</p>
+  <ul>
+    <li>Function jo bhi badlega, caller ke array mein badlega. Copy kabhi nahi banti.</li>
+    <li>Function ko size ka koi pata nahi hota. Isiliye <code>n</code> alag se dena padta hai. Function ke andar <code>sizeof(arr)</code> array ka nahi, pointer ka size deta hai.</li>
+  </ul>
+  <p>vector ko bhi pointer se de sakte hain (<code>vector&lt;int&gt;* arr</code>, andar <code>(*arr)[0]</code>), par reference wahi kaam saaf tareeke se karta hai. Pointers Day 26 aur linked list mein khul kar aayenge.</p>
+
+  <h3>Java wale video se fark</h3>
+  <p>Video mein Java ka array hai. Wahan cheezein thodi alag hain, isliye yeh table dekh lo:</p>
+  <div class="tscroll"><table class="t">
+    <tr><th>Sawaal</th><th>Java (<code>int[] arr</code>)</th><th>C++ (<code>vector&lt;int&gt; arr</code>)</th></tr>
+    <tr><td>Variable mein kya hai?</td><td>Heap wale array ka reference (pata)</td><td>Vector khud ek poori value hai, jo apne heap wale elements ka maalik hai</td></tr>
+    <tr><td><code>b = a;</code> se kya hota hai?</td><td>Dono naam ek hi array ko dekhte hain</td><td>Poori copy banti hai. <code>b</code> badalne se <code>a</code> nahi badalta</td></tr>
+    <tr><td>Function ko dene par?</td><td>Hamesha ek hi tareeka: reference ki copy jaati hai. Function elements badle toh caller ko dikhta hai</td><td>Tum chunte ho: by value (copy), <code>&amp;</code> (wahi array), <code>const &amp;</code> (wahi array, sirf padhna)</td></tr>
+    <tr><td>Galat index par?</td><td>Exception, program ruk jaata hai</td><td>Undefined behaviour, koi rok-tok nahi</td></tr>
+    <tr><td>Memory kaun wapas karta hai?</td><td>Garbage collector, baad mein kabhi</td><td>Vector khud, jaise hi uska scope khatam hota hai</td></tr>
+  </table></div>
+  <p>Chhota sa saar: Java ka array function mein C++ ke <code>vector&lt;int&gt;&amp;</code> jaisa bartaav karta hai. Isliye video ke jis function mein array badalta hai, wahan hum <code>&amp;</code> lagayenge.</p>
+
+  <h3>Aam galtiyan</h3>
+  <ul>
+    <li><b><code>&amp;</code> bhool jaana.</b> Code compile hota hai, chalta hai, bas caller ka array nahi badalta. Koi error nahi aata, isliye yeh bug der se pakda jaata hai. Reverse ya sort jaisa function likho toh sabse pehle <code>&amp;</code> dekho.</li>
+    <li><b>Bade array ko by value dena.</b> Agar aisa function loop mein 10<sup>5</sup> baar call ho aur array mein 10<sup>5</sup> elements hon, toh sirf copy banane mein 10<sup>10</sup> kaam ho jayega. Jawaab sahi, par time limit paar.</li>
+    <li><b>Local vector ka reference return karna</b> (<code>vector&lt;int&gt;&amp; make()</code>). Function khatam hote hi woh vector mit jaata hai aur reference hawa mein latak jaata hai. Return hamesha by value karo.</li>
+  </ul>
+</section>
+
+<!-- ================================================================ span -->
+<section class="problem" id="span" data-id="d05-span" data-title="Span of an Array">
+  <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Span of an Array</h2></div>
+
+  <p>Ek array diya hai. Uska <b>span</b> print karo. Span ka matlab hai: sabse bada element minus sabse chhota element.</p>
+  <p>Input mein pehle <code>n</code> hai, phir <code>n</code> numbers.</p>
+  <p><b>Constraints:</b> 1 ≤ n ≤ 10<sup>4</sup> aur 0 ≤ arr[i] ≤ 10<sup>8</sup>.</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>6
+15 30 40 4 11 9</pre></div>
+    <div><h4>Output</h4><pre>36</pre></div>
+  </div>
+  <p>Sabse bada 40 hai, sabse chhota 4. 40 − 4 = 36.</p>
+
+  <div class="callout try"><p><b>Pehle khud try karo (10 minute).</b> Array ko sirf ek baar ghoom kar jawaab nikalna hai. Likhne ke baad <code>n = 1</code> par chala kar dekho.</p></div>
+
+  <details><summary>Hint 1</summary><div class="body"><p>Ek dabba <code>largest</code> rakho jo "ab tak dekhe gaye elements mein sabse bada" yaad rakhe. Har naye element par poocho: kya yeh usse bada hai? Chhote wale ke liye bhi aisa hi ek dabba.</p></div></details>
+  <details><summary>Hint 2</summary><div class="body"><p><code>largest</code> ki shuruaat kis value se karoge? 0 se mat karo. Array ka pehla element hi le lo: <code>arr[0]</code>. Phir loop index 1 se chalao.</p></div></details>
+
+  <details class="solution"><summary>Solution dekho (pehle khud try kar liya?)</summary><div class="body">
+    <h3>Soch</h3>
+    <p>Yeh "champion" wala tareeka hai. Maan lo pehla element hi champion hai. Phir har agla element usse ladta hai. Jo jeeta woh naya champion. End mein jo bacha, wahi sabse bada. Sabse chhote ke liye bhi yahi, bas sawaal ulta. Dono kaam ek hi loop mein ho jaate hain.</p>
+
+    <h3>Bareeki</h3>
+    <ul>
+      <li><b>Shuruaat <code>arr[0]</code> se.</b> Agar <code>largest = 0</code> se shuru karein aur array mein sab negative hon (jaise −5, −2, −9), toh jawaab 0 aayega, jo array mein hai hi nahi. <code>arr[0]</code> se shuru karne par champion hamesha array ka hi koi element hota hai.</li>
+      <li><b>Loop <code>i = 1</code> se.</b> Index 0 toh pehle hi dekh liya.</li>
+      <li><b>n = 1 par</b> loop ek baar bhi nahi chalta. largest aur smallest dono <code>arr[0]</code> hain, span 0. Sahi hai.</li>
+    </ul>
+
+    <div class="vz" data-viz="d05-span"></div>
+
+<!--code:span-->
+<div class="file">code/day05/span.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-span">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+int findSpan(const vector&lt;int&gt;&amp; arr) {
+    int largest = arr[0];
+    int smallest = arr[0];
+    for (int i = 1; i &lt; (int)arr.size(); i++) {
+        if (arr[i] &gt; largest) {
+            largest = arr[i];
+        }
+        if (arr[i] &lt; smallest) {
+            smallest = arr[i];
+        }
+    }
+    return largest - smallest;
+}
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+    vector&lt;int&gt; arr(n);
+    for (int i = 0; i &lt; n; i++) {
+        cin &gt;&gt; arr[i];
+    }
+
+    cout &lt;&lt; findSpan(arr) &lt;&lt; "\n";
+    return 0;
+}</code></pre>
+<!--/code-->
+
+    <h3>Zaroori lines</h3>
+    <ul>
+      <li><b>Line 5:</b> <code>const vector&lt;int&gt;&amp; arr</code>. Function array ko sirf padhta hai, isliye const reference. Copy nahi banti.</li>
+      <li><b>Lines 6 aur 7:</b> dono champion pehle element se shuru.</li>
+      <li><b>Lines 9 se 14:</b> do alag <code>if</code>. Doosre ko <code>else if</code> bhi likh sakte ho, kyunki jo element largest se bada hai woh smallest se chhota ho hi nahi sakta. Dono roop sahi hain.</li>
+      <li><b>Line 16:</b> span loop ke baad nikalta hai, jab dono champion pakke ho chuke hain.</li>
+    </ul>
+
+    <h3>Complexity</h3>
+    <p><b>Time: O(n).</b> Ek loop, har element par do comparisons. Isse kam ho nahi sakta: jo element dekha hi nahi, wahi sabse bada ho sakta tha. Isliye har element ko kam se kam ek baar dekhna padega.</p>
+    <p><b>Space: O(1).</b> Input array ke alawa sirf do dabbe.</p>
+
+    <h3>Aam galtiyan</h3>
+    <ul>
+      <li><code>largest = 0</code> ya <code>smallest = 0</code> se shuru karna. Pehla sirf negative numbers par tootta hai. Doosra lagbhag hamesha tootta hai, kyunki 0 se chhota kuch milega hi nahi.</li>
+      <li>Sabse bada aur sabse chhota nikalne ke liye do alag loop. Jawaab sahi aata hai, par ek loop kaafi hai.</li>
+      <li><b>Overflow:</b> yahan values 0 se 10<sup>8</sup> hain toh span <code>int</code> mein aa jaata hai. Agar values −2 × 10<sup>9</sup> se +2 × 10<sup>9</sup> tak ho sakti hon, toh <code>largest - smallest</code> 4 × 10<sup>9</sup> tak jaata hai aur <code>long long</code> chahiye.</li>
+    </ul>
+
+    <div class="callout">
+      <p><b>STL mein:</b> <code>&lt;algorithm&gt;</code> mein <code>max_element</code> aur <code>min_element</code> yahi kaam karte hain. Pehle haath se likhna seekho. Interview mein dono aane chahiye.</p>
+    </div>
+  </div></details>
+</section>
+
+<!-- ================================================================ find element -->
+<section class="problem" id="find-element" data-id="d05-find-element" data-title="Find Element in an Array">
+  <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Find Element in an Array</h2></div>
+
+  <p>Ek array aur ek number <code>d</code> diya hai. Agar <code>d</code> array mein hai toh uska <b>index</b> print karo. Agar <code>d</code> ek se zyada baar hai toh sabse pehla index. Agar hai hi nahi toh <code>-1</code>.</p>
+  <p>Input mein pehle <code>n</code>, phir <code>n</code> numbers, phir <code>d</code>.</p>
+  <p><b>Constraints:</b> 1 ≤ n ≤ 10<sup>7</sup> aur −10<sup>9</sup> ≤ arr[i], d ≤ 10<sup>9</sup>.</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>6
+15 30 40 4 11 9
+40</pre></div>
+    <div><h4>Output</h4><pre>2</pre></div>
+  </div>
+
+  <div class="callout try"><p><b>Pehle khud try karo (10 minute).</b> Teen inputs par chalao: <code>d</code> beech mein ho, <code>d</code> aakhri element ho, aur <code>d</code> array mein ho hi nahi.</p></div>
+
+  <details><summary>Hint 1</summary><div class="body"><p>Baayein se daayein har element ko <code>d</code> se milao. Jahan pehli baar barabar mile, wahi jawaab hai.</p></div></details>
+  <details><summary>Hint 2</summary><div class="body"><p>"Nahi mila" kab pata chalta hai? Ek element ke na milne se nahi. Tab, jab <b>poora</b> loop chal chuka ho aur kahin match na hua ho. Toh <code>-1</code> loop ke andar nahi, loop ke baad aayega.</p></div></details>
+
+  <details class="solution"><summary>Solution dekho (pehle khud try kar liya?)</summary><div class="body">
+    <h3>Soch</h3>
+    <p>Array sort nahi hai, toh <code>d</code> kahin bhi ho sakta hai. Ek hi raasta hai: shuru se ek ek dabba kholo. Isko <b>linear search</b> ya <b>linear scan</b> kehte hain. Hum index 0 se chalte hain, isliye jo pehla match milta hai woh apne aap sabse chhota index hota hai.</p>
+
+    <h3>Bareeki</h3>
+    <p>Kaam ek function mein rakha hai jo index <code>return</code> karta hai. <code>return</code> function ko usi pal khatam kar deta hai. Isliye match milte hi <code>return i</code> likhna kaafi hai, alag se <code>break</code> ya flag nahi chahiye. Agar loop poora ho gaya aur function ab bhi chal raha hai, toh matlab match kahin nahi tha: <code>return -1</code>.</p>
+
+    <div class="vz" data-viz="d05-find-element"></div>
+
+<!--code:find-element-->
+<div class="file">code/day05/find-element.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-find-element">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+int findElement(const vector&lt;int&gt;&amp; arr, int d) {
+    for (int i = 0; i &lt; (int)arr.size(); i++) {
+        if (arr[i] == d) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+    vector&lt;int&gt; arr(n);
+    for (int i = 0; i &lt; n; i++) {
+        cin &gt;&gt; arr[i];
+    }
+    int d;
+    cin &gt;&gt; d;
+
+    cout &lt;&lt; findElement(arr, d) &lt;&lt; "\n";
+    return 0;
+}</code></pre>
+<!--/code-->
+
+    <h3>Zaroori lines</h3>
+    <ul>
+      <li><b>Line 5:</b> array const reference se, <code>d</code> by value. Ek <code>int</code> ki copy sasti hai.</li>
+      <li><b>Line 8:</b> <code>return i</code>, <code>return arr[i]</code> nahi. Sawaal index maangta hai, value nahi.</li>
+      <li><b>Line 11:</b> <code>return -1</code> loop ke <b>bahar</b>. −1 isliye chuna jaata hai kyunki yeh kabhi sahi index nahi ho sakta.</li>
+    </ul>
+
+    <h3>Complexity</h3>
+    <p><b>Time: O(n)</b> bure case mein (<code>d</code> aakhri mein ho ya ho hi nahi). Sabse achhe case mein O(1), jab <code>d</code> index 0 par hi mil jaye. Complexity hamesha bure case se bolte hain.</p>
+    <p><b>Space: O(1).</b></p>
+
+    <h3>Aam galtiyan</h3>
+    <ul>
+      <li><b>Loop ke andar <code>else { return -1; }</code> likh dena.</b> Tab function pehle hi element par faisla suna deta hai: mila toh 0, nahi mila toh −1. Baaki array dekha hi nahi jaata. Yeh is sawaal ki sabse aam galti hai.</li>
+      <li><code>main</code> mein seedha loop likh kar match par print karna aur <code>break</code> bhool jaana. Tab <code>d</code> jitni baar hai utne index chhap jaate hain.</li>
+      <li>Loop ulta (aakhri se pehle ki taraf) chalana. Tab aakhri index milta hai, pehla nahi.</li>
+    </ul>
+
+    <div class="callout">
+      <p><b>Kya isse tez ho sakta hai?</b> Bina sort kiye array mein nahi. Par agar array <b>sorted</b> ho, toh har kadam par aadha array phenka ja sakta hai aur kaam O(log n) mein hota hai. Yeh <b>binary search</b> hai, kal (Day 6) aayega.</p>
+    </div>
+  </div></details>
+</section>
+
+<!-- ================================================================ bar chart -->
+<section class="problem" id="bar-chart" data-id="d05-bar-chart" data-title="Bar Chart">
+  <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Bar Chart</h2></div>
+
+  <p>Ek array diya hai. Har element ek building ki oonchai hai. Stars se uska khada <b>bar chart</b> print karo. Har bar apne column mein, zameen se upar ki taraf. Do columns ke beech ek tab (<code>\t</code>) hona chahiye, aur jahan star nahi hai wahan bhi tab.</p>
+  <p><b>Constraints:</b> 1 ≤ n ≤ 30 aur 0 ≤ arr[i] ≤ 10.</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>5
+3 1 0 7 5</pre></div>
+    <div><h4>Output</h4><pre>&#9;&#9;&#9;*&#9;&#9;
+&#9;&#9;&#9;*&#9;&#9;
+&#9;&#9;&#9;*&#9;*&#9;
+&#9;&#9;&#9;*&#9;*&#9;
+*&#9;&#9;&#9;*&#9;*&#9;
+*&#9;&#9;&#9;*&#9;*&#9;
+*&#9;*&#9;&#9;*&#9;*&#9;</pre></div>
+  </div>
+  <p>Pehla bar 3 ooncha hai, doosra 1, teesra 0 (khaali column), chautha 7, paanchva 5.</p>
+
+  <div class="callout try"><p><b>Pehle khud try karo (15 minute).</b> Dikkat yeh hai ki bar khade hain, par screen par hum sirf line by line, upar se neeche likh sakte hain. Toh socho: sabse upar wali line mein kis kis bar ka star aayega?</p></div>
+
+  <details><summary>Hint 1</summary><div class="body"><p>Chart mein kitni lines hongi? Utni, jitna sabse ooncha bar hai. Pehle woh nikalo (Span wala champion). Phir oonchai ko upar se neeche ginte hue ek ek line banao.</p></div></details>
+  <details><summary>Hint 2</summary><div class="body"><p>Maan lo tum level 5 wali line print kar rahe ho. Kisi bar ka star is line mein tabhi aayega jab woh bar kam se kam 5 ooncha ho: <code>arr[i] &gt;= 5</code>. Warna us column mein sirf tab.</p></div></details>
+
+  <details class="solution"><summary>Solution dekho (pehle khud try kar liya?)</summary><div class="body">
+    <h3>Soch</h3>
+    <p>Hum bar ko ek ek karke nahi bana sakte, kyunki cursor wapas upar nahi jaata. Isliye sawaal ko palat do: "bar i mein kitne star hain?" mat poocho. Poocho: <b>"level L wali line mein kis kis bar ka star hai?"</b></p>
+<pre class="snip">level 7:                      *             sirf woh bar jo 7 ya usse oonche hain
+level 6:                      *
+level 5:                      *     *
+level 4:                      *     *
+level 3:    *                 *     *
+level 2:    *                 *     *
+level 1:    *     *           *     *       0 oonchai wale ko chhod kar sab
+arr:        3     1     0     7     5</pre>
+    <p>Jawaab seedha hai: jis bar ki oonchai L ya usse zyada hai. Level 0 ki koi line nahi hoti, isliye 0 wale bar ka column poora khaali rehta hai.</p>
+
+    <h3>Bareeki</h3>
+    <ol>
+      <li>Sabse ooncha bar nikalo: <code>tallest</code>.</li>
+      <li>Bahar ka loop <code>level</code> ko <code>tallest</code> se 1 tak <b>ghatata</b> hai. Har level ek line hai.</li>
+      <li>Andar ka loop har bar par jaata hai. <code>arr[i] &gt;= level</code> ho toh <code>"*\t"</code>, warna sirf <code>"\t"</code>.</li>
+      <li>Andar ka loop khatam hone par nayi line.</li>
+    </ol>
+    <p>Yeh Day 3 ke patterns wali hi soch hai: bahar ka loop line chunta hai, andar ka loop us line ke columns bharta hai. Bas ab "star ya khaali" ka faisla array se hota hai.</p>
+
+    <div class="vz" data-viz="d05-bar-chart"></div>
+
+<!--code:bar-chart-->
+<div class="file">code/day05/bar-chart.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-bar-chart">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+    vector&lt;int&gt; arr(n);
+    for (int i = 0; i &lt; n; i++) {
+        cin &gt;&gt; arr[i];
+    }
+
+    int tallest = arr[0];
+    for (int i = 1; i &lt; n; i++) {
+        if (arr[i] &gt; tallest) {
+            tallest = arr[i];
+        }
+    }
+
+    for (int level = tallest; level &gt;= 1; level--) {
+        for (int i = 0; i &lt; n; i++) {
+            if (arr[i] &gt;= level) {
+                cout &lt;&lt; "*\t";
+            } else {
+                cout &lt;&lt; "\t";
+            }
+        }
+        cout &lt;&lt; "\n";
+    }
+    return 0;
+}</code></pre>
+<!--/code-->
+
+    <h3>Zaroori lines</h3>
+    <ul>
+      <li><b>Lines 13 se 18:</b> wahi champion pattern jo Span mein tha.</li>
+      <li><b>Line 20:</b> <code>level &gt;= 1</code>. Agar <code>level &gt;= 0</code> likha toh ek extra line chhapegi jisme har column mein star hoga, 0 wale bar mein bhi.</li>
+      <li><b>Line 22:</b> <code>&gt;=</code>, sirf <code>&gt;</code> nahi. 3 oonchai wala bar level 3 par bhi dikhna chahiye.</li>
+      <li><b>Line 25:</b> <code>else</code> wala tab sabse zaroori hai. Iske bina agle bar ka star baayein khisak kar galat column mein chala jayega.</li>
+    </ul>
+
+    <h3>Complexity</h3>
+    <p><b>Time: O(n × m)</b>, jahan m sabse oonche bar ki oonchai hai. m lines hain aur har line mein n columns. Output hi itna bada hai, toh isse kam mumkin nahi.</p>
+    <p><b>Space: O(1)</b> extra. Kuch store nahi kiya, seedha print kiya.</p>
+
+    <h3>Aam galtiyan</h3>
+    <ul>
+      <li>Level ko 1 se upar ki taraf chalana. Tab chart ulta latka hua chhapta hai.</li>
+      <li>Tab ki jagah space print karna. Judge output ko character se character milata hai.</li>
+      <li>Sirf star wale case mein tab dena aur khaali wale mein kuch nahi. Yeh line 25 wali galti hi hai.</li>
+    </ul>
+  </div></details>
+</section>
+
+<!-- ================================================================ sum of two arrays -->
+<section class="problem" id="sum-of-two-arrays" data-id="d05-sum-of-two-arrays" data-title="Sum of Two Arrays">
+  <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Sum of Two Arrays</h2></div>
+
+  <p>Do arrays diye hain. Har array ek number hai jiska har digit ek alag dabbe mein rakha hai. Sabse bada digit index 0 par hai. Jaise <code>[3, 1, 0, 7, 5]</code> ka matlab hai 31075. Dono numbers ka jod nikalo aur uske digits print karo, har digit nayi line mein.</p>
+  <p>Input: <code>n1</code>, phir pehle array ke <code>n1</code> digits, phir <code>n2</code>, phir doosre array ke <code>n2</code> digits.</p>
+  <p><b>Constraints:</b> 1 ≤ n1, n2 ≤ 100 aur har element 0 se 9 ke beech.</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>5
+3 1 0 7 5
+6
+1 1 1 1 1 1</pre></div>
+    <div><h4>Output</h4><pre>1
+4
+2
+1
+8
+6</pre></div>
+  </div>
+  <p>31075 + 111111 = 142186.</p>
+
+  <div class="callout try"><p><b>Pehle khud try karo (20 minute).</b> Arrays ko number bana kar jodne ki mat socho. 100 digits ka number <code>long long</code> mein bhi nahi aata (usme lagbhag 19 digits aate hain). Waise jodo jaise copy mein jodte ho. <code>[9, 9, 9]</code> aur <code>[1]</code> par zaroor chalao.</p></div>
+
+  <details><summary>Hint 1</summary><div class="body"><p>Copy mein jod daayein (ikai) se shuru hota hai. Toh dono arrays ke <b>aakhri</b> index se shuru karo aur baayein chalo. Har array ke liye alag pointer rakho, kyunki dono ki length alag ho sakti hai.</p></div></details>
+  <details><summary>Hint 2</summary><div class="body"><p>Har column mein: <code>d = carry + a1 ka digit + a2 ka digit</code>. Likhne wala digit <code>d % 10</code> hai aur naya carry <code>d / 10</code>. Chhota array pehle khatam ho jayega. Uske baad uska digit 0 maan lo, par uske array ko padhne mat jao.</p></div></details>
+
+  <details class="solution"><summary>Solution dekho (pehle khud try kar liya?)</summary><div class="body">
+    <h3>Soch</h3>
+    <p>Yeh wahi jod hai jo school mein seekha tha. Dono numbers ko daayein kinaare se seedh mein rakho. Ikai se shuru karo. Har column mein dono digits aur pichhle column ka carry jodo. Ikai wala digit neeche likho, dahai wala haath mein (carry) rakho.</p>
+<pre class="snip">carry:   1  1  1  0
+a1:         9  9  9
+a2:               1
+          ─────────
+sum:        0  0  0      aur 1 carry bach gaya   →   jawaab 1 0 0 0</pre>
+    <p>Daayein se isliye, kyunki carry daayein se baayein behta hai. Baayein se shuru karoge toh pata hi nahi hoga ki aage se carry aayega ya nahi.</p>
+
+    <h3>Bareeki</h3>
+    <ul>
+      <li><b>Teen pointer.</b> <code>i</code> a1 ke aakhri index par, <code>j</code> a2 ke aakhri index par, <code>k</code> sum ke aakhri index par. Teeno har chakkar mein ek kadam baayein.</li>
+      <li><b>sum ka size</b> <code>max(n1, n2)</code>. Jod mein zyada se zyada ek digit aur ho sakta hai (jaise 999 + 1 = 1000). Woh extra digit bacha hua carry hai, use hum alag se sabse pehle print kar dete hain.</li>
+      <li><b>Loop <code>k &gt;= 0</code> par chalta hai</b>, yaani bade wale array ki length tak. Chhota array pehle khatam hota hai, tab uska pointer negative ho jaata hai. Isliye digit jodne se pehle <code>i &gt;= 0</code> aur <code>j &gt;= 0</code> check hota hai.</li>
+      <li><b>Carry hamesha 0 ya 1.</b> Ek column ka sabse bada jod 9 + 9 + 1 = 19 hai.</li>
+    </ul>
+
+    <div class="vz" data-viz="d05-sum-of-two-arrays"></div>
+
+<!--code:sum-of-two-arrays-->
+<div class="file">code/day05/sum-of-two-arrays.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-sum-of-two-arrays">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+void readArray(vector&lt;int&gt;&amp; arr) {
+    for (int i = 0; i &lt; (int)arr.size(); i++) {
+        cin &gt;&gt; arr[i];
+    }
+}
+
+int main() {
+    int n1;
+    cin &gt;&gt; n1;
+    vector&lt;int&gt; a1(n1);
+    readArray(a1);
+
+    int n2;
+    cin &gt;&gt; n2;
+    vector&lt;int&gt; a2(n2);
+    readArray(a2);
+
+    vector&lt;int&gt; sum(n1 &gt; n2 ? n1 : n2);
+    int carry = 0;
+
+    int i = n1 - 1;
+    int j = n2 - 1;
+    int k = (int)sum.size() - 1;
+    while (k &gt;= 0) {
+        int d = carry;
+        if (i &gt;= 0) {
+            d += a1[i];
+        }
+        if (j &gt;= 0) {
+            d += a2[j];
+        }
+
+        carry = d / 10;
+        sum[k] = d % 10;
+
+        i--;
+        j--;
+        k--;
+    }
+
+    if (carry != 0) {
+        cout &lt;&lt; carry &lt;&lt; "\n";
+    }
+    for (int p = 0; p &lt; (int)sum.size(); p++) {
+        cout &lt;&lt; sum[p] &lt;&lt; "\n";
+    }
+    return 0;
+}</code></pre>
+<!--/code-->
+
+    <h3>Zaroori lines</h3>
+    <ul>
+      <li><b>Line 5:</b> <code>readArray(vector&lt;int&gt;&amp; arr)</code>. Yeh function caller ka array <b>bharta</b> hai, isliye by reference (bina const). By value hota toh copy bharti aur <code>main</code> ka array 0 hi rehta.</li>
+      <li><b>Line 22:</b> <code>n1 &gt; n2 ? n1 : n2</code> dono mein se bada deta hai.</li>
+      <li><b>Lines 29 se 35:</b> <code>d</code> carry se shuru hota hai. Phir jo digit maujood hai, woh judta hai.</li>
+      <li><b>Lines 37 aur 38:</b> <code>d / 10</code> carry, <code>d % 10</code> digit. Jaise 13 mein 1 carry aur 3 digit.</li>
+      <li><b>Lines 45 se 47:</b> loop ke baad bhi carry bacha ho sakta hai. Woh jawaab ka sabse bada digit hai, isliye sabse pehle print hota hai.</li>
+    </ul>
+
+    <h3>Complexity</h3>
+    <p><b>Time: O(max(n1, n2)).</b> Loop bade array ki length jitni baar chalta hai aur har baar fixed kaam.</p>
+    <p><b>Space: O(max(n1, n2))</b> jawaab wale array ke liye.</p>
+
+    <h3>Aam galtiyan</h3>
+    <ul>
+      <li><code>i &gt;= 0</code> check ke bina <code>a1[i]</code> padhna. Jab i = −1 hota hai toh yeh array ke bahar hai: undefined behaviour. Java mein exception aata, C++ mein chupchaap galat jawaab aa sakta hai.</li>
+      <li>Loop ke baad bacha hua carry bhool jaana. 999 + 1 ka jawaab 000 chhap jayega.</li>
+      <li>Baayein se jodna shuru karna, ya dono arrays ke liye ek hi index use karna. Alag length par columns galat mil jaate hain.</li>
+      <li>Digits ko pehle <code>int</code> ya <code>long long</code> mein badalna. Chhote input par chalega, lambe par overflow.</li>
+    </ul>
+
+    <div class="callout">
+      <p><b>Day 4 se rishta.</b> <a href="day04.html#any-base-addition">Any Base Addition</a> mein bhi yahi hua tha: har column mein <code>d = carry + digit1 + digit2</code>, phir <code>d % b</code> likho aur <code>d / b</code> aage le jao. Wahan digits <code>% 10</code> se nikalne padte the aur base <code>b</code> tha. Yahan digits pehle se array mein alag rakhe hain aur base 10 hai. Idea ek hi hai. Bade numbers (jo kisi type mein nahi aate) ke saath hisaab isi tarah hota hai.</p>
+    </div>
+  </div></details>
+</section>
+
+<!-- ================================================================ difference of two arrays -->
+<section class="problem" id="difference-of-two-arrays" data-id="d05-difference-of-two-arrays" data-title="Difference of Two Arrays">
+  <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Difference of Two Arrays</h2></div>
+
+  <p>Phir se do arrays hain aur har ek ek number ke digits rakhta hai (sabse bada digit index 0 par). Is baar <code>a2 − a1</code> nikalna hai. Yeh pakka hai ki a2 wala number a1 wale se bada ya barabar hai. Jawaab ke digits print karo, har digit nayi line mein. Jawaab ke aage faltu 0 nahi aane chahiye.</p>
+  <p>Input: <code>n1</code>, a1 ke digits, <code>n2</code>, a2 ke digits.</p>
+  <p><b>Constraints:</b> 1 ≤ n1 ≤ n2 ≤ 100 aur har element 0 se 9 ke beech.</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>3
+2 6 7
+4
+1 0 0 0</pre></div>
+    <div><h4>Output</h4><pre>7
+3
+3</pre></div>
+  </div>
+  <p>1000 − 267 = 733.</p>
+
+  <div class="callout try"><p><b>Pehle khud try karo (20 minute).</b> Pichhle sawaal ka dhaancha wahi rahega. Bas carry ki jagah udhaar (borrow) hai. Kaagaz par 1000 − 267 haath se karo aur dekho ki udhaar kaise aage badhta hai.</p></div>
+
+  <details><summary>Hint 1</summary><div class="body"><p>Ek variable <code>c</code> rakho jo yaad rakhe ki pichhle column ne is column se udhaar liya tha ya nahi: 0 ya −1. Har column mein <code>d = a2 ka digit + c − a1 ka digit</code>.</p></div></details>
+  <details><summary>Hint 2</summary><div class="body"><p>Agar <code>d</code> negative aaya, toh agle (baayein) column se 1 udhaar lo. Us 1 ki keemat is column mein 10 hai: <code>d += 10</code> aur <code>c = −1</code>. Negative nahi aaya toh <code>c = 0</code>. Print karte waqt aage ke zero chhod do.</p></div></details>
+
+  <details class="solution"><summary>Solution dekho (pehle khud try kar liya?)</summary><div class="body">
+    <h3>Soch</h3>
+    <p>School wala ghatana: daayein se shuru karo. Upar ka digit chhota pade toh baayein wale se 1 udhaar lo. Udhaar dene wala column 1 kam ho jaata hai.</p>
+<pre class="snip">c (is column ko mila):  -1  -1  -1   0
+a2:                      1   0   0   0
+a1:                          2   6   7
+                        ───────────────
+diff:                    0   7   3   3      aage ka 0 hata kar   →   7 3 3</pre>
+    <p>Ikai: 0 − 7 = −7. Negative hai, toh 10 jodo: 3, aur udhaar yaad rakho. Dahai: 0 − 1 (udhaar) − 6 = −7, phir se 3. Sau: 0 − 1 − 2 = −3, toh 7. Hazaar: 1 − 1 − 0 = 0.</p>
+
+    <h3>Bareeki</h3>
+    <ul>
+      <li><b><code>c</code> ko hum jodte hain</b>, aur uski value 0 ya −1 hoti hai. Isliye formula <code>a2[j] + c - a1v</code> hai.</li>
+      <li><b>Ek baar 10 jodna hamesha kaafi hai.</b> Sabse bura case 0 − 1 − 9 = −10 hai, aur −10 + 10 = 0.</li>
+      <li><b>diff ka size <code>n2</code>.</b> Ghatane se number lamba nahi hota.</li>
+      <li><b>a1 chhota hai</b>, toh <code>i</code> pehle negative hoga. Tab uska digit 0 maan lete hain. a2 bada hai, toh <code>j</code> aur <code>k</code> saath chalte hain aur saath khatam hote hain. Yahan dono ka kaam ek hi variable se chal jaata, par teen pointer rakhne se code Sum wale jaisa dikhta hai.</li>
+      <li><b>Aakhri column ke baad <code>c</code> hamesha 0 hota hai</b>, kyunki a2 ≥ a1 hai. Agar a2 chhota hota toh udhaar dene wala koi na bachta.</li>
+      <li><b>Aage ke zero.</b> 1000 − 267 ka diff array <code>[0, 7, 3, 3]</code> hai. Print se pehle <code>idx</code> ko aage ke zero par se khiska dete hain. Par aakhri digit par hamesha ruk jaate hain (<code>idx &lt; n2 - 1</code>), taaki 42 − 42 ka jawaab <code>0</code> chhape, khaali na rahe.</li>
+    </ul>
+
+    <div class="vz" data-viz="d05-difference-of-two-arrays"></div>
+
+<!--code:difference-of-two-arrays-->
+<div class="file">code/day05/difference-of-two-arrays.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-difference-of-two-arrays">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+void readArray(vector&lt;int&gt;&amp; arr) {
+    for (int i = 0; i &lt; (int)arr.size(); i++) {
+        cin &gt;&gt; arr[i];
+    }
+}
+
+int main() {
+    int n1;
+    cin &gt;&gt; n1;
+    vector&lt;int&gt; a1(n1);
+    readArray(a1);
+
+    int n2;
+    cin &gt;&gt; n2;
+    vector&lt;int&gt; a2(n2);
+    readArray(a2);
+
+    vector&lt;int&gt; diff(n2);
+    int c = 0;
+
+    int i = n1 - 1;
+    int j = n2 - 1;
+    int k = n2 - 1;
+    while (k &gt;= 0) {
+        int a1v = i &gt;= 0 ? a1[i] : 0;
+        int d = a2[j] + c - a1v;
+
+        if (d &lt; 0) {
+            d += 10;
+            c = -1;
+        } else {
+            c = 0;
+        }
+        diff[k] = d;
+
+        i--;
+        j--;
+        k--;
+    }
+
+    int idx = 0;
+    while (idx &lt; n2 - 1 &amp;&amp; diff[idx] == 0) {
+        idx++;
+    }
+    while (idx &lt; n2) {
+        cout &lt;&lt; diff[idx] &lt;&lt; "\n";
+        idx++;
+    }
+    return 0;
+}</code></pre>
+<!--/code-->
+
+    <h3>Zaroori lines</h3>
+    <ul>
+      <li><b>Line 29:</b> <code>i &gt;= 0 ? a1[i] : 0</code>. a1 ka digit hai toh woh, warna 0. Array ke bahar padhne se yahi bachata hai.</li>
+      <li><b>Line 30:</b> poora column ek line mein: upar ka digit, pichhla udhaar, neeche ka digit.</li>
+      <li><b>Lines 32 se 37:</b> negative aaya toh 10 jodo aur udhaar chadhao. Warna udhaar <b>saaf</b> karo. <code>else</code> wali line bhoole toh purana −1 har column mein lagta rahega.</li>
+      <li><b>Line 46:</b> do shartein. Pehli idx ko aakhri index se aage jaane se rokti hai, doosri zero dekhti hai. Order zaroori hai: pehle index ka check, phir <code>diff[idx]</code>.</li>
+    </ul>
+
+    <h3>Complexity</h3>
+    <p><b>Time: O(n2).</b> Ek loop ghatane ke liye, ek print ke liye, dono zyada se zyada n2 baar.</p>
+    <p><b>Space: O(n2)</b> diff array ke liye.</p>
+
+    <h3>Aam galtiyan</h3>
+    <ul>
+      <li><code>a1 − a2</code> nikal dena. Sawaal <code>a2 − a1</code> maangta hai.</li>
+      <li>Saare zero chhod dena (beech wale bhi). Tab 105 − 3 = 102 ki jagah <code>12</code> chhap jayega. Sirf <b>aage</b> wale zero chhodne hain.</li>
+      <li><code>d &lt; 0</code> par 10 jod dena par <code>c = -1</code> bhool jaana. Agla column 1 zyada aayega.</li>
+    </ul>
+
+    <div class="callout">
+      <p><b>Day 4 se rishta.</b> <a href="day04.html#any-base-subtraction">Any Base Subtraction</a> mein yahi tha: digit negative ho toh base jodo aur agle column se 1 ghata do. Wahan base <code>b</code> tha, yahan 10. Sum aur Difference dono ka ek hi pattern hai: <b>daayein se baayein chalo aur ek chhota variable (carry ya borrow) agle column tak le jao.</b></p>
+    </div>
+  </div></details>
+</section>
+
+<!-- ================================================================ reverse -->
+<section class="problem" id="reverse-array" data-id="d05-reverse-array" data-title="Reverse an Array">
+  <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Reverse an Array</h2></div>
+
+  <p>Ek array diya hai. Use ulta kar do: pehla element aakhri ban jaye, aakhri pehla. Phir array ko ek line mein print karo, har element ke baad ek space. Ulta karne ke liye naya array mat banao, usi array ke andar karo.</p>
+  <p><b>Constraints:</b> 1 ≤ n ≤ 10<sup>4</sup>.</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>5
+10 20 30 40 50</pre></div>
+    <div><h4>Output</h4><pre>50 40 30 20 10 </pre></div>
+  </div>
+
+  <div class="callout try"><p><b>Pehle khud try karo (10 minute).</b> Reverse ka kaam ek alag function mein likho jo array ko badle. Parameter kaise likhoge? n = 4 aur n = 5 dono par chalao.</p></div>
+
+  <details><summary>Hint 1</summary><div class="body"><p>Ulte array mein index 0 wala element index n − 1 par jaata hai aur n − 1 wala 0 par. Yaani pehle aur aakhri ki adla-badli. Phir doosre aur doosre-aakhri ki. Aise hi andar ki taraf.</p></div></details>
+  <details><summary>Hint 2</summary><div class="body"><p>Do index rakho: <code>i</code> shuru mein, <code>j</code> end mein. Swap karo, <code>i++</code>, <code>j--</code>. Kab rukna hai? Jab dono mil jayein ya ek doosre ko paar kar jayein.</p></div></details>
+
+  <details class="solution"><summary>Solution dekho (pehle khud try kar liya?)</summary><div class="body">
+    <h3>Soch: two pointers</h3>
+    <p>Array ke dono kinaaron par ek ek ungli rakho. Dono ungliyon ke neeche wale elements ki jagah badal do. Phir dono ungliyan ek kadam andar. Jab ungliyan mil jayein, kaam khatam.</p>
+<pre class="snip">10  20  30  40  50
+ i               j        swap  →  50  20  30  40  10
+     i       j            swap  →  50  40  30  20  10
+         ij               i &lt; j nahi raha: ruk jao</pre>
+    <p>Is tareeke ka naam <b>two pointers</b> hai: do index jo ek saath, ek niyam se chalte hain. Yahan dono kinaaron se andar aate hain. Yeh pattern aage bahut baar milega.</p>
+
+    <h3>Swap: teesra dabba kyun?</h3>
+    <p>Day 1 ke Fibonacci wali hi baat hai. <code>arr[i] = arr[j]</code> likhte hi <code>arr[i]</code> ki purani value mit jaati hai. Isliye pehle use <code>temp</code> mein bachate hain.</p>
+
+    <h3>Bareeki</h3>
+    <ul>
+      <li><b>Loop <code>i &lt; j</code> tak.</b> n odd ho toh beech wala element akela bachta hai (i == j) aur use hilane ki zaroorat nahi. n even ho toh i aur j ek doosre ko paar kar jaate hain.</li>
+      <li><b>Parameter <code>vector&lt;int&gt;&amp;</code>.</b> Function ko <code>main</code> ka array badalna hai. <code>&amp;</code> hata do toh program chalega, par array seedha ka seedha chhapega.</li>
+    </ul>
+
+    <div class="vz" data-viz="d05-reverse-array"></div>
+
+<!--code:reverse-array-->
+<div class="file">code/day05/reverse-array.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-reverse-array">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+void display(const vector&lt;int&gt;&amp; arr) {
+    for (int i = 0; i &lt; (int)arr.size(); i++) {
+        cout &lt;&lt; arr[i] &lt;&lt; " ";
+    }
+    cout &lt;&lt; "\n";
+}
+
+void reverseArray(vector&lt;int&gt;&amp; arr) {
+    int i = 0;
+    int j = (int)arr.size() - 1;
+    while (i &lt; j) {
+        int temp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = temp;
+
+        i++;
+        j--;
+    }
+}
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+    vector&lt;int&gt; arr(n);
+    for (int i = 0; i &lt; n; i++) {
+        cin &gt;&gt; arr[i];
+    }
+
+    reverseArray(arr);
+    display(arr);
+    return 0;
+}</code></pre>
+<!--/code-->
+
+    <h3>Zaroori lines</h3>
+    <ul>
+      <li><b>Line 12:</b> by reference, bina const. Yeh function array badalta hai.</li>
+      <li><b>Line 5:</b> display sirf padhta hai, isliye const reference.</li>
+      <li><b>Lines 16 se 18:</b> teen line ka swap. Order yaad rakho: bachao, upar likho, bachaya hua rakho.</li>
+      <li><b>Lines 20 aur 21:</b> dono pointer saath chalte hain. Ek bhi bhoole toh loop kabhi nahi rukega.</li>
+    </ul>
+
+    <h3>Complexity</h3>
+    <p><b>Time: O(n).</b> n / 2 swaps hote hain, aur n / 2 bhi O(n) hi hai.</p>
+    <p><b>Space: O(1).</b> Sirf <code>i</code>, <code>j</code>, <code>temp</code>. Aise kaam ko <b>in-place</b> kehte hain.</p>
+
+    <h3>Doosra tareeka aur tulna</h3>
+    <p>Ek naya array banao aur purane ko peeche se padh kar usme bharte jao. Yeh bhi O(n) time hai, par O(n) extra memory leta hai. Two pointers wahi kaam bina extra memory ke karta hai, isliye interview mein wahi maanga jaata hai.</p>
+
+    <h3>Aam galtiyan</h3>
+    <ul>
+      <li><b>Loop ko <code>i &lt; n</code> tak chalana.</b> Tab har jodi do baar swap hoti hai aur array wapas pehle jaisa ho jaata hai.</li>
+      <li><b><code>while (i != j)</code> likhna.</b> n even ho toh i aur j kabhi barabar nahi hote, seedha paar kar jaate hain. Loop chalta rahega aur dono array ke bahar nikal jayenge.</li>
+      <li><code>j = arr.size()</code> se shuru karna. Aakhri index size − 1 hai.</li>
+    </ul>
+
+    <div class="callout">
+      <p><b>STL mein:</b> teen line ke swap ki jagah <code>swap(arr[i], arr[j]);</code> (<code>&lt;utility&gt;</code>) aur poore kaam ke liye <code>reverse(arr.begin(), arr.end());</code> (<code>&lt;algorithm&gt;</code>) hai. Agle sawaal mein <code>swap</code> use karenge.</p>
+      <p><b>Two pointers aage kahan?</b> Palindrome check (Day 8), array ko do hisson mein baantna (Day 15), sorted array mein target sum pair (Day 16).</p>
+    </div>
+  </div></details>
+</section>
+
+<!-- ================================================================ rotate -->
+<section class="problem" id="rotate-array" data-id="d05-rotate-array" data-title="Rotate an Array">
+  <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Rotate an Array</h2></div>
+
+  <p>Ek array aur ek number <code>k</code> diya hai. Array ko <code>k</code> kadam <b>daayein</b> ghumao. Ek kadam daayein ghumane ka matlab: har element ek index aage khisakta hai aur aakhri element ghoom kar index 0 par aa jaata hai.</p>
+  <ul>
+    <li><code>k</code> negative ho sakta hai. Tab utne kadam <b>baayein</b> ghumana hai.</li>
+    <li><code>k</code> array ki length se bada bhi ho sakta hai.</li>
+  </ul>
+  <p>Ghoome hue array ko ek line mein print karo, har element ke baad space. Input: <code>n</code>, <code>n</code> numbers, phir <code>k</code>.</p>
+  <p><b>Constraints:</b> 1 ≤ n ≤ 10<sup>5</sup> aur −10<sup>9</sup> ≤ k ≤ 10<sup>9</sup>.</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>5
+1 2 3 4 5
+3</pre></div>
+    <div><h4>Output</h4><pre>3 4 5 1 2 </pre></div>
+  </div>
+  <div class="tscroll"><table class="t">
+    <tr><th>Array</th><th>k</th><th>Jawaab</th><th>Kyun</th></tr>
+    <tr><td>1 2 3 4 5</td><td>3</td><td>3 4 5 1 2</td><td>Aakhri teen elements aage aa gaye</td></tr>
+    <tr><td>1 2 3 4 5</td><td>-1</td><td>2 3 4 5 1</td><td>Ek kadam baayein: pehla element end mein gaya</td></tr>
+    <tr><td>1 2 3 4 5</td><td>8</td><td>3 4 5 1 2</td><td>5 kadam mein array wapas wahi. 8 = 5 + 3, toh 3 jaisa</td></tr>
+  </table></div>
+
+  <div class="callout try"><p><b>Pehle khud try karo (25 minute).</b> Pehle koi bhi sahi tareeka likho. Phir constraints dekho: n = 10<sup>5</sup> aur k bhi bahut bada. Kya tumhara tareeka O(n) hai? Aur kya woh bina naye array ke ho sakta hai?</p></div>
+
+  <details><summary>Hint 1</summary><div class="body"><p>Pehle <code>k</code> ko chhota karo. n kadam ghumane se array wapas waisa hi ho jaata hai, toh sirf <code>k % n</code> maayne rakhta hai. Aur 1 kadam baayein ghumana = n − 1 kadam daayein ghumana.</p></div></details>
+  <details><summary>Hint 2</summary><div class="body"><p>Jawaab ko dhyan se dekho. <code>1 2 | 3 4 5</code> ban gaya <code>3 4 5 | 1 2</code>. Do tukde hain jinki jagah badal gayi, par har tukde ke andar ka order wahi hai. Poore array ko ulta karne se tukdon ki jagah badalti hai. Uske saath aur kya bigadta hai, aur use kaise theek karoge?</p></div></details>
+
+  <details class="solution"><summary>Solution dekho (pehle khud try kar liya?)</summary><div class="body">
+    <h3>Kadam 0: k ko seedha karo</h3>
+<pre class="snip"><code class="language-cpp">k = k % n;        // poore chakkar hatao: 8 % 5 = 3
+if (k &lt; 0) {
+    k += n;       // baayein ko daayein mein badlo: -1 + 5 = 4
+}</code></pre>
+    <p>Iske baad <code>k</code> hamesha 0 se n − 1 ke beech hota hai, aur humein sirf "k kadam daayein" solve karna hai.</p>
+    <div class="callout warn"><p><b>C++ mein <code>%</code> negative de sakta hai.</b> <code>-1 % 5</code> ka jawaab C++ (aur Java) mein <code>-1</code> hai, 4 nahi. Jawaab ka sign pehle number jaisa hota hai. Isiliye <code>if (k &lt; 0) k += n;</code> zaroori hai. Iske bina <code>n - k</code> array ke bahar ka index ban jayega.</p></div>
+
+    <h3>Tareeka 1: ek kadam, k baar</h3>
+    <p>Ek kadam daayein ghumana aasaan hai: aakhri element bacha lo, baaki sabko ek jagah aage khiskao, bachaya hua index 0 par rakho. Yahi k baar kar do.</p>
+<pre class="snip"><code class="language-cpp">for (int r = 0; r &lt; k; r++) {
+    int last = arr[n - 1];
+    for (int i = n - 1; i &gt; 0; i--) {
+        arr[i] = arr[i - 1];
+    }
+    arr[0] = last;
+}</code></pre>
+    <p>Sahi hai, par har kadam mein n elements khisakte hain. Kul kaam <b>O(n × k)</b>. k lagbhag n ho sakta hai, toh n = 10<sup>5</sup> par 10<sup>10</sup> kaam. Time limit mein nahi hoga.</p>
+
+    <h3>Tareeka 2: naya array</h3>
+    <p>Index <code>i</code> ka element ghoom kar index <code>(i + k) % n</code> par jaata hai. Ek naya array bana kar har element ko seedha uski nayi jagah rakh do. Time O(n), par O(n) extra memory.</p>
+
+    <h3>Tareeka 3: teen reversal</h3>
+    <p>Array ko do hisson mein dekho. <b>A</b> = pehle n − k elements. <b>B</b> = aakhri k elements. Rotate ke baad humein <b>B phir A</b> chahiye.</p>
+<pre class="snip">shuru:          1  2 | 3  4  5        A = [1 2]     B = [3 4 5]     (n = 5, k = 3)
+chahiye:        3  4  5 | 1  2        B phir A
+
+1. A ulta:      2  1 | 3  4  5
+2. B ulta:      2  1 | 5  4  3
+3. poora ulta:  3  4  5 | 1  2        ho gaya</pre>
+
+    <h3>Yeh kaam kyun karta hai?</h3>
+    <p>Poore array ko ulta karne se do cheezein ek saath hoti hain:</p>
+    <ol>
+      <li>Hisson ki <b>jagah</b> badal jaati hai. B aage aa jaata hai, A peeche. Yahi humein chahiye.</li>
+      <li>Har hisse ke <b>andar ka order</b> bhi ulta ho jaata hai. Yeh humein nahi chahiye.</li>
+    </ol>
+    <p>Sirf poora ulta karte toh <code>1 2 | 3 4 5</code> se <code>5 4 3 | 2 1</code> milta. B aage toh aa gaya, par andar se ulta hai. Isliye hum doosri cheez ka ilaaj <b>pehle hi</b> kar dete hain: A aur B ko alag alag ulta kar dete hain. Phir jab poora array ulta hota hai, toh har hissa doosri baar ulta hota hai. <b>Do baar ulta matlab seedha.</b> Nateeja: hisson ki jagah badli, andar ka order waisa hi raha.</p>
+    <p>Animation mein har element ke neeche A ya B likha hai. Dekho ki teesre reversal mein B wale saare aage kaise aate hain.</p>
+
+    <div class="vz" data-viz="d05-rotate-array"></div>
+
+<!--code:rotate-array-->
+<div class="file">code/day05/rotate-array.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-rotate-array">#include &lt;iostream&gt;
+#include &lt;utility&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+void display(const vector&lt;int&gt;&amp; arr) {
+    for (int i = 0; i &lt; (int)arr.size(); i++) {
+        cout &lt;&lt; arr[i] &lt;&lt; " ";
+    }
+    cout &lt;&lt; "\n";
+}
+
+void reverseRange(vector&lt;int&gt;&amp; arr, int i, int j) {
+    while (i &lt; j) {
+        swap(arr[i], arr[j]);
+        i++;
+        j--;
+    }
+}
+
+void rotateArray(vector&lt;int&gt;&amp; arr, int k) {
+    int n = (int)arr.size();
+    k = k % n;
+    if (k &lt; 0) {
+        k += n;
+    }
+
+    reverseRange(arr, 0, n - k - 1);
+    reverseRange(arr, n - k, n - 1);
+    reverseRange(arr, 0, n - 1);
+}
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+    vector&lt;int&gt; arr(n);
+    for (int i = 0; i &lt; n; i++) {
+        cin &gt;&gt; arr[i];
+    }
+    int k;
+    cin &gt;&gt; k;
+
+    rotateArray(arr, k);
+    display(arr);
+    return 0;
+}</code></pre>
+<!--/code-->
+
+    <h3>Zaroori lines</h3>
+    <ul>
+      <li><b>Lines 13 se 19:</b> Reverse an Array wala hi two-pointer loop. Bas ab <code>i</code> aur <code>j</code> bahar se aate hain, taaki array ka koi bhi hissa ulta kiya ja sake. Teen line ke swap ki jagah <code>swap()</code> hai.</li>
+      <li><b>Line 21:</b> <code>arr</code> by reference (array badalna hai), <code>k</code> by value. Function apne <code>k</code> ko badalta hai, <code>main</code> ka <code>k</code> waisa hi rehta hai.</li>
+      <li><b>Lines 23 se 26:</b> k ko 0 aur n − 1 ke beech lana.</li>
+      <li><b>Line 28:</b> hissa A index 0 se n − k − 1 tak hai. Usme n − k elements hain.</li>
+      <li><b>Line 29:</b> hissa B index n − k se n − 1 tak. Usme k elements hain.</li>
+      <li><b>Line 30:</b> poora array.</li>
+    </ul>
+    <p>k = 0 ho toh B khaali hai. Tab line 29 mein <code>i = n</code> aur <code>j = n − 1</code> jaata hai, <code>i &lt; j</code> pehle hi jhooth hai aur loop chalta hi nahi. Line 28 aur 30 poore array ko do baar ulta karti hain, yaani kuch nahi badalta. Alag se special case likhne ki zaroorat nahi padi.</p>
+
+    <h3>Complexity</h3>
+    <p><b>Time: O(n).</b> Pehle do reversal milkar n elements chhute hain, teesra phir n elements. Har element zyada se zyada do baar hilta hai. k kitna bhi bada ho, fark nahi padta.</p>
+    <p><b>Space: O(1).</b> Sab kuch usi array mein.</p>
+
+    <div class="tscroll"><table class="t">
+      <tr><th>Tareeka</th><th>Time</th><th>Extra space</th><th>Kab theek hai</th></tr>
+      <tr><td>Ek kadam, k baar</td><td>O(n × k)</td><td>O(1)</td><td>Sirf samajhne ke liye, ya jab k bahut chhota ho</td></tr>
+      <tr><td>Naya array, <code>(i + k) % n</code></td><td>O(n)</td><td>O(n)</td><td>Jab extra memory ki chhoot ho</td></tr>
+      <tr><td>Teen reversal</td><td>O(n)</td><td>O(1)</td><td>Interview ka jawaab</td></tr>
+    </table></div>
+
+    <h3>Aam galtiyan</h3>
+    <ul>
+      <li><code>k % n</code> na karna. k = 8, n = 5 par <code>n - k</code> negative ho jaata hai aur index array ke bahar.</li>
+      <li>Negative k ko na sambhalna (upar wala warning).</li>
+      <li>Hisson ki seema mein ek ka fark: A <code>n - k - 1</code> par khatam hota hai, <code>n - k</code> par nahi.</li>
+      <li>Pehle poora ulta karke phir hisson ko <code>n - k</code> par kaatna. Poora ulta karne ke baad aage wala hissa B hai, jisme <b>k</b> elements hain. Tab kaat index k par lagegi, n − k par nahi.</li>
+      <li>Baayein ghumane ke liye alag code likhna. Zaroorat nahi: <code>k += n</code> ne use daayein mein badal diya.</li>
+    </ul>
+
+    <div class="callout">
+      <p><b>STL mein:</b> <code>&lt;algorithm&gt;</code> ka <code>rotate(arr.begin(), arr.begin() + (n - k), arr.end());</code> yahi karta hai. Beech wala argument batata hai ki kaunsa element naya pehla banega. Interview mein teen reversal haath se likhna aana chahiye.</p>
+    </div>
+  </div></details>
+</section>
+
+<!-- ================================================================ inverse -->
+<section class="problem" id="inverse-array" data-id="d05-inverse-array" data-title="Inverse of an Array">
+  <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Inverse of an Array</h2></div>
+
+  <p>n size ka ek array diya hai jisme 0 se n − 1 tak ka har number theek ek baar aata hai. Uska <b>inverse</b> banao aur print karo, har element nayi line mein.</p>
+  <p>Inverse ka niyam: agar diye gaye array mein index <code>i</code> par value <code>v</code> hai, toh inverse mein index <code>v</code> par value <code>i</code> hogi. Yaani index aur value apni jagah badal lete hain.</p>
+  <p><b>Constraints:</b> 1 ≤ n ≤ 10<sup>4</sup>.</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>5
+4 0 2 3 1</pre></div>
+    <div><h4>Output</h4><pre>1
+4
+2
+3
+0</pre></div>
+  </div>
+  <div class="tscroll"><table class="t">
+    <tr><th>arr mein</th><th>Matlab</th><th>inv mein</th></tr>
+    <tr><td>arr[0] = 4</td><td>index 0 par 4</td><td>inv[4] = 0</td></tr>
+    <tr><td>arr[1] = 0</td><td>index 1 par 0</td><td>inv[0] = 1</td></tr>
+    <tr><td>arr[2] = 2</td><td>index 2 par 2</td><td>inv[2] = 2</td></tr>
+    <tr><td>arr[3] = 3</td><td>index 3 par 3</td><td>inv[3] = 3</td></tr>
+    <tr><td>arr[4] = 1</td><td>index 4 par 1</td><td>inv[1] = 4</td></tr>
+  </table></div>
+
+  <div class="callout try"><p><b>Pehle khud try karo (10 minute).</b> Naya array banana yahan theek hai. Niyam ko seedha code mein likhne ki koshish karo.</p></div>
+
+  <details><summary>Hint 1</summary><div class="body"><p>Same size ka ek naya array <code>inv</code> banao. Purane array par ek loop chalao. Har <code>i</code> par tumhare paas do cheezein hain: index <code>i</code> aur value <code>arr[i]</code>.</p></div></details>
+  <details><summary>Hint 2</summary><div class="body"><p>Value ko index bana do aur index ko value: <code>inv[arr[i]] = i</code>.</p></div></details>
+
+  <details class="solution"><summary>Solution dekho (pehle khud try kar liya?)</summary><div class="body">
+    <h3>Soch</h3>
+    <p>Array ko ek seating chart samjho. <code>arr[i] = v</code> ka matlab hai "kursi i par mehmaan v baitha hai". Yeh chart kursi se mehmaan batata hai. Inverse ulta chart hai: mehmaan se kursi. "Mehmaan v kahan baitha hai? Kursi i par." Toh <code>inv[v] = i</code>.</p>
+    <p>Array hone ki wajah se yeh ek line ka kaam hai, kyunki <code>inv[v]</code> tak hum O(1) mein seedha pahunch jaate hain.</p>
+
+    <div class="vz" data-viz="d05-inverse-array"></div>
+
+<!--code:inverse-array-->
+<div class="file">code/day05/inverse-array.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-inverse-array">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+vector&lt;int&gt; inverse(const vector&lt;int&gt;&amp; arr) {
+    vector&lt;int&gt; inv(arr.size());
+    for (int i = 0; i &lt; (int)arr.size(); i++) {
+        int v = arr[i];
+        inv[v] = i;
+    }
+    return inv;
+}
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+    vector&lt;int&gt; arr(n);
+    for (int i = 0; i &lt; n; i++) {
+        cin &gt;&gt; arr[i];
+    }
+
+    vector&lt;int&gt; inv = inverse(arr);
+    for (int i = 0; i &lt; n; i++) {
+        cout &lt;&lt; inv[i] &lt;&lt; "\n";
+    }
+    return 0;
+}</code></pre>
+<!--/code-->
+
+    <h3>Zaroori lines</h3>
+    <ul>
+      <li><b>Line 5:</b> input const reference se aata hai (sirf padhna hai) aur jawaab naya vector ban kar <code>return</code> hota hai. Return sasta hai, copy nahi banti.</li>
+      <li><b>Line 6:</b> <code>inv</code> ka size <code>arr.size()</code>. Shuru mein sab 0.</li>
+      <li><b>Lines 8 aur 9:</b> poora sawaal yahi hai. <code>v</code> ko alag naam dene se <code>inv[v] = i</code> padhna aasaan ho jaata hai. Ek line mein <code>inv[arr[i]] = i;</code> bhi likh sakte ho.</li>
+    </ul>
+
+    <h3>Complexity</h3>
+    <p><b>Time: O(n).</b> Ek loop, har chakkar mein O(1) kaam.</p>
+    <p><b>Space: O(n)</b> naye array ke liye.</p>
+
+    <h3>Aam galtiyan</h3>
+    <ul>
+      <li><code>inv[i] = arr[i]</code> likh dena. Yeh sirf copy hai.</li>
+      <li><code>inv[i] = arr[arr[i]]</code> jaisa kuch aur. Niyam ko shabdon mein bolo ("value index banegi, index value banega"), phir likho.</li>
+      <li>Usi array mein karne ki koshish: <code>arr[arr[i]] = i</code>. Yeh un values ko mita deta hai jo abhi padhi hi nahi gayi. Isiliye naya array.</li>
+      <li>Agar array mein 0 se n − 1 ke bahar ka number ho, toh <code>inv[v]</code> array ke bahar likhega: undefined behaviour. Yahan sawaal ne guarantee di hai. Jab guarantee na ho, pehle check karo.</li>
+    </ul>
+
+    <div class="callout">
+      <p><b>Day 2 se rishta.</b> <a href="day02.html#inverse-number">Inverse of a Number</a> mein bilkul yahi niyam tha: digit ki jagah aur digit ki value adla-badli karte hain. Wahan number ko <code>% 10</code> se todna padta tha aur naya number <code>10</code> ki power se guna karke banana padta tha, kyunki "position p par likho" ka koi seedha tareeka nahi tha. Array mein woh seedha tareeka hai: <code>inv[v] = i</code>. Sahi data structure sawaal ko chhota kar deta hai.</p>
+      <p>Ek aur baat: inverse ka inverse wapas wahi array hota hai. Apne program ke output ko dobara input mein de kar check karo.</p>
+    </div>
+  </div></details>
+</section>
+
+<!-- ================================================================ java to c++ -->
+<section id="java-cpp" data-title="Java se C++">
+  <div class="sec-head"><h2>Video Java mein hai, yahan C++: aaj ka fark</h2></div>
+  <p>Array ka logic dono mein ek hai. Likhne ka tareeka aur memory ka bartaav alag hai. Memory wala fark upar <a href="#arrays-memory">Arrays in memory</a> lesson mein hai. Yeh table likhne ke liye hai.</p>
+  <div class="tscroll"><table class="t">
+    <tr><th>Kaam</th><th>Java (video mein)</th><th>C++ (is course mein)</th></tr>
+    <tr><td>n size ka array</td><td><code>int[] arr = new int[n];</code></td><td><code>vector&lt;int&gt; arr(n);</code></td></tr>
+    <tr><td>Seedhi values ke saath</td><td><code>int[] a = {1, 2, 3};</code></td><td><code>vector&lt;int&gt; a = {1, 2, 3};</code></td></tr>
+    <tr><td>Length</td><td><code>arr.length</code></td><td><code>arr.size()</code> (unsigned hai, isliye <code>(int)arr.size()</code>)</td></tr>
+    <tr><td>Shuruaati values</td><td>Sab 0</td><td>vector: sab 0. Function ke andar bana raw array: kachra</td></tr>
+    <tr><td>Galat index</td><td><code>ArrayIndexOutOfBoundsException</code></td><td>Undefined behaviour. Koi check nahi</td></tr>
+    <tr><td>Function jo array badle</td><td><code>void f(int[] arr)</code></td><td><code>void f(vector&lt;int&gt;&amp; arr)</code></td></tr>
+    <tr><td>Function jo sirf padhe</td><td><code>void f(int[] arr)</code> (koi fark nahi)</td><td><code>void f(const vector&lt;int&gt;&amp; arr)</code></td></tr>
+    <tr><td>Do values ki adla-badli</td><td>Haath se, <code>temp</code> ke saath</td><td>Haath se, ya <code>swap(a, b)</code></td></tr>
+    <tr><td>Negative ka <code>%</code></td><td><code>-1 % 5</code> = −1</td><td><code>-1 % 5</code> = −1 (dono mein ek jaisa)</td></tr>
+  </table></div>
+</section>
+
+<!-- ================================================================ practice -->
+<section id="practice" data-id="d05-practice" data-title="Practice set">
+  <div class="sec-head"><span class="kind problem">Practice</span><h2>Practice set: ab bina sahare ke</h2></div>
+  <p>Yeh sawaal is page par solve nahi kiye gaye hain. Order aasaan se mushkil hai. Kam se kam pehle chaar aaj hi karo.</p>
+  <p>LeetCode par array <code>vector&lt;int&gt;&amp; nums</code> ki shakal mein milta hai. Ab tum jaante ho ki us <code>&amp;</code> ka matlab kya hai: wahi array, koi copy nahi. Jahan sawaal kehta hai "modify in-place", wahan tumhe isi array ko badalna hai, kuch return nahi karna.</p>
+
+  <div class="tscroll"><table class="t">
+    <tr><th>#</th><th>Sawaal</th><th>Kya practice hoga</th><th>Target</th></tr>
+    <tr><td>1</td><td><a href="https://leetcode.com/problems/concatenation-of-array/" rel="noopener">LeetCode 1929. Concatenation of Array</a></td><td>Naya vector banana, index ka hisaab, vector return karna</td><td>O(n)</td></tr>
+    <tr><td>2</td><td><a href="https://leetcode.com/problems/reverse-string/" rel="noopener">LeetCode 344. Reverse String</a></td><td>Two pointers, in-place, by reference</td><td>O(n) time, O(1) space</td></tr>
+    <tr><td>3</td><td><a href="https://leetcode.com/problems/plus-one/" rel="noopener">LeetCode 66. Plus One</a></td><td>Daayein se baayein carry. Sum of Two Arrays ka chhota roop</td><td>O(n)</td></tr>
+    <tr><td>4</td><td><a href="https://leetcode.com/problems/add-to-array-form-of-integer/" rel="noopener">LeetCode 989. Add to Array-Form of Integer</a></td><td>Ek number array mein, doosra <code>int</code> mein. Dono se digits nikal kar carry ke saath jodna</td><td>O(max(n, log k))</td></tr>
+    <tr><td>5</td><td><a href="https://leetcode.com/problems/rotate-array/" rel="noopener">LeetCode 189. Rotate Array</a></td><td>Teen reversal, bina page dekhe</td><td>O(n) time, O(1) space</td></tr>
+    <tr><td>6</td><td><a href="https://leetcode.com/problems/count-primes/" rel="noopener">LeetCode 204. Count Primes</a> (mushkil)</td><td>Day 1 mein adhoora chhoda tha. Ab array hai, toh Sieve of Eratosthenes ban sakti hai</td><td>O(n log log n)</td></tr>
+  </table></div>
+
+  <details><summary>Sawaal 1 ka hint</summary><div class="body"><p>Jawaab ka size 2n hai. Ek hi loop mein <code>ans[i] = nums[i]</code> aur <code>ans[i + n] = nums[i]</code>.</p></div></details>
+  <details><summary>Sawaal 2 ka hint</summary><div class="body"><p>Aaj ka Reverse an Array hi hai, bas <code>vector&lt;char&gt;</code> par. Function kuch return nahi karta, diye gaye array ko hi badalta hai.</p></div></details>
+  <details><summary>Sawaal 3 ka hint</summary><div class="body"><p>Aakhri index se chalo. Digit 9 se chhota hai toh 1 badhao aur turant return. 9 hai toh use 0 karo aur baayein badho. Agar loop poora nikal gaya (jaise 999), toh jawaab 1 ke baad n zero hai: naya vector banao jiska size n + 1 ho.</p></div></details>
+  <details><summary>Sawaal 4 ka hint</summary><div class="body"><p>Array ke aakhri index se chalo aur <code>k</code> ka aakhri digit <code>k % 10</code> se lo, phir <code>k /= 10</code>. Loop tab tak chale jab tak array bacha hai ya k bacha hai ya carry bacha hai. Digits ulte order mein milenge, end mein array reverse kar do.</p></div></details>
+  <details><summary>Sawaal 5 ka hint</summary><div class="body"><p>Yahan k hamesha 0 ya usse bada hai, par n se bada ho sakta hai. <code>k %= n</code> mat bhoolo.</p></div></details>
+  <details><summary>Sawaal 6 ka hint</summary><div class="body"><p><code>vector&lt;bool&gt; isPrime(n, true)</code> banao. i = 2 se shuru karo. Agar <code>isPrime[i]</code> true hai toh uske multiples <code>i * i</code>, <code>i * i + i</code>, … ko false kar do. Bahar wala loop <code>i * i &lt; n</code> tak kaafi hai (Day 1 wali √n ki baat). End mein true gino. <code>i * i</code> ke overflow ka dhyan rakho.</p></div></details>
+</section>
+
+<!-- ================================================================ quiz -->
+<section id="quiz" data-id="d05-quiz" data-title="Quiz">
+  <div class="sec-head"><span class="kind lesson">Quiz</span><h2>Quiz: 5 sawaal, bina code dekhe</h2></div>
+  <p>Pehle jawaab zor se bolo ya likho. Phir kholo.</p>
+
+  <details><summary>1. <code>arr[i]</code> O(1) kyun hai? Array ki kaunsi do baatein ise mumkin banati hain?</summary><div class="body">
+    <p>Saare elements ek hi type (ek hi size) ke hain aur memory mein ek ke baad ek rakhe hain. Isliye i-th element ka address ek formula se nikal aata hai: shuruaati address + i × element ka size. Koi dhoondhna nahi padta, toh array ka size maayne nahi rakhta.</p>
+  </div></details>
+
+  <details><summary>2. <code>void fix(vector&lt;int&gt; arr) { arr[0] = 0; }</code> call karne ke baad caller ka array nahi badla. Kyun? Ise theek kaise karoge, aur print karne wale function mein kya likhoge?</summary><div class="body">
+    <p>Parameter by value hai, toh call par poore array ki copy bani aur function ne copy badli. Copy function ke saath mit gayi. Theek karne ke liye <code>vector&lt;int&gt;&amp; arr</code>. Print wale function mein <code>const vector&lt;int&gt;&amp; arr</code>: copy bhi nahi banti aur galti se badalne par compiler rok deta hai.</p>
+  </div></details>
+
+  <details><summary>3. Sum of Two Arrays mein hum daayein se baayein kyun chalte hain? Aur loop ke andar <code>i &gt;= 0</code> ka check hata dein toh C++ mein kya hoga?</summary><div class="body">
+    <p>Carry ikai se dahai, dahai se sau ki taraf jaata hai, yaani daayein se baayein. Baayein se shuru karne par kisi column ka digit pakka nahi ho sakta, kyunki aage se carry aa sakta hai. Check hatane par chhota array khatam hone ke baad <code>a1[-1]</code> padha jayega. C++ mein yeh undefined behaviour hai: koi exception nahi, bas memory ka kachra jud jayega aur jawaab chupchaap galat ho sakta hai.</p>
+  </div></details>
+
+  <details><summary>4. Reverse mein <code>while (i &lt; j)</code> ki jagah <code>while (i != j)</code> likh diya. Kaunse arrays par yeh tootega aur kaise?</summary><div class="body">
+    <p>Even length wale arrays par. Wahan i aur j kabhi barabar nahi hote: ek chakkar mein i = j − 1 hota hai aur agle mein i = j + 1. Loop rukta nahi, pehle saare swaps ulte kar deta hai, phir i array ke end se aur j shuru se bahar nikal jaate hain. Uske baad undefined behaviour. Odd length par chal jaata hai, isliye yeh bug chhup sakta hai.</p>
+  </div></details>
+
+  <details><summary>5. Rotate mein A aur B ko pehle alag alag ulta kyun karte hain? Sirf poora array ulta karna kaafi kyun nahi?</summary><div class="body">
+    <p>Poora ulta karne se B aage aur A peeche chala jaata hai, jo chahiye. Par saath mein dono ke andar ka order bhi ulta ho jaata hai, jo nahi chahiye. A aur B ko pehle alag alag ulta kar dene se, poore reversal ke baad har hissa do baar ulta ho chuka hota hai, yaani seedha. Is tarah sirf jagah badalti hai. Kharcha O(n) time aur O(1) space.</p>
+  </div></details>
+</section>
+
+<!-- ================================================================ summary -->
+<section id="summary" data-title="Summary">
+  <div class="sec-head"><h2>Aaj kya seekha</h2></div>
+  <p>Array ek naam ke neeche, ek ke baad ek rakhe, ek hi type ke dabbe hain. Isi wajah se <code>arr[i]</code> O(1) hai. C++ mein hum <code>vector&lt;int&gt;</code> use karte hain: object frame mein, elements heap par. Function ko by reference dete hain (<code>&amp;</code> badalne ke liye, <code>const &amp;</code> padhne ke liye). Array ke bahar jaana undefined behaviour hai. Aath sawaalon se yeh chhe patterns nikle:</p>
+
+  <div class="tscroll"><table class="t">
+    <tr><th>Pattern</th><th>Kab use karna hai</th><th>Aaj kahan aaya</th></tr>
+    <tr><td><b>Linear scan</b> (shuru se end tak ek baar)</td><td>Jab array sort na ho aur kuch dhoondhna ya ginna ho</td><td>Find Element</td></tr>
+    <tr><td><b>Max / min tracking</b> (champion ko <code>arr[0]</code> se shuru karo)</td><td>Sabse bada, sabse chhota, ya "ab tak ka best" chahiye ho</td><td>Span, Bar Chart</td></tr>
+    <tr><td><b>Daayein se baayein, carry ke saath</b></td><td>Digits wale arrays par jod, ghatana, +1. Bade numbers ka hisaab</td><td>Sum of Two Arrays, Difference of Two Arrays</td></tr>
+    <tr><td><b>Two pointers</b> (dono kinaaron se andar)</td><td>In-place ulta karna, jodiyan banana, dono taraf se milana</td><td>Reverse an Array, Rotate an Array</td></tr>
+    <tr><td><b>Reversal trick</b> (hisse ulte, phir poora ulta)</td><td>Array ke do tukdon ki jagah bina extra memory ke badalni ho</td><td>Rotate an Array</td></tr>
+    <tr><td><b>Index-value swap</b> (<code>inv[arr[i]] = i</code>)</td><td>Jab values 0 se n − 1 hon aur "yeh value kahan hai" poochna ho</td><td>Inverse of an Array</td></tr>
+  </table></div>
+
+  <div class="callout ok"><p><b>Kal (Day 6):</b> array ke tukde aur chunav. Saare subarrays aur subsets print karna, sorted array mein binary search (O(log n)), aur phir 2-D arrays: rows aur columns wale array, matrix multiplication aur wave traversal.</p></div>
+</section>
+
+<nav class="daynav" aria-label="Din badlo">
+  <a href="day04.html">← Day 04</a>
+  <a href="../index.html">Home</a>
+  <a href="day06.html">Day 06 →</a>
+</nav>
+
+</main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="../assets/viz.js"></script>
+<script src="day05.viz.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

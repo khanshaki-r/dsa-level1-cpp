@@ -26,6 +26,7 @@
  *   stack  { type:'stack', label, frames:[{ name:'main()', vars:{n:5}, note:'line 9 par ruka' }] }
  *          frames[0] is the bottom (main). The last frame is the one running now.
  *
+ * Spec options: noOut:true hides the output panel, noVars:true hides the variables panel.
  * Debug: open a page with ?vzstep=12 to start every animation at step 12 (for screenshots).
  */
 (function (root) {
@@ -201,7 +202,7 @@
     var fields = (spec.inputs || []).map(function (def) {
       var inp = h('input', {
         type: 'text', class: 'vz-in', value: Array.isArray(def.value) ? def.value.join(', ') : String(def.value),
-        inputmode: def.type === 'text' ? 'text' : 'numeric', size: def.type === 'ints' ? 16 : 6,
+        inputmode: def.type === 'text' ? 'text' : 'numeric', size: def.type === 'ints' ? 30 : 6,
         'aria-label': def.label
       });
       form.appendChild(h('label', { class: 'vz-field' }, [h('span', { text: def.label }), inp]));
@@ -211,7 +212,7 @@
     var head = h('div', { class: 'vz-head' }, [h('div', { class: 'vz-title', text: spec.title || 'Dry run' }), fields.length ? form : null]);
 
     /* code pane */
-    var codeList = h('ol', { class: 'vz-code' });
+    var codeList = h('ol', { class: 'vz-code', tabindex: '0', 'aria-label': 'C++ code' });
     var hl = root.hljs;
     var lineEls = lines.map(function (ln) {
       var li = h('li');
@@ -223,7 +224,7 @@
       codeList.appendChild(li);
       return li;
     });
-    var codePane = h('div', { class: 'vz-codepane', tabindex: '0', 'aria-label': 'C++ code' }, [codeList]);
+    var codePane = h('div', { class: 'vz-codepane' }, [codeList]);
 
     /* stage */
     var stage = h('div', { class: 'vz-stage' });
@@ -231,7 +232,7 @@
     var outBox = h('pre', { class: 'vz-out' });
     var right = h('div', { class: 'vz-right' }, [
       stage,
-      h('div', { class: 'vz-block' }, [h('div', { class: 'vz-label', text: 'Variables (memory ke dabbe)' }), varsBox]),
+      spec.noVars ? null : h('div', { class: 'vz-block' }, [h('div', { class: 'vz-label', text: 'Variables (memory ke dabbe)' }), varsBox]),
       spec.noOut ? null : h('div', { class: 'vz-block' }, [h('div', { class: 'vz-label', text: 'Output (screen)' }), outBox])
     ]);
 
@@ -286,8 +287,8 @@
       lineEls.forEach(function (li, n) { li.classList.toggle('on', n + 1 === f.line); });
       var active = lineEls[f.line - 1];
       if (active) {
-        var top = active.offsetTop - codePane.clientHeight / 2 + active.offsetHeight / 2;
-        codePane.scrollTop = Math.max(0, top);
+        var top = active.offsetTop - codeList.clientHeight / 2 + active.offsetHeight / 2;
+        codeList.scrollTop = Math.max(0, top);
       }
 
       stage.innerHTML = '';
@@ -298,6 +299,11 @@
           v.label ? h('div', { class: 'vz-label', text: v.label }) : null,
           draw[v.type](v)
         ]));
+      });
+
+      Array.prototype.forEach.call(stage.querySelectorAll('.vz-tablewrap'), function (w) {
+        var on = w.querySelector('tr.on');
+        if (on) w.scrollTop = Math.max(0, on.offsetTop - w.clientHeight / 2);
       });
 
       varsBox.innerHTML = '';

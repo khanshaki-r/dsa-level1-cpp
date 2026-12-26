@@ -1,0 +1,1718 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 03: Patterns 1 se 20 — DSA Level 1 in C++</title>
+<script>try{var t=localStorage.getItem('dsa1.theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <a class="brand" href="../index.html">DSA Level 1 <b>in C++</b></a>
+  <span class="pill">Day 03 / 45</span>
+  <span class="grow"></span>
+  <span class="pill" id="day-count"></span>
+  <button class="icon-btn" id="theme" type="button" aria-label="Light ya dark theme badlo">◐ Theme</button>
+</div>
+
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Is page ke hisse"></nav>
+
+<main data-day="3">
+
+<header class="day-head">
+  <div class="eyebrow">Module 1 · Programming ki neev · Day 03</div>
+  <h1>Patterns 1 se 20</h1>
+  <p class="lede">Kal tak loop ek seedhi line mein chalta tha. Aaj loop ke andar loop chalega aur screen par shapes banengi. Patterns bees hain, par tareeke sirf teen. Yeh din nested loops ko haath mein bitha deta hai. Aage 2-D arrays, matrix aur DP tables isi soch par chalte hain.</p>
+  <div class="meta">
+    <span class="pill">⏱ Lagbhag 5 ghante</span>
+    <span class="pill">1 lesson</span>
+    <span class="pill">20 sawaal</span>
+    <span class="pill">21 animations</span>
+  </div>
+  <ul class="checklist" id="checklist"></ul>
+</header>
+
+<!-- ================================================================ videos -->
+<section id="videos" data-title="Source videos">
+  <div class="sec-head"><h2>Aaj ke source videos</h2></div>
+  <p>Yeh page Pepcoding playlist ke in videos ka syllabus cover karta hai. Explanation yahan naye sire se likhi gayi hai. Video dekhna zaroori nahi hai, par chaho toh saath mein dekh sakte ho.</p>
+<!--videos:35-74-->
+<ul class="videos">
+  <li><span class="len">0:33</span><a href="https://www.youtube.com/watch?v=3OUOKD-wj0Q&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Pattern-1 | Question | Java Foundation Course</a></li>
+  <li><span class="len">15:10</span><a href="https://www.youtube.com/watch?v=GSqrux5dtiA&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Pattern-1 | Solution | Java Foundation Course</a></li>
+  <li><span class="len">0:40</span><a href="https://www.youtube.com/watch?v=Y-AePs3E7FU&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Pattern-2 | Question | Java Foundation Course</a></li>
+  <li><span class="len">8:48</span><a href="https://www.youtube.com/watch?v=7dxaR4q8SIU&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Pattern-2 | Solution | Java Foundation Course</a></li>
+  <li><span class="len">0:30</span><a href="https://www.youtube.com/watch?v=ArnoqgUbN8I&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Pattern-3 | Question | Java Foundation Course</a></li>
+  <li><span class="len">9:33</span><a href="https://www.youtube.com/watch?v=4QJQOVswBIc&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Pattern-3 | Solution | Java Foundation Course</a></li>
+  <li><span class="len">0:33</span><a href="https://www.youtube.com/watch?v=Hf821tK1hIc&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Pattern-4 | Question | Java Foundation Course</a></li>
+  <li><span class="len">7:41</span><a href="https://www.youtube.com/watch?v=_xlkKJyNmuc&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Pattern-4 | Solution | Java Foundation Course</a></li>
+  <li><span class="len">0:24</span><a href="https://www.youtube.com/watch?v=uKND5Sc2QzQ&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Pattern-5 | Question | Java Foundation Course</a></li>
+  <li><span class="len">8:43</span><a href="https://www.youtube.com/watch?v=hGWoXqF1qC8&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Pattern-5 | Solution | Java Foundation Course</a></li>
+  <li><span class="len">1:24</span><a href="https://www.youtube.com/watch?v=o4lZ5M87m7o&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Pattern-6 | Question | Java Foundation Course</a></li>
+  <li><span class="len">6:12</span><a href="https://www.youtube.com/watch?v=26K9TDemyqI&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Pattern-6 | Solution | Java Foundation Course</a></li>
+  <li><span class="len">0:23</span><a href="https://www.youtube.com/watch?v=MX5x9oco8H8&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Pattern-7 | Question | Java Foundation Course</a></li>
+  <li><span class="len">5:09</span><a href="https://www.youtube.com/watch?v=ewBilX1an5A&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Pattern-7 | Solution | Java Foundation Course</a></li>
+  <li><span class="len">0:22</span><a href="https://www.youtube.com/watch?v=f5DrvVWSDgY&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Pattern-8 | Question | Java Foundation Course</a></li>
+  <li><span class="len">3:56</span><a href="https://www.youtube.com/watch?v=D5a13WBbee0&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Pattern-8 | Solution | Java Foundation Course</a></li>
+  <li><span class="len">0:23</span><a href="https://www.youtube.com/watch?v=zcoVmVMIymQ&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Pattern-9 | Question | Java Foundation Course</a></li>
+  <li><span class="len">2:33</span><a href="https://www.youtube.com/watch?v=Ul2CgihEzp0&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Pattern-9 | Solution | Java Foundation Course</a></li>
+  <li><span class="len">1:04</span><a href="https://www.youtube.com/watch?v=X90L33S2xk0&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Pattern-10 | Question | Java Foundation Course</a></li>
+  <li><span class="len">9:44</span><a href="https://www.youtube.com/watch?v=8ccsrxrXCmk&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Pattern-10 | Solution | Java Foundation Course</a></li>
+  <li><span class="len">0:31</span><a href="https://www.youtube.com/watch?v=1AELjQJeeOw&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Pattern-11 | Question | Java Foundation Course</a></li>
+  <li><span class="len">6:09</span><a href="https://www.youtube.com/watch?v=Yqq4GUPvWQM&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Pattern-11 | Solution | Java Foundation Course</a></li>
+  <li><span class="len">0:28</span><a href="https://www.youtube.com/watch?v=W5jFT6sjpyU&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Pattern-12 | Question | Java Foundation Course</a></li>
+  <li><span class="len">3:06</span><a href="https://www.youtube.com/watch?v=XzIM_xS9bgM&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Pattern-12 | Solution | Java Foundation Course</a></li>
+  <li><span class="len">0:45</span><a href="https://www.youtube.com/watch?v=zAnV4KZ6uDk&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Pattern 13 | Question | Java Foundation Course</a></li>
+  <li><span class="len">11:26</span><a href="https://www.youtube.com/watch?v=8Cyb3X5j1Rw&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Pattern-13 | Solution | Java Foundation Course</a></li>
+  <li><span class="len">0:25</span><a href="https://www.youtube.com/watch?v=uPBV9nTNLW0&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Pattern-14 | Question | Java Foundation Course</a></li>
+  <li><span class="len">2:02</span><a href="https://www.youtube.com/watch?v=HrpR_v-JRVE&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Pattern-14 | Solution | Java Foundation Course</a></li>
+  <li><span class="len">4:05</span><a href="https://www.youtube.com/watch?v=TFfzfdGNsV0&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Pattern-15 | Question | Java Foundation Course</a></li>
+  <li><span class="len">10:44</span><a href="https://www.youtube.com/watch?v=lKhGlVXdD2c&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Pattern-15 | Solution | Java Foundation Course</a></li>
+  <li><span class="len">1:47</span><a href="https://www.youtube.com/watch?v=qtWOvVRMHuM&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Pattern-16 | Question | Java Foundation Course</a></li>
+  <li><span class="len">11:01</span><a href="https://www.youtube.com/watch?v=qcQyMI1OSyg&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Pattern-16 | Solution | Java Foundation Course</a></li>
+  <li><span class="len">1:17</span><a href="https://www.youtube.com/watch?v=kmqISkLQlMI&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Pattern-17 | Question | Java Foundation Course</a></li>
+  <li><span class="len">6:08</span><a href="https://www.youtube.com/watch?v=MhXDyhmClMg&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Pattern-17 | Solution | Java Foundation Course</a></li>
+  <li><span class="len">1:09</span><a href="https://www.youtube.com/watch?v=f91AwaEd2EQ&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Pattern-18 | Question | Java Foundation Course</a></li>
+  <li><span class="len">6:57</span><a href="https://www.youtube.com/watch?v=y-b-8ddRFR4&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Pattern-18 | Solution | Java Foundation Course</a></li>
+  <li><span class="len">0:33</span><a href="https://www.youtube.com/watch?v=9KlKv54QI9c&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Pattern-19 | Question | Java Foundation Course</a></li>
+  <li><span class="len">14:15</span><a href="https://www.youtube.com/watch?v=SHaqp8vqzxg&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Pattern-19 | Solution | Java Foundation Course</a></li>
+  <li><span class="len">0:16</span><a href="https://www.youtube.com/watch?v=JRjdGPn2Qz0&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Pattern-20 | Question | Java Foundation Course</a></li>
+  <li><span class="len">4:06</span><a href="https://www.youtube.com/watch?v=xvXhZ0k1fYo&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Pattern-20 | Solution | Java Foundation Course</a></li>
+</ul>
+<!--/videos-->
+</section>
+
+<!-- ================================================================ warm-up -->
+<section id="warmup" data-title="Warm-up">
+  <div class="sec-head"><h2>Warm-up: 20 minute, yaad se</h2></div>
+  <p>Naya kaam shuru karne se pehle teen purane sawaal bina dekhe dobara likho. Atak jao tabhi link kholo.</p>
+  <ol>
+    <li><a href="day01.html#print-z">Print Z</a> (Day 1). Aaj ke practice set mein isi Z ko loops se banana hai.</li>
+    <li><a href="day01.html#primes-range">Print All Primes till N</a> (Day 1). Loop ke andar loop: bahar wala chunta hai, andar wala test karta hai.</li>
+    <li><a href="day02.html#rotate-number">Rotate a Number</a> (Day 2).</li>
+  </ol>
+</section>
+
+<!-- ================================================================ method -->
+<section class="lesson" id="method" data-id="d03-method" data-title="Pattern ka tareeka">
+  <div class="sec-head"><span class="kind lesson">Lesson</span><h2>Pattern ka tareeka</h2></div>
+
+  <p>Day 1 mein humne Z ko paanch <code>cout</code> se banaya tha. Par agar Z 50 line ka chahiye, ya size user bataye? Tab har line haath se nahi likh sakte. Pattern wale sawaal yahi sikhate hain: <b>loop ke andar loop</b> ko kaise socha jaata hai. Interview mein pattern koi nahi poochta. Par matrix, 2-D DP aur grid wale har sawaal mein yahi "row ke andar column" wali soch lagti hai.</p>
+
+  <p>Aaj 20 patterns hain. Darne ki baat nahi hai, kyunki poore din mein sirf teen baatein kaam aati hain. Pehle woh teen baatein, phir patterns.</p>
+
+  <h3>Output ka format (ek baar padh lo, poore din yahi chalega)</h3>
+  <ul>
+    <li>Screen ko cells ki jaali samjho. <b>Har cell ke baad ek tab chhapta hai.</b></li>
+    <li>Star wala cell: <code>"*\t"</code>. Blank cell: sirf <code>"\t"</code>. Number wala cell: number, phir <code>"\t"</code>.</li>
+    <li>Har row ke end mein <code>"\n"</code>.</li>
+    <li>Row ke aakhri cell ke baad bhi tab chhapta hai. Yeh galti nahi hai, original judge yahi format maangta hai.</li>
+    <li>Tab kyun, space kyun nahi? Tab cursor ko agle "tab stop" par le jaata hai. Isliye columns seedhe rehte hain, chahe number 1 digit ka ho ya 3 ka.</li>
+    <li>Is page ki pictures mein tab 4 character chauda dikhaya gaya hai. Tumhare terminal mein woh aksar 8 ka hoga. Shape wahi rehti hai, bas zyada phaili hui.</li>
+    <li>Sirf Pattern 14 mein tab nahi hai. Wahan format alag se likha hai.</li>
+  </ul>
+  <p><b>Constraints:</b> jahan alag se na likha ho, 1 ≤ n ≤ 100 maan lo. "n odd hai" ka matlab n = 1, 3, 5, 7 …</p>
+
+  <h3>Baat 1: bahar ka loop rows, andar ke loops ek row ka maal</h3>
+  <p>Screen par cursor sirf aage ja sakta hai: baayein se daayein, phir agli line. Upar wapas nahi ja sakta. Isliye pattern hamesha <b>row by row</b> banta hai, aur har row baayein se daayein.</p>
+<pre class="snip"><code class="language-cpp">for (int i = 1; i &lt;= n; i++) {     // bahar: ek chakkar = ek poori row
+    // andar ke loop(s): is ek row ke cells
+    cout &lt;&lt; "\n";                   // row khatam, cursor agli line par
+}</code></pre>
+  <p>Bahar wala loop sirf yeh tay karta hai ki hum <b>kaunsi row</b> par hain. Row ke andar kya chhapega, yeh andar ke loops ka kaam hai. Yeh wahi baat hai jo Day 1 ke Primes till N mein thi: bahar wala chunta hai, andar wala kaam karta hai.</p>
+
+  <p>Sabse aasaan shape lo, n = 4:</p>
+<pre class="snip">*
+*   *
+*   *   *
+*   *   *   *</pre>
+  <p>Code likhne se pehle kaagaz par ek chhoti table banao. Yeh aadat poore din kaam aayegi.</p>
+  <div class="tscroll"><table class="t">
+    <tr><th>Row i</th><th>Stars</th></tr>
+    <tr><td>1</td><td>1</td></tr>
+    <tr><td>2</td><td>2</td></tr>
+    <tr><td>3</td><td>3</td></tr>
+    <tr><td>4</td><td>4</td></tr>
+  </table></div>
+  <p>Table se rishta dikh gaya: row <code>i</code> mein <code>i</code> stars. Toh andar ka loop <code>j</code> ko 1 se <code>i</code> tak chalayega. Neeche animation mein dekho ki dono loops kaise ghoomte hain. Dhyan do ki <code>"\n"</code> kab chhapta hai aur <code>j</code> har row mein phir 1 se kyun shuru hota hai.</p>
+
+  <div class="vz" data-viz="d03-method"></div>
+
+  <p>Yeh code Pattern 1 ka hi hai. Uski file neeche Pattern 1 ke solution mein rakhi hai.</p>
+
+  <h3>Baat 2: ginti wali table, <code>sp</code> aur <code>st</code></h3>
+  <p>Ab ek shape jisme star se pehle khaali jagah hai. Cursor ko daayein bhejne ka ek hi tareeka hai: <b>blank cells print karna</b>. Toh har row ke do hisse hain: pehle kuch blank cells, phir kuch stars.</p>
+<pre class="snip">            *
+        *   *   *
+    *   *   *   *   *
+*   *   *   *   *   *   *</pre>
+  <div class="tscroll"><table class="t">
+    <tr><th>Row i</th><th>Blank cells (sp)</th><th>Stars (st)</th></tr>
+    <tr><td>1</td><td>3</td><td>1</td></tr>
+    <tr><td>2</td><td>2</td><td>3</td></tr>
+    <tr><td>3</td><td>1</td><td>5</td></tr>
+    <tr><td>4</td><td>0</td><td>7</td></tr>
+  </table></div>
+  <p>Yahan har ginti ka formula dhoondhne ki zaroorat nahi. Table ko upar se neeche padho aur do sawaal poocho:</p>
+  <ol>
+    <li><b>Pehli row mein kya hai?</b> sp = 3 (yaani n − 1), st = 1. Yeh shuruaati values hain.</li>
+    <li><b>Ek row se agli row mein kya badla?</b> sp ek ghata, st do badha. Yeh update hai.</li>
+  </ol>
+  <p>Bas itna code mein utaar do. <code>sp</code> aur <code>st</code> do counters hain. Row print hone ke <b>baad</b> hum unhe agli row ke liye tayyar kar dete hain.</p>
+<pre class="snip"><code class="language-cpp">int sp = n - 1;                    // pehli row ki ginti
+int st = 1;
+for (int i = 1; i &lt;= n; i++) {
+    for (int j = 1; j &lt;= sp; j++) cout &lt;&lt; "\t";    // blank cells
+    for (int j = 1; j &lt;= st; j++) cout &lt;&lt; "*\t";   // stars
+    cout &lt;&lt; "\n";
+    sp--;                          // agli row ki tayyari
+    st += 2;
+}</code></pre>
+  <p>Aakhri row mein sp = 0 hai. Tab blank wala loop ek baar bhi nahi chalta, kyunki 1 &lt;= 0 jhooth hai. Koi special case nahi likhna pada. Yeh baat aaj kai baar kaam aayegi.</p>
+
+  <h3>Jab shape beech se palat jaye (diamond)</h3>
+  <p>Kuch shapes beech tak phailti hain, phir sikudti hain. Tab update do tarah ka hota hai: upar ke hisse mein ek, neeche ke hisse mein uska ulta.</p>
+<pre class="snip"><code class="language-cpp">if (i &lt;= n / 2) {     // beech ki row se pehle wali rows
+    sp--;
+    st += 2;
+} else {              // beech ki row aur uske baad
+    sp++;
+    st -= 2;
+}</code></pre>
+  <p><b><code>i &lt;= n / 2</code> hi kyun?</b> n = 5 lo. <code>n / 2</code> integer division se 2 hai. Update row ke <b>end</b> mein hota hai aur <b>agli</b> row ki ginti banata hai. Row 1 aur row 2 ke baad shape ko phailna hai, toh wahan <code>if</code> chalna chahiye: 1 &lt;= 2 aur 2 &lt;= 2, dono sach. Row 3 beech ki row hai. Uske baad shape ko sikudna hai, toh wahan <code>else</code> chalna chahiye: 3 &lt;= 2 jhooth. Theek baith gaya.</p>
+
+  <h3>Baat 3: jaali wali soch, (i, j) par shart</h3>
+  <p>Kuch shapes mein stars jude hue nahi hote. Woh ek lakeer ya kinaare par bikhre hote hain, jaise tirchhi lakeer ya X. Wahan blank aur star ginna mushkil hai. Tab ulta socho: har row mein poore <code>n</code> cells print karo, aur har cell par ek hi sawaal poocho: <b>"kya is cell mein star hai?"</b></p>
+<pre class="snip"><code class="language-cpp">for (int i = 1; i &lt;= n; i++) {
+    for (int j = 1; j &lt;= n; j++) {
+        if (/* (i, j) par koi shart */) cout &lt;&lt; "*\t";
+        else                             cout &lt;&lt; "\t";
+    }
+    cout &lt;&lt; "\n";
+}</code></pre>
+  <p>Shart dhoondhne ka tareeka: star wale cells ke pate (row, column) likho aur dekho unme kya common hai.</p>
+  <ul>
+    <li>(1,1), (2,2), (3,3) … row aur column barabar: <code>i == j</code>. Yeh baayein-upar se daayein-neeche wali lakeer hai.</li>
+    <li>(1,5), (2,4), (3,3), (4,2), (5,1) … jod hamesha 6: <code>i + j == n + 1</code>. Yeh doosri tirchhi lakeer hai.</li>
+    <li>Kinaare: <code>i == 1</code> (pehli row), <code>i == n</code> (aakhri row), <code>j == 1</code>, <code>j == n</code>.</li>
+  </ul>
+
+  <h3>Kaunsa tareeka kab</h3>
+  <div class="tscroll"><table class="t">
+    <tr><th>Shape kaisi hai</th><th>Tareeka</th></tr>
+    <tr><td>Har row mein stars ek saath jude hue hain (triangle, diamond)</td><td>Ginti: <code>sp</code>, <code>st</code> aur row ke end mein update</td></tr>
+    <tr><td>Stars lakeer ya kinaare par hain (diagonal, X, W)</td><td>Jaali: har cell par (i, j) ki shart</td></tr>
+    <tr><td>Stars ki jagah numbers hain</td><td>Upar wala hi dhaancha, saath mein ek value wala variable. Woh kahan banta hai, yahi tay karta hai ki kab reset hoga.</td></tr>
+    <tr><td>Khokhli shape</td><td>Ginti se chaudai nikalo, phir row ke andar shart lagao</td></tr>
+  </table></div>
+
+  <h3>Complexity (poore din ke liye)</h3>
+  <p><b>Time O(n²):</b> n rows hain aur har row mein zyada se zyada n ke aas paas cells. Har cell par fixed kaam. <b>Space O(1):</b> sirf gine-chune counters. Yeh aaj ke lagbhag har pattern par laagu hai, isliye har sawaal mein dobara nahi likha. Akela alag Pattern 14 hai, wahan bataya gaya hai.</p>
+
+  <div class="callout warn">
+    <p><b>Aaj ki chaar aam galtiyan:</b></p>
+    <ul>
+      <li><code>"\n"</code> ko andar wale loop ke andar likh dena. Tab har star nayi line mein chala jaata hai.</li>
+      <li>Update (<code>sp--</code>, <code>st++</code>) bhool jaana. Tab har row pehli row jaisi dikhti hai.</li>
+      <li>Blank cell ke liye space <code>" "</code> chhaapna. Yahan blank cell bhi ek tab hai: <code>"\t"</code>.</li>
+      <li>Seedha code likhna shuru kar dena. Pehle table, phir code. Table mein do minute lagte hain aur dus minute bachte hain.</li>
+    </ul>
+  </div>
+
+  <p>Agar tum saath mein video dekh rahe ho: wahan <code>System.out.print("*\t")</code> hai, yahan <code>cout &lt;&lt; "*\t"</code>. Aaj Java aur C++ mein bas itna hi fark hai.</p>
+</section>
+
+<!-- ================================================================ pattern 1 -->
+<section class="problem" id="pattern-01" data-id="d03-pattern-01" data-title="Pattern 1">
+  <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Pattern 1</h2></div>
+
+  <p>Ek number <code>n</code> milega. Stars ka aisa triangle banao jisme <code>n</code> rows hon. Picture n = 5 ke liye hai.</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>5</pre></div>
+    <div><h4>Output</h4><pre>*	
+*	*	
+*	*	*	
+*	*	*	*	
+*	*	*	*	*	</pre></div>
+  </div>
+
+  <div class="callout try"><p><b>Pehle khud try karo (5 minute).</b> Lesson mein yahi shape n = 4 ke liye dekhi thi. Ab page band karke khud likho aur n = 1 par bhi chala kar dekho.</p></div>
+
+  <details><summary>Hint 1</summary><div class="body"><p>Row 1 mein 1 star, row 2 mein 2. Row <code>i</code> mein kitne?</p></div></details>
+  <details><summary>Hint 2</summary><div class="body"><p>Andar ke loop ki limit <code>n</code> nahi hai. Woh bahar wale loop ke variable <code>i</code> par tiki hai.</p></div></details>
+
+  <details class="solution"><summary>Solution dekho (pehle khud try kar liya?)</summary><div class="body">
+    <h3>Soch</h3>
+    <div class="tscroll"><table class="t">
+      <tr><th>Row i</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+      <tr><td>Stars</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+    </table></div>
+    <p>Stars = <code>i</code>. Bahar ka loop <code>i</code> ko 1 se n tak le jaata hai. Andar ka loop <code>j</code> ko 1 se <code>i</code> tak.</p>
+
+    <div class="vz" data-viz="d03-pattern-01"></div>
+
+<!--code:pattern-01-->
+<div class="file">code/day03/pattern-01.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-pattern-01">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+
+    for (int i = 1; i &lt;= n; i++) {
+        for (int j = 1; j &lt;= i; j++) {
+            cout &lt;&lt; "*\t";
+        }
+        cout &lt;&lt; "\n";
+    }
+    return 0;
+}</code></pre>
+<!--/code-->
+
+    <h3>Yaad rakhne wali baat</h3>
+    <p>Andar ke loop ki limit bahar ke loop ke variable par depend kar sakti hai. Isi se har row alag lambai ki banti hai.</p>
+  </div></details>
+</section>
+
+<!-- ================================================================ pattern 2 -->
+<section class="problem" id="pattern-02" data-id="d03-pattern-02" data-title="Pattern 2">
+  <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Pattern 2</h2></div>
+
+  <p>Ab wahi triangle ulta: pehli row sabse lambi, aakhri row mein ek star.</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>5</pre></div>
+    <div><h4>Output</h4><pre>*	*	*	*	*	
+*	*	*	*	
+*	*	*	
+*	*	
+*	</pre></div>
+  </div>
+
+  <div class="callout try"><p><b>Pehle khud try karo (5 minute).</b> Table banao: row number aur stars. Dono mein rishta dhoondho.</p></div>
+
+  <details><summary>Hint 1</summary><div class="body"><p>n = 5 ke liye stars hain 5, 4, 3, 2, 1. Row number aur stars ko jod kar dekho.</p></div></details>
+  <details><summary>Hint 2</summary><div class="body"><p>Jod hamesha 6 hai, yaani n + 1. Toh stars = n + 1 − i.</p></div></details>
+
+  <details class="solution"><summary>Solution dekho (pehle khud try kar liya?)</summary><div class="body">
+    <h3>Soch</h3>
+    <div class="tscroll"><table class="t">
+      <tr><th>Row i</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+      <tr><td>Stars</td><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td></tr>
+      <tr><td>i + stars</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td></tr>
+    </table></div>
+    <p>Jab ek cheez ek badhe aur doosri ek ghate, toh unka jod nahi badalta. Yahan jod n + 1 hai, isliye stars = <code>n - i + 1</code>.</p>
+
+    <div class="vz" data-viz="d03-pattern-02"></div>
+
+<!--code:pattern-02-->
+<div class="file">code/day03/pattern-02.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-pattern-02">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+
+    for (int i = 1; i &lt;= n; i++) {
+        for (int j = 1; j &lt;= n - i + 1; j++) {
+            cout &lt;&lt; "*\t";
+        }
+        cout &lt;&lt; "\n";
+    }
+    return 0;
+}</code></pre>
+<!--/code-->
+
+    <h3>Doosra tareeka</h3>
+    <p>Formula ki jagah counter bhi rakh sakte ho: <code>int st = n;</code>, andar ka loop <code>j &lt;= st</code> tak, aur har row ke end mein <code>st--</code>. Agle pattern se hum yahi tareeka apnayenge, kyunki mushkil shapes mein formula dhoondhna bhaari padta hai.</p>
+
+    <h3>Yaad rakhne wali baat</h3>
+    <p>"Ek badhta hai, doosra ghat-ta hai" dikhe toh jod dekho. Yahi baat Pattern 8 mein phir aayegi.</p>
+  </div></details>
+</section>
+
+<!-- ================================================================ pattern 3 -->
+<section class="problem" id="pattern-03" data-id="d03-pattern-03" data-title="Pattern 3">
+  <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Pattern 3</h2></div>
+
+  <p>Triangle ab daayein taraf chipka hai. Har row <code>n</code> cells ki hai: pehle blank cells, phir stars.</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>5</pre></div>
+    <div><h4>Output</h4><pre>				*	
+			*	*	
+		*	*	*	
+	*	*	*	*	
+*	*	*	*	*	</pre></div>
+  </div>
+
+  <div class="callout try"><p><b>Pehle khud try karo (10 minute).</b> Table mein ab teen column chahiye: row, blank cells, stars.</p></div>
+
+  <details><summary>Hint 1</summary><div class="body"><p>Star ko daayein bhejne ke liye usse pehle blank cells print karne padenge. Har blank cell ek <code>"\t"</code> hai. Row ke andar ab do loops honge, ek ke baad ek.</p></div></details>
+  <details><summary>Hint 2</summary><div class="body"><p>Do counters rakho: <code>sp = n - 1</code> aur <code>st = 1</code>. Row chhapne ke baad kaun ghat-ta hai aur kaun badhta hai?</p></div></details>
+
+  <details class="solution"><summary>Solution dekho (pehle khud try kar liya?)</summary><div class="body">
+    <h3>Soch</h3>
+    <div class="tscroll"><table class="t">
+      <tr><th>Row i</th><th>Blank (sp)</th><th>Stars (st)</th></tr>
+      <tr><td>1</td><td>4</td><td>1</td></tr>
+      <tr><td>2</td><td>3</td><td>2</td></tr>
+      <tr><td>3</td><td>2</td><td>3</td></tr>
+      <tr><td>4</td><td>1</td><td>4</td></tr>
+      <tr><td>5</td><td>0</td><td>5</td></tr>
+    </table></div>
+    <p>Shuruaat: sp = n − 1, st = 1. Har row ke baad: <code>sp--</code>, <code>st++</code>. Har row mein sp + st = n rehta hai.</p>
+
+    <div class="vz" data-viz="d03-pattern-03"></div>
+
+<!--code:pattern-03-->
+<div class="file">code/day03/pattern-03.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-pattern-03">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+
+    int sp = n - 1;
+    int st = 1;
+    for (int i = 1; i &lt;= n; i++) {
+        for (int j = 1; j &lt;= sp; j++) {
+            cout &lt;&lt; "\t";
+        }
+        for (int j = 1; j &lt;= st; j++) {
+            cout &lt;&lt; "*\t";
+        }
+        cout &lt;&lt; "\n";
+        sp--;
+        st++;
+    }
+    return 0;
+}</code></pre>
+<!--/code-->
+
+    <h3>Dhyan dene wali baat</h3>
+    <ul>
+      <li>Row ke andar ke do loops <b>ek ke baad ek</b> hain, ek doosre ke andar nahi. Pehle saare blank, phir saare star.</li>
+      <li>Dono loops mein <code>j</code> naam chal jaata hai. Har <code>for</code> apna alag <code>j</code> banata hai jo usi loop ke saath khatam ho jaata hai.</li>
+      <li>Aakhri row mein sp = 0 hai aur blank wala loop apne aap nahi chalta.</li>
+    </ul>
+
+    <h3>Yaad rakhne wali baat</h3>
+    <p>Khaali jagah bhi print karni padti hai. Row = pehle blank cells ka loop, phir stars ka loop, phir <code>"\n"</code>, phir update.</p>
+  </div></details>
+</section>
+
+<!-- ================================================================ pattern 4 -->
+<section class="problem" id="pattern-04" data-id="d03-pattern-04" data-title="Pattern 4">
+  <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Pattern 4</h2></div>
+
+  <p>Pattern 3 ko upar se neeche palat do.</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>5</pre></div>
+    <div><h4>Output</h4><pre>*	*	*	*	*	
+	*	*	*	*	
+		*	*	*	
+			*	*	
+				*	</pre></div>
+  </div>
+
+  <div class="callout try"><p><b>Pehle khud try karo (5 minute).</b> Pattern 3 ka code saamne rakho aur socho: kaun si do cheezein badlengi?</p></div>
+
+  <details><summary>Hint 1</summary><div class="body"><p>Loops ka dhaancha bilkul wahi hai. Sirf shuruaati values aur update badlenge.</p></div></details>
+
+  <details class="solution"><summary>Solution dekho (pehle khud try kar liya?)</summary><div class="body">
+    <h3>Soch</h3>
+    <div class="tscroll"><table class="t">
+      <tr><th>Row i</th><th>Blank (sp)</th><th>Stars (st)</th></tr>
+      <tr><td>1</td><td>0</td><td>5</td></tr>
+      <tr><td>2</td><td>1</td><td>4</td></tr>
+      <tr><td>3</td><td>2</td><td>3</td></tr>
+      <tr><td>4</td><td>3</td><td>2</td></tr>
+      <tr><td>5</td><td>4</td><td>1</td></tr>
+    </table></div>
+    <p>Shuruaat: sp = 0, st = n. Har row ke baad: <code>sp++</code>, <code>st--</code>.</p>
+
+    <div class="vz" data-viz="d03-pattern-04"></div>
+
+<!--code:pattern-04-->
+<div class="file">code/day03/pattern-04.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-pattern-04">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+
+    int sp = 0;
+    int st = n;
+    for (int i = 1; i &lt;= n; i++) {
+        for (int j = 1; j &lt;= sp; j++) {
+            cout &lt;&lt; "\t";
+        }
+        for (int j = 1; j &lt;= st; j++) {
+            cout &lt;&lt; "*\t";
+        }
+        cout &lt;&lt; "\n";
+        sp++;
+        st--;
+    }
+    return 0;
+}</code></pre>
+<!--/code-->
+
+    <h3>Yaad rakhne wali baat</h3>
+    <p>Pattern 3 aur 4 ke code mein sirf chaar jagah fark hai: do shuruaati values aur do updates. Shape badalne ke liye loops nahi, <b>table</b> badalti hai. Isiliye pehle table banate hain.</p>
+  </div></details>
+</section>
+
+<!-- ================================================================ pattern 5 -->
+<section class="problem" id="pattern-05" data-id="d03-pattern-05" data-title="Pattern 5">
+  <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Pattern 5</h2></div>
+
+  <p>Stars ka diamond banao. <code>n</code> odd hai. Rows <code>n</code> hain aur sabse chaudi row (beech wali) mein <code>n</code> stars hain.</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>5</pre></div>
+    <div><h4>Output</h4><pre>		*	
+	*	*	*	
+*	*	*	*	*	
+	*	*	*	
+		*	</pre></div>
+  </div>
+
+  <div class="callout try"><p><b>Pehle khud try karo (15 minute).</b> Yeh aaj ka sabse zaroori pattern hai. Aage ke paanch patterns isi par khade hain. Table banao aur dekho ki update kahan palat-ta hai.</p></div>
+
+  <details><summary>Hint 1</summary><div class="body"><p>n = 5 ki table: blank 2, 1, 0, 1, 2 aur stars 1, 3, 5, 3, 1. Stars har baar 2 se badal rahe hain, kyunki dono taraf ek ek star badhta ya ghat-ta hai.</p></div></details>
+  <details><summary>Hint 2</summary><div class="body"><p>Beech ki row se pehle: <code>sp--</code>, <code>st += 2</code>. Uske baad ulta. "Beech ki row se pehle" ko <code>i</code> aur <code>n</code> se likho. Yaad rakho ki update row chhapne ke <b>baad</b> hota hai.</p></div></details>
+
+  <details class="solution"><summary>Solution dekho (pehle khud try kar liya?)</summary><div class="body">
+    <h3>Soch</h3>
+    <div class="tscroll"><table class="t">
+      <tr><th>Row i</th><th>Blank (sp)</th><th>Stars (st)</th><th>Row ke baad update</th></tr>
+      <tr><td>1</td><td>2</td><td>1</td><td>sp--, st += 2</td></tr>
+      <tr><td>2</td><td>1</td><td>3</td><td>sp--, st += 2</td></tr>
+      <tr><td>3 (beech)</td><td>0</td><td>5</td><td>sp++, st -= 2</td></tr>
+      <tr><td>4</td><td>1</td><td>3</td><td>sp++, st -= 2</td></tr>
+      <tr><td>5</td><td>2</td><td>1</td><td>(ab zaroorat nahi)</td></tr>
+    </table></div>
+    <p>Shuruaat: sp = n / 2, st = 1. Rows 1 aur 2 ke baad phailna hai, row 3 ke baad sikudna hai. n / 2 = 2 hai, isliye shart <code>i &lt;= n / 2</code> theek rows 1 aur 2 par sach hoti hai.</p>
+
+    <div class="vz" data-viz="d03-pattern-05"></div>
+
+<!--code:pattern-05-->
+<div class="file">code/day03/pattern-05.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-pattern-05">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+
+    int sp = n / 2;
+    int st = 1;
+    for (int i = 1; i &lt;= n; i++) {
+        for (int j = 1; j &lt;= sp; j++) {
+            cout &lt;&lt; "\t";
+        }
+        for (int j = 1; j &lt;= st; j++) {
+            cout &lt;&lt; "*\t";
+        }
+        cout &lt;&lt; "\n";
+
+        if (i &lt;= n / 2) {
+            sp--;
+            st += 2;
+        } else {
+            sp++;
+            st -= 2;
+        }
+    }
+    return 0;
+}</code></pre>
+<!--/code-->
+
+    <h3>Aam galtiyan</h3>
+    <ul>
+      <li><code>i &lt; n / 2</code> likh dena. Tab n = 5 mein row 2 ke baad hi sikudna shuru ho jaata hai aur stars 1, 3, 1 ban kar khatam ho jaate hain.</li>
+      <li>Update ko row chhapne se <b>pehle</b> rakh dena. Tab pehli row hi galat ginti se chhapti hai.</li>
+      <li>Daayein taraf ke blank cells print karna. Zaroorat nahi, stars ke baad row khatam.</li>
+    </ul>
+
+    <h3>Yaad rakhne wali baat</h3>
+    <p>Jo shape beech se palat-ti hai, uska update <code>if (i &lt;= n / 2)</code> se do hisson mein bat-ta hai. Loops wahi rehte hain.</p>
+  </div></details>
+</section>
+
+<!-- ================================================================ pattern 6 -->
+<section class="problem" id="pattern-06" data-id="d03-pattern-06" data-title="Pattern 6">
+  <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Pattern 6</h2></div>
+
+  <p><code>n</code> odd hai. Is baar stars dono kinaaron par hain aur khaali jagah beech mein, diamond ki shakal mein.</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>5</pre></div>
+    <div><h4>Output</h4><pre>*	*	*		*	*	*	
+*	*				*	*	
+*						*	
+*	*				*	*	
+*	*	*		*	*	*	</pre></div>
+  </div>
+
+  <div class="callout try"><p><b>Pehle khud try karo (10 minute).</b> Har row ke teen hisse hain. Table mein teenon ki ginti likho.</p></div>
+
+  <details><summary>Hint 1</summary><div class="body"><p>Row = stars, blank cells, phir utne hi stars. Toh row ke andar teen loops honge. Pehla aur teesra loop ek hi counter <code>st</code> use karte hain.</p></div></details>
+  <details><summary>Hint 2</summary><div class="body"><p>n = 5: st = 3, 2, 1, 2, 3 aur sp = 1, 3, 5, 3, 1. Yeh Pattern 5 ka ulta hai: yahan beech ki khaali jagah diamond hai.</p></div></details>
+
+  <details class="solution"><summary>Solution dekho (pehle khud try kar liya?)</summary><div class="body">
+    <h3>Soch</h3>
+    <div class="tscroll"><table class="t">
+      <tr><th>Row i</th><th>Stars (st)</th><th>Blank (sp)</th><th>Stars (st)</th></tr>
+      <tr><td>1</td><td>3</td><td>1</td><td>3</td></tr>
+      <tr><td>2</td><td>2</td><td>3</td><td>2</td></tr>
+      <tr><td>3 (beech)</td><td>1</td><td>5</td><td>1</td></tr>
+      <tr><td>4</td><td>2</td><td>3</td><td>2</td></tr>
+      <tr><td>5</td><td>3</td><td>1</td><td>3</td></tr>
+    </table></div>
+    <p>Shuruaat: st = n / 2 + 1, sp = 1. Upar ke hisse mein <code>st--</code>, <code>sp += 2</code>. Neeche ulta. Har row n + 2 cells ki hai.</p>
+
+    <div class="vz" data-viz="d03-pattern-06"></div>
+
+<!--code:pattern-06-->
+<div class="file">code/day03/pattern-06.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-pattern-06">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+
+    int st = n / 2 + 1;
+    int sp = 1;
+    for (int i = 1; i &lt;= n; i++) {
+        for (int j = 1; j &lt;= st; j++) {
+            cout &lt;&lt; "*\t";
+        }
+        for (int j = 1; j &lt;= sp; j++) {
+            cout &lt;&lt; "\t";
+        }
+        for (int j = 1; j &lt;= st; j++) {
+            cout &lt;&lt; "*\t";
+        }
+        cout &lt;&lt; "\n";
+
+        if (i &lt;= n / 2) {
+            st--;
+            sp += 2;
+        } else {
+            st++;
+            sp -= 2;
+        }
+    }
+    return 0;
+}</code></pre>
+<!--/code-->
+
+    <h3>Yaad rakhne wali baat</h3>
+    <p>Row ke jitne hisse, utne loops, ek ke baad ek. Jo hisse barabar hain woh ek hi counter baant lete hain.</p>
+  </div></details>
+</section>
+
+<!-- ================================================================ pattern 7 -->
+<section class="problem" id="pattern-07" data-id="d03-pattern-07" data-title="Pattern 7">
+  <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Pattern 7</h2></div>
+
+  <p>Ek tirchhi lakeer: baayein-upar se daayein-neeche. Har row mein ek hi star hai.</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>5</pre></div>
+    <div><h4>Output</h4><pre>*					
+	*				
+		*			
+			*		
+				*	</pre></div>
+  </div>
+
+  <div class="callout try"><p><b>Pehle khud try karo (5 minute).</b> Isse ginti wale tareeke se bhi bana sakte ho. Par is baar jaali wali soch lagao: har row mein n cells, har cell par ek shart.</p></div>
+
+  <details><summary>Hint 1</summary><div class="body"><p>Star wale cells ke pate likho: (1,1), (2,2), (3,3) … In sab mein kya common hai?</p></div></details>
+
+  <details class="solution"><summary>Solution dekho (pehle khud try kar liya?)</summary><div class="body">
+    <h3>Soch</h3>
+    <p>Star wahan hai jahan row number aur column number barabar hain: <code>i == j</code>. Andar ka loop <code>j</code> ko 1 se n tak le jaata hai. Shart sach ho toh <code>"*\t"</code>, warna <code>"\t"</code>.</p>
+
+    <div class="vz" data-viz="d03-pattern-07"></div>
+
+<!--code:pattern-07-->
+<div class="file">code/day03/pattern-07.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-pattern-07">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+
+    for (int i = 1; i &lt;= n; i++) {
+        for (int j = 1; j &lt;= n; j++) {
+            if (i == j) {
+                cout &lt;&lt; "*\t";
+            } else {
+                cout &lt;&lt; "\t";
+            }
+        }
+        cout &lt;&lt; "\n";
+    }
+    return 0;
+}</code></pre>
+<!--/code-->
+
+    <h3>Ginti wala tareeka bhi chalta hai</h3>
+    <p>Row <code>i</code> mein i − 1 blank cells aur phir 1 star. Dono sahi hain. Par jaali wala tareeka agle patterns (8, 9, 19, 20) mein seedha kaam aata hai, bas shart badalti hai.</p>
+
+    <h3>Yaad rakhne wali baat</h3>
+    <p><code>i == j</code> matlab main diagonal. Day 7 ke matrix sawaalon mein yeh shart baar baar milegi.</p>
+  </div></details>
+</section>
+
+<!-- ================================================================ pattern 8 -->
+<section class="problem" id="pattern-08" data-id="d03-pattern-08" data-title="Pattern 8">
+  <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Pattern 8</h2></div>
+
+  <p>Ab doosri tirchhi lakeer: daayein-upar se baayein-neeche.</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>5</pre></div>
+    <div><h4>Output</h4><pre>				*	
+			*		
+		*			
+	*				
+*					</pre></div>
+  </div>
+
+  <div class="callout try"><p><b>Pehle khud try karo (5 minute).</b> Code ka dhaancha Pattern 7 wala hi hai. Sirf shart dhoondhni hai.</p></div>
+
+  <details><summary>Hint 1</summary><div class="body"><p>Star wale cells: (1,5), (2,4), (3,3), (4,2), (5,1). Row badh rahi hai, column ghat raha hai. Pattern 2 mein aisi halat mein kya kiya tha?</p></div></details>
+
+  <details class="solution"><summary>Solution dekho (pehle khud try kar liya?)</summary><div class="body">
+    <h3>Soch</h3>
+    <div class="tscroll"><table class="t">
+      <tr><th>Star ka cell (i, j)</th><th>(1,5)</th><th>(2,4)</th><th>(3,3)</th><th>(4,2)</th><th>(5,1)</th></tr>
+      <tr><td>i + j</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td></tr>
+    </table></div>
+    <p>Jod hamesha n + 1 hai. Shart: <code>i + j == n + 1</code>.</p>
+
+    <div class="vz" data-viz="d03-pattern-08"></div>
+
+<!--code:pattern-08-->
+<div class="file">code/day03/pattern-08.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-pattern-08">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+
+    for (int i = 1; i &lt;= n; i++) {
+        for (int j = 1; j &lt;= n; j++) {
+            if (i + j == n + 1) {
+                cout &lt;&lt; "*\t";
+            } else {
+                cout &lt;&lt; "\t";
+            }
+        }
+        cout &lt;&lt; "\n";
+    }
+    return 0;
+}</code></pre>
+<!--/code-->
+
+    <h3>Yaad rakhne wali baat</h3>
+    <p><code>i + j == n + 1</code> matlab doosra diagonal (jab ginti 1 se ho). Agar ginti 0 se karo, jaise arrays mein, toh yahi shart <code>i + j == n - 1</code> ban jaati hai.</p>
+  </div></details>
+</section>
+
+<!-- ================================================================ pattern 9 -->
+<section class="problem" id="pattern-09" data-id="d03-pattern-09" data-title="Pattern 9">
+  <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Pattern 9</h2></div>
+
+  <p><code>n</code> odd hai. Dono tirchhi lakeerein ek saath, yaani X.</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>5</pre></div>
+    <div><h4>Output</h4><pre>*				*	
+	*		*		
+		*			
+	*		*		
+*				*	</pre></div>
+  </div>
+
+  <div class="callout try"><p><b>Pehle khud try karo (5 minute).</b> Pattern 7 aur 8 dono tumhare paas hain.</p></div>
+
+  <details><summary>Hint 1</summary><div class="body"><p>Cell mein star tab hai jab woh pehle diagonal par ho <b>ya</b> doosre par. "Ya" ke liye C++ mein <code>||</code> hai.</p></div></details>
+
+  <details class="solution"><summary>Solution dekho (pehle khud try kar liya?)</summary><div class="body">
+    <h3>Soch</h3>
+    <p>Shart: <code>i == j || i + j == n + 1</code>. Beech ka cell (3,3) dono sharton par sach hai. <code>||</code> ki wajah se wahan bhi star ek hi baar chhapta hai.</p>
+
+    <div class="vz" data-viz="d03-pattern-09"></div>
+
+<!--code:pattern-09-->
+<div class="file">code/day03/pattern-09.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-pattern-09">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+
+    for (int i = 1; i &lt;= n; i++) {
+        for (int j = 1; j &lt;= n; j++) {
+            if (i == j || i + j == n + 1) {
+                cout &lt;&lt; "*\t";
+            } else {
+                cout &lt;&lt; "\t";
+            }
+        }
+        cout &lt;&lt; "\n";
+    }
+    return 0;
+}</code></pre>
+<!--/code-->
+
+    <h3>Aam galti</h3>
+    <p>Do alag <code>if / else</code> likh dena, ek har diagonal ke liye. Tab har cell do baar chhapta hai aur row 2n cells ki ban jaati hai. Ek cell ke liye ek hi <code>if / else</code>, jisme dono shartein <code>||</code> se judi hon.</p>
+
+    <h3>Yaad rakhne wali baat</h3>
+    <p>Do shapes ko ek saath banana ho toh unki shartein <code>||</code> se jodo.</p>
+  </div></details>
+</section>
+
+<!-- ================================================================ pattern 10 -->
+<section class="problem" id="pattern-10" data-id="d03-pattern-10" data-title="Pattern 10">
+  <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Pattern 10</h2></div>
+
+  <p><code>n</code> odd hai. Diamond ka sirf kinaara banao, andar se khokhla.</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>5</pre></div>
+    <div><h4>Output</h4><pre>		*	
+	*		*	
+*				*	
+	*		*	
+		*	</pre></div>
+  </div>
+
+  <div class="callout try"><p><b>Pehle khud try karo (15 minute).</b> Jaali wali shart se bhi ban sakta hai, par yahan ginti wala tareeka zyada saaf hai. Har row ko hisson mein todo.</p></div>
+
+  <details><summary>Hint 1</summary><div class="body"><p>Har row: bahar ke blank cells, ek star, andar ke blank cells, ek star. Pehli aur aakhri row mein sirf ek star hai. Do counters rakho: <code>os</code> (outer space) aur <code>is</code> (inner space).</p></div></details>
+  <details><summary>Hint 2</summary><div class="body"><p>n = 5 mein andar ke blank cells: row 2 mein 1, row 3 mein 3, row 4 mein 1. Fark 2 ka hai. Row 1 mein <code>is</code> kya maanoge taaki wahi <code>is += 2</code> row 2 mein 1 de de?</p></div></details>
+
+  <details class="solution"><summary>Solution dekho (pehle khud try kar liya?)</summary><div class="body">
+    <h3>Soch</h3>
+    <div class="tscroll"><table class="t">
+      <tr><th>Row i</th><th>Outer blank (os)</th><th>Inner blank (is)</th><th>Stars</th></tr>
+      <tr><td>1</td><td>2</td><td>−1</td><td>1</td></tr>
+      <tr><td>2</td><td>1</td><td>1</td><td>2</td></tr>
+      <tr><td>3 (beech)</td><td>0</td><td>3</td><td>2</td></tr>
+      <tr><td>4</td><td>1</td><td>1</td><td>2</td></tr>
+      <tr><td>5</td><td>2</td><td>−1</td><td>1</td></tr>
+    </table></div>
+    <p><b><code>is = -1</code> kyun?</b> Andar ke blank cells 1, 3, 5 … hote hain, har baar 2 ka fark. Ek kadam peeche jao toh 1 − 2 = −1 aata hai. −1 par blank wala loop chalta hi nahi (1 &lt;= −1 jhooth), toh pehli row mein kuch galat nahi chhapta. Aur update har row mein ek jaisa rehta hai.</p>
+    <p><b>Doosra star kab?</b> Pehli aur aakhri row mein ek hi star hai. Isliye doosra star <code>if (i &gt; 1 &amp;&amp; i &lt; n)</code> ke andar hai.</p>
+
+    <div class="vz" data-viz="d03-pattern-10"></div>
+
+<!--code:pattern-10-->
+<div class="file">code/day03/pattern-10.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-pattern-10">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+
+    int os = n / 2;
+    int is = -1;
+    for (int i = 1; i &lt;= n; i++) {
+        for (int j = 1; j &lt;= os; j++) {
+            cout &lt;&lt; "\t";
+        }
+        cout &lt;&lt; "*\t";
+        for (int j = 1; j &lt;= is; j++) {
+            cout &lt;&lt; "\t";
+        }
+        if (i &gt; 1 &amp;&amp; i &lt; n) {
+            cout &lt;&lt; "*\t";
+        }
+        cout &lt;&lt; "\n";
+
+        if (i &lt;= n / 2) {
+            os--;
+            is += 2;
+        } else {
+            os++;
+            is -= 2;
+        }
+    }
+    return 0;
+}</code></pre>
+<!--/code-->
+
+    <h3>Yaad rakhne wali baat</h3>
+    <p>Khokhli shape = kinaare ke stars alag se, beech mein blank cells ka loop. Counter ki shuruaati value woh rakho jisse update har row mein ek jaisa rahe, chahe woh value −1 ho.</p>
+  </div></details>
+</section>
+
+<!-- ================================================================ pattern 11 -->
+<section class="problem" id="pattern-11" data-id="d03-pattern-11" data-title="Pattern 11">
+  <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Pattern 11</h2></div>
+
+  <p>Shape Pattern 1 wali hai, par stars ki jagah numbers hain. Ginti 1 se shuru hoti hai aur kabhi wapas 1 par nahi aati.</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>5</pre></div>
+    <div><h4>Output</h4><pre>1	
+2	3	
+4	5	6	
+7	8	9	10	
+11	12	13	14	15	</pre></div>
+  </div>
+
+  <div class="callout try"><p><b>Pehle khud try karo (5 minute).</b> Loops Pattern 1 wale hi hain. Sawaal bas yeh hai ki number kahan se aayega.</p></div>
+
+  <details><summary>Hint 1</summary><div class="body"><p>Number na <code>i</code> hai, na <code>j</code>. Ek alag counter chahiye jo har cell par ek badhe. Woh row badalne par reset nahi hona chahiye. Toh use kahan banana hai: loops ke andar ya bahar?</p></div></details>
+
+  <details class="solution"><summary>Solution dekho (pehle khud try kar liya?)</summary><div class="body">
+    <h3>Soch</h3>
+    <p><code>val</code> ko dono loops ke <b>bahar</b> banao. Har cell par use print karo aur ek badha do. Kyunki woh loops ke bahar bana hai, row khatam hone par bhi uski value bani rehti hai.</p>
+
+    <div class="vz" data-viz="d03-pattern-11"></div>
+
+<!--code:pattern-11-->
+<div class="file">code/day03/pattern-11.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-pattern-11">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+
+    int val = 1;
+    for (int i = 1; i &lt;= n; i++) {
+        for (int j = 1; j &lt;= i; j++) {
+            cout &lt;&lt; val &lt;&lt; "\t";
+            val++;
+        }
+        cout &lt;&lt; "\n";
+    }
+    return 0;
+}</code></pre>
+<!--/code-->
+
+    <h3>Yaad rakhne wali baat</h3>
+    <p>Variable <b>kahan banta hai</b>, wahi tay karta hai ki woh kab reset hoga. Loops ke bahar: kabhi nahi. Bahar wale loop ke andar: har row mein. Yeh baat Day 1 ke <code>isPrime</code> flag mein bhi thi, bas wahan ulti zaroorat thi.</p>
+  </div></details>
+</section>
+
+<!-- ================================================================ pattern 12 -->
+<section class="problem" id="pattern-12" data-id="d03-pattern-12" data-title="Pattern 12">
+  <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Pattern 12</h2></div>
+
+  <p>Wahi triangle, par ab cells mein Fibonacci series hai: 0, 1, 1, 2, 3, 5, 8 …</p>
+  <p><b>Constraints:</b> 1 ≤ n ≤ 9.</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>5</pre></div>
+    <div><h4>Output</h4><pre>0	
+1	1	
+2	3	5	
+8	13	21	34	
+55	89	144	233	377	</pre></div>
+  </div>
+
+  <div class="callout try"><p><b>Pehle khud try karo (5 minute).</b> Pattern 11 aur <a href="day01.html#fibonacci">Day 1 ka Fibonacci</a> jod do.</p></div>
+
+  <details><summary>Hint 1</summary><div class="body"><p><code>a = 0</code> aur <code>b = 1</code> ko loops ke bahar banao. Har cell par: <code>a</code> print karo, phir khidki ek kadam khiskao (<code>c = a + b</code>, <code>a = b</code>, <code>b = c</code>).</p></div></details>
+
+  <details class="solution"><summary>Solution dekho (pehle khud try kar liya?)</summary><div class="body">
+    <h3>Soch</h3>
+    <p>Pattern 11 mein "agla number" banane ka kaam <code>val++</code> karta tha. Yahan wahi kaam Day 1 ki teen lines karti hain. Loops ko isse koi matlab nahi ki number kaise ban raha hai. Woh sirf shape banate hain.</p>
+
+    <div class="vz" data-viz="d03-pattern-12"></div>
+
+<!--code:pattern-12-->
+<div class="file">code/day03/pattern-12.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-pattern-12">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+
+    int a = 0;
+    int b = 1;
+    for (int i = 1; i &lt;= n; i++) {
+        for (int j = 1; j &lt;= i; j++) {
+            cout &lt;&lt; a &lt;&lt; "\t";
+            int c = a + b;
+            a = b;
+            b = c;
+        }
+        cout &lt;&lt; "\n";
+    }
+    return 0;
+}</code></pre>
+<!--/code-->
+
+    <div class="callout warn">
+      <p><b>Overflow:</b> n rows mein n(n + 1) / 2 numbers chhapte hain. n = 9 par 45 numbers, jo <code>int</code> mein aa jaate hain. n = 10 par 55 numbers chahiye, aur series ka 48th number <code>int</code> se bahar hai. Bade n ke liye <code>a</code>, <code>b</code>, <code>c</code> ko <code>long long</code> banao. Woh n = 13 tak chalega.</p>
+    </div>
+
+    <h3>Yaad rakhne wali baat</h3>
+    <p>Shape banane wala code aur value banane wala code alag alag cheezein hain. Ek ko badle bina doosra badal sakte ho.</p>
+  </div></details>
+</section>
+
+<!-- ================================================================ pattern 13 -->
+<section class="problem" id="pattern-13" data-id="d03-pattern-13" data-title="Pattern 13">
+  <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Pattern 13</h2></div>
+
+  <p>Pascal's triangle ki <code>n</code> rows print karo. Rows ki ginti 0 se hai. Row <code>i</code> mein i + 1 numbers hain: <sup>i</sup>C<sub>0</sub>, <sup>i</sup>C<sub>1</sub> … <sup>i</sup>C<sub>i</sub>.</p>
+  <p><sup>i</sup>C<sub>j</sub> ka matlab: <code>i</code> cheezon mein se <code>j</code> chunne ke kitne tareeke hain. Formula: i! / (j! × (i − j)!).</p>
+  <p><b>Constraints:</b> 1 ≤ n ≤ 30.</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>5</pre></div>
+    <div><h4>Output</h4><pre>1	
+1	1	
+1	2	1	
+1	3	3	1	
+1	4	6	4	1	</pre></div>
+  </div>
+
+  <div class="callout try"><p><b>Pehle khud try karo (15 minute).</b> Har number ke liye teen factorial nikaalna ek raasta hai, par 13! hi <code>int</code> se bahar chala jaata hai. Row mein pichhle number se agla number banane ka rishta dhoondho.</p></div>
+
+  <details><summary>Hint 1</summary><div class="body"><p>Row 4 hai: 1, 4, 6, 4, 1. Har number ko pichhle se divide karo: 4/1, 6/4, 4/6, 1/4. Inhe aise likho: 4/1, 3/2, 2/3, 1/4. Upar wala number ghat raha hai, neeche wala badh raha hai.</p></div></details>
+  <details><summary>Hint 2</summary><div class="body"><p><sup>i</sup>C<sub>j+1</sub> = <sup>i</sup>C<sub>j</sub> × (i − j) / (j + 1). Row ka pehla number hamesha 1 hai. Dhyan rakho: pehle guna, phir bhaag.</p></div></details>
+
+  <details class="solution"><summary>Solution dekho (pehle khud try kar liya?)</summary><div class="body">
+    <h3>Rishta kahan se aaya</h3>
+    <p>Dono ko formula se likho aur bhaag do:</p>
+<pre class="snip">iCj     = i! / ( j!      × (i − j)! )
+iC(j+1) = i! / ( (j+1)!  × (i − j − 1)! )
+
+iC(j+1)     j! × (i − j)!               (i − j)
+-------  =  ----------------------  =  ---------
+  iCj       (j+1)! × (i − j − 1)!       (j + 1)</pre>
+    <p>Kyunki (j+1)! = (j+1) × j! aur (i − j)! = (i − j) × (i − j − 1)!. Baaki sab kat jaata hai. Toh:</p>
+    <p><b><sup>i</sup>C<sub>j+1</sub> = <sup>i</sup>C<sub>j</sub> × (i − j) / (j + 1)</b></p>
+    <p>Row 4 par chala kar dekho. Shuruaat 1 se (<sup>4</sup>C<sub>0</sub>):</p>
+    <div class="tscroll"><table class="t">
+      <tr><th>j</th><th>val (print)</th><th>Agla = val × (i − j) / (j + 1)</th></tr>
+      <tr><td>0</td><td>1</td><td>1 × 4 / 1 = 4</td></tr>
+      <tr><td>1</td><td>4</td><td>4 × 3 / 2 = 6</td></tr>
+      <tr><td>2</td><td>6</td><td>6 × 2 / 3 = 4</td></tr>
+      <tr><td>3</td><td>4</td><td>4 × 1 / 4 = 1</td></tr>
+      <tr><td>4</td><td>1</td><td>1 × 0 / 5 = 0 (row khatam, use nahi hota)</td></tr>
+    </table></div>
+
+    <h3>Pehle guna, phir bhaag: kyun?</h3>
+    <p><code>int</code> ka bhaag point ke baad ka hissa kaat deta hai. Row 3 mein val = 3 se agla number 3 × 2 / 2 = 3 hona chahiye.</p>
+    <ul>
+      <li>Sahi: <code>val * (i - j) / (j + 1)</code> → 3 × 2 = 6, phir 6 / 2 = <b>3</b>.</li>
+      <li>Galat: <code>val / (j + 1) * (i - j)</code> → 3 / 2 = 1 (0.5 kat gaya), phir 1 × 2 = <b>2</b>.</li>
+      <li>Galat: <code>val * ((i - j) / (j + 1))</code> → row 4 mein 6 × (2 / 3) = 6 × 0 = <b>0</b>.</li>
+    </ul>
+    <p>Pehle guna karne par bhaag hamesha poora jaata hai. Kyun? Kyunki guna aur bhaag ka nateeja <sup>i</sup>C<sub>j+1</sub> hai, jo "chunne ke tareekon ki ginti" hai, yaani hamesha poora number. C++ mein <code>*</code> aur <code>/</code> baayein se daayein chalte hain, isliye bina bracket ke likhi line pehle guna hi karti hai.</p>
+
+    <div class="vz" data-viz="d03-pattern-13"></div>
+
+<!--code:pattern-13-->
+<div class="file">code/day03/pattern-13.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-pattern-13">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+
+    for (int i = 0; i &lt; n; i++) {
+        int val = 1;
+        for (int j = 0; j &lt;= i; j++) {
+            cout &lt;&lt; val &lt;&lt; "\t";
+            val = val * (i - j) / (j + 1);
+        }
+        cout &lt;&lt; "\n";
+    }
+    return 0;
+}</code></pre>
+<!--/code-->
+
+    <h3>Zaroori lines</h3>
+    <ul>
+      <li><b>Line 9:</b> <code>val = 1</code> bahar wale loop ke <b>andar</b> hai. Har row 1 se shuru hoti hai. Pattern 11 se ulta, aur wajah wahi: variable ki jagah tay karti hai ki reset kab hoga.</li>
+      <li><b>Line 8 aur 10:</b> yahan ginti 0 se hai (<code>i &lt; n</code>, <code>j &lt;= i</code>), kyunki formula mein i aur j 0 se shuru hote hain.</li>
+    </ul>
+
+    <div class="callout warn">
+      <p><b>Overflow:</b> pehle guna karne ki keemat yeh hai ki beech ka number <code>val * (i - j)</code> jawaab se bada hota hai. n = 30 tak woh <code>int</code> mein aata hai. Usse aage <code>long long</code> lo.</p>
+    </div>
+
+    <h3>Complexity</h3>
+    <p>Time O(n²), space O(1). Har number pichhle se ek guna aur ek bhaag mein ban jaata hai. Factorial wale tareeke mein har number par O(n) kaam lagta, kul O(n³), aur woh 13! par toot bhi jaata.</p>
+
+    <h3>Yaad rakhne wali baat</h3>
+    <p>Jab har jawaab ko shuru se nikaalna mehenga ho, pichhle jawaab se agla banane ka rishta dhoondho. Aur <code>int</code> mein guna pehle, bhaag baad mein.</p>
+  </div></details>
+</section>
+
+<!-- ================================================================ pattern 14 -->
+<section class="problem" id="pattern-14" data-id="d03-pattern-14" data-title="Pattern 14">
+  <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Pattern 14</h2></div>
+
+  <p><code>n</code> ka table 1 se 10 tak print karo. Har line ka format theek aisa ho: <code>3 * 1 = 3</code>. Yahan tab nahi hai. <code>*</code> aur <code>=</code> ke dono taraf ek ek space hai.</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>3</pre></div>
+    <div><h4>Output</h4><pre>3 * 1 = 3
+3 * 2 = 6
+3 * 3 = 9
+3 * 4 = 12
+3 * 5 = 15
+3 * 6 = 18
+3 * 7 = 21
+3 * 8 = 24
+3 * 9 = 27
+3 * 10 = 30</pre></div>
+  </div>
+
+  <div class="callout try"><p><b>Pehle khud try karo (3 minute).</b> Ek hi loop hai. Bas format character se character milna chahiye.</p></div>
+
+  <details><summary>Hint 1</summary><div class="body"><p>Jo cheez waise ki waise chhapni hai (<code>" * "</code>, <code>" = "</code>) woh quotes mein. Jiska hisaab hona hai (<code>n * i</code>) woh quotes ke bahar.</p></div></details>
+
+  <details class="solution"><summary>Solution dekho (pehle khud try kar liya?)</summary><div class="body">
+    <div class="vz" data-viz="d03-pattern-14"></div>
+
+<!--code:pattern-14-->
+<div class="file">code/day03/pattern-14.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-pattern-14">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+
+    for (int i = 1; i &lt;= 10; i++) {
+        cout &lt;&lt; n &lt;&lt; " * " &lt;&lt; i &lt;&lt; " = " &lt;&lt; n * i &lt;&lt; "\n";
+    }
+    return 0;
+}</code></pre>
+<!--/code-->
+
+    <h3>Complexity</h3>
+    <p>Yeh aaj ka akela pattern hai jo O(n²) nahi hai. Loop hamesha 10 baar chalta hai, n kuch bhi ho. Time O(1), space O(1).</p>
+
+    <h3>Yaad rakhne wali baat</h3>
+    <p>Ek line mein text aur hisaab ko <code>&lt;&lt;</code> se jod kar chhaapa ja sakta hai. Format wale sawaalon mein spaces gin kar likho.</p>
+  </div></details>
+</section>
+
+<!-- ================================================================ pattern 15 -->
+<section class="problem" id="pattern-15" data-id="d03-pattern-15" data-title="Pattern 15">
+  <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Pattern 15</h2></div>
+
+  <p><code>n</code> odd hai. Shape Pattern 5 ka diamond hai, par stars ki jagah numbers hain. Har row ek number se shuru hoti hai, beech tak badhti hai, phir wapas ghat-ti hai.</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>5</pre></div>
+    <div><h4>Output</h4><pre>		1	
+	2	3	2	
+3	4	5	4	3	
+	2	3	2	
+		1	</pre></div>
+  </div>
+
+  <div class="callout try"><p><b>Pehle khud try karo (15 minute).</b> Do sawaal alag alag hal karo. Pehla: har row kis number se shuru hoti hai? Doosra: row ke andar number kab tak badhta hai?</p></div>
+
+  <details><summary>Hint 1</summary><div class="body"><p>Shape ke liye Pattern 5 ka poora code le lo. Rows ke pehle numbers hain 1, 2, 3, 2, 1. Iske liye ek teesra counter <code>val</code> rakho jo <code>sp</code> aur <code>st</code> ke saath hi update ho.</p></div></details>
+  <details><summary>Hint 2</summary><div class="body"><p>Row ke andar <code>val</code> ki copy <code>cval</code> lo. Row mein <code>st</code> numbers hain. Pehle <code>st / 2</code> numbers ke baad <code>cval++</code>, uske baad <code>cval--</code>.</p></div></details>
+
+  <details class="solution"><summary>Solution dekho (pehle khud try kar liya?)</summary><div class="body">
+    <h3>Soch</h3>
+    <div class="tscroll"><table class="t">
+      <tr><th>Row i</th><th>Blank (sp)</th><th>Numbers (st)</th><th>Pehla number (val)</th><th>Row</th></tr>
+      <tr><td>1</td><td>2</td><td>1</td><td>1</td><td>1</td></tr>
+      <tr><td>2</td><td>1</td><td>3</td><td>2</td><td>2 3 2</td></tr>
+      <tr><td>3 (beech)</td><td>0</td><td>5</td><td>3</td><td>3 4 5 4 3</td></tr>
+      <tr><td>4</td><td>1</td><td>3</td><td>2</td><td>2 3 2</td></tr>
+      <tr><td>5</td><td>2</td><td>1</td><td>1</td><td>1</td></tr>
+    </table></div>
+    <p><b>Bahar ka hisaab:</b> <code>val</code> upar ke hisse mein ek badhta hai, neeche ek ghat-ta hai. Woh <code>sp</code> aur <code>st</code> ke saath usi <code>if / else</code> mein baith jaata hai.</p>
+    <p><b>Row ke andar:</b> row mein <code>st</code> numbers hain aur beech wala sabse bada hai. Beech se pehle <code>st / 2</code> numbers hain. Toh <code>j &lt;= st / 2</code> tak number print karke badhao, uske baad print karke ghatao. Row 3 mein st = 5, st / 2 = 2: j = 1, 2 par badha (3 → 4 → 5), j = 3, 4, 5 par ghata.</p>
+    <p><b><code>cval</code> kyun?</b> Agar row ke andar <code>val</code> ko hi badla, toh row khatam hone tak woh kuch aur ban chuka hoga. Agli row ka shuruaati number kho jayega. Isliye copy par kaam karte hain.</p>
+
+    <div class="vz" data-viz="d03-pattern-15"></div>
+
+<!--code:pattern-15-->
+<div class="file">code/day03/pattern-15.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-pattern-15">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+
+    int sp = n / 2;
+    int st = 1;
+    int val = 1;
+    for (int i = 1; i &lt;= n; i++) {
+        for (int j = 1; j &lt;= sp; j++) {
+            cout &lt;&lt; "\t";
+        }
+        int cval = val;
+        for (int j = 1; j &lt;= st; j++) {
+            cout &lt;&lt; cval &lt;&lt; "\t";
+            if (j &lt;= st / 2) {
+                cval++;
+            } else {
+                cval--;
+            }
+        }
+        cout &lt;&lt; "\n";
+
+        if (i &lt;= n / 2) {
+            sp--;
+            st += 2;
+            val++;
+        } else {
+            sp++;
+            st -= 2;
+            val--;
+        }
+    }
+    return 0;
+}</code></pre>
+<!--/code-->
+
+    <h3>Yaad rakhne wali baat</h3>
+    <p>Mushkil pattern ko do sawaalon mein todo: row se row kya badalta hai (bahar ke counters), aur row ke andar kya badalta hai (andar ka variable). Dono ko alag variables do.</p>
+  </div></details>
+</section>
+
+<!-- ================================================================ pattern 16 -->
+<section class="problem" id="pattern-16" data-id="d03-pattern-16" data-title="Pattern 16">
+  <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Pattern 16</h2></div>
+
+  <p>Har row mein baayein taraf 1 se <code>i</code> tak numbers, beech mein khaali jagah, aur daayein taraf <code>i</code> se 1 tak. Aakhri row mein dono hisse mil jaate hain aur beech ka number <code>n</code> ek hi baar aata hai. Picture n = 4 ke liye hai.</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>4</pre></div>
+    <div><h4>Output</h4><pre>1						1	
+1	2				2	1	
+1	2	3		3	2	1	
+1	2	3	4	3	2	1	</pre></div>
+  </div>
+
+  <div class="callout try"><p><b>Pehle khud try karo (15 minute).</b> Pehle aakhri row ko bhool jao aur baaki rows ka code likho. Phir dekho ki aakhri row mein kya zyada chhap raha hai.</p></div>
+
+  <details><summary>Hint 1</summary><div class="body"><p>Har row 2n − 1 cells ki hai. Teen hisse: <code>st</code> numbers, <code>sp</code> blank cells, <code>st</code> numbers. Pehli row: st = 1, sp = 2n − 3.</p></div></details>
+  <details><summary>Hint 2</summary><div class="body"><p>Ek hi <code>val</code> se kaam chal jaata hai: baayein loop mein print karke badhao, daayein loop mein pehle ghatao phir print karo. Aakhri row mein daayaan hissa ek number kam chhapta hai.</p></div></details>
+
+  <details class="solution"><summary>Solution dekho (pehle khud try kar liya?)</summary><div class="body">
+    <h3>Soch</h3>
+    <div class="tscroll"><table class="t">
+      <tr><th>Row i</th><th>Baayein numbers (st)</th><th>Blank (sp)</th><th>Daayein numbers</th></tr>
+      <tr><td>1</td><td>1</td><td>5</td><td>1</td></tr>
+      <tr><td>2</td><td>2</td><td>3</td><td>2</td></tr>
+      <tr><td>3</td><td>3</td><td>1</td><td>3</td></tr>
+      <tr><td>4 (aakhri)</td><td>4</td><td>−1</td><td>3 (ek kam)</td></tr>
+    </table></div>
+    <p>Update seedha hai: <code>st++</code>, <code>sp -= 2</code>. Yahan do hisse nahi hain, shape palat-ti nahi.</p>
+    <p><b>val ka safar ek row mein (row 3):</b> baayaan loop 1, 2, 3 chhaapta hai aur har baar <code>val++</code> karta hai. Loop ke baad val = 4 hai, yaani ek aage. Isliye daayaan loop <b>pehle</b> <code>val--</code> karta hai, <b>phir</b> print: 3, 2, 1.</p>
+    <p><b>Aakhri row:</b> sp = −1 hai, toh blank wala loop nahi chalta. Par ab baayaan hissa 1 2 3 4 aur daayaan hissa 4 3 2 1 chhaapega, yaani 4 do baar. Isliye sirf is row mein, daayein loop se pehle, <code>st--</code> (ek number kam) aur <code>val--</code> (4 ko chhod kar 3 se shuru).</p>
+
+    <div class="vz" data-viz="d03-pattern-16"></div>
+
+<!--code:pattern-16-->
+<div class="file">code/day03/pattern-16.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-pattern-16">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+
+    int st = 1;
+    int sp = 2 * n - 3;
+    for (int i = 1; i &lt;= n; i++) {
+        int val = 1;
+        for (int j = 1; j &lt;= st; j++) {
+            cout &lt;&lt; val &lt;&lt; "\t";
+            val++;
+        }
+        for (int j = 1; j &lt;= sp; j++) {
+            cout &lt;&lt; "\t";
+        }
+        if (i == n) {
+            st--;
+            val--;
+        }
+        for (int j = 1; j &lt;= st; j++) {
+            val--;
+            cout &lt;&lt; val &lt;&lt; "\t";
+        }
+        cout &lt;&lt; "\n";
+
+        st++;
+        sp -= 2;
+    }
+    return 0;
+}</code></pre>
+<!--/code-->
+
+    <h3>Zaroori lines</h3>
+    <ul>
+      <li><b>Line 11:</b> <code>val = 1</code> bahar wale loop ke andar hai, isliye har row 1 se shuru hoti hai.</li>
+      <li><b>Lines 19 se 22:</b> aakhri row ka special case. <code>st--</code> ke baad line 29 ka <code>st++</code> use wapas theek kar deta hai, par tab tak loop khatam ho chuka hota hai.</li>
+      <li><b>Lines 24 aur 25:</b> order dekho. Pehle ghatao, phir chhaapo. Baayein loop mein ulta tha.</li>
+    </ul>
+
+    <h3>Yaad rakhne wali baat</h3>
+    <p>Pehle aam rows ka code likho. Phir jo ek row alag hai, uske liye chhota sa <code>if</code> jodo. Special case ko shuru se dimaag mein rakh kar likhoge toh poora code uljhega.</p>
+  </div></details>
+</section>
+
+<!-- ================================================================ pattern 17 -->
+<section class="problem" id="pattern-17" data-id="d03-pattern-17" data-title="Pattern 17">
+  <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Pattern 17</h2></div>
+
+  <p><code>n</code> odd hai. Daayein taraf ishaara karta hua teer banao.</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>5</pre></div>
+    <div><h4>Output</h4><pre>		*	
+		*	*	
+*	*	*	*	*	
+		*	*	
+		*	</pre></div>
+  </div>
+
+  <div class="callout try"><p><b>Pehle khud try karo (10 minute).</b> Har row ke pehle n / 2 cells ko dhyan se dekho. Kitni rows mein woh blank hain?</p></div>
+
+  <details><summary>Hint 1</summary><div class="body"><p>Pehle n / 2 cells: beech ki row chhod kar har row mein blank. Uske baad stars: 1, 2, 3, 2, 1.</p></div></details>
+  <details><summary>Hint 2</summary><div class="body"><p><code>sp</code> kabhi nahi badalta. Bas spaces wale loop ke andar ek <code>if</code> lagao: agar yeh beech ki row hai (<code>i == n / 2 + 1</code>) toh blank ki jagah star.</p></div></details>
+
+  <details class="solution"><summary>Solution dekho (pehle khud try kar liya?)</summary><div class="body">
+    <h3>Soch</h3>
+    <div class="tscroll"><table class="t">
+      <tr><th>Row i</th><th>Pehle n / 2 cells (sp = 2)</th><th>Stars (st)</th></tr>
+      <tr><td>1</td><td>blank</td><td>1</td></tr>
+      <tr><td>2</td><td>blank</td><td>2</td></tr>
+      <tr><td>3 (beech)</td><td><b>star</b></td><td>3</td></tr>
+      <tr><td>4</td><td>blank</td><td>2</td></tr>
+      <tr><td>5</td><td>blank</td><td>1</td></tr>
+    </table></div>
+    <p>Shuruaat: sp = n / 2, st = 1. Update sirf <code>st</code> ka: upar ke hisse mein <code>st++</code>, neeche <code>st--</code>.</p>
+
+    <div class="vz" data-viz="d03-pattern-17"></div>
+
+<!--code:pattern-17-->
+<div class="file">code/day03/pattern-17.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-pattern-17">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+
+    int sp = n / 2;
+    int st = 1;
+    for (int i = 1; i &lt;= n; i++) {
+        for (int j = 1; j &lt;= sp; j++) {
+            if (i == n / 2 + 1) {
+                cout &lt;&lt; "*\t";
+            } else {
+                cout &lt;&lt; "\t";
+            }
+        }
+        for (int j = 1; j &lt;= st; j++) {
+            cout &lt;&lt; "*\t";
+        }
+        cout &lt;&lt; "\n";
+
+        if (i &lt;= n / 2) {
+            st++;
+        } else {
+            st--;
+        }
+    }
+    return 0;
+}</code></pre>
+<!--/code-->
+
+    <h3>Yaad rakhne wali baat</h3>
+    <p>"Blank cells ka loop" asal mein "pehle sp cells ka loop" hai. Uske andar <code>if</code> laga kar kisi khaas row mein kuch aur chhaapa ja sakta hai.</p>
+  </div></details>
+</section>
+
+<!-- ================================================================ pattern 18 -->
+<section class="problem" id="pattern-18" data-id="d03-pattern-18" data-title="Pattern 18">
+  <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Pattern 18</h2></div>
+
+  <p><code>n</code> odd hai. Upar ek ulta triangle hai jo andar se khokhla hai (sirf pehli row bhari hai). Neeche ek seedha bhara hua triangle. Picture n = 7 ke liye hai.</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>7</pre></div>
+    <div><h4>Output</h4><pre>*	*	*	*	*	*	*	
+	*				*	
+		*		*	
+			*	
+		*	*	*	
+	*	*	*	*	*	
+*	*	*	*	*	*	*	</pre></div>
+  </div>
+
+  <div class="callout try"><p><b>Pehle khud try karo (15 minute).</b> Do kadam mein karo. Pehle poori shape ko bhara hua maan kar banao. Phir upar ke hisse ko khokhla karo.</p></div>
+
+  <details><summary>Hint 1</summary><div class="body"><p>Bhari hui shape ki ginti (n = 7): sp = 0, 1, 2, 3, 2, 1, 0 aur st = 7, 5, 3, 1, 3, 5, 7. Yeh Pattern 5 ka ulta hai.</p></div></details>
+  <details><summary>Hint 2</summary><div class="body"><p>Khokhli rows hain 2 se n / 2 tak. Un rows mein sirf pehla aur aakhri cell star hai, yaani <code>j == 1</code> ya <code>j == st</code>. Beech ke cells blank.</p></div></details>
+
+  <details class="solution"><summary>Solution dekho (pehle khud try kar liya?)</summary><div class="body">
+    <h3>Soch</h3>
+    <div class="tscroll"><table class="t">
+      <tr><th>Row i</th><th>Blank (sp)</th><th>Chaudai (st)</th><th>Kaisi row</th></tr>
+      <tr><td>1</td><td>0</td><td>7</td><td>bhari</td></tr>
+      <tr><td>2</td><td>1</td><td>5</td><td>khokhli</td></tr>
+      <tr><td>3</td><td>2</td><td>3</td><td>khokhli</td></tr>
+      <tr><td>4 (beech)</td><td>3</td><td>1</td><td>bhari</td></tr>
+      <tr><td>5</td><td>2</td><td>3</td><td>bhari</td></tr>
+      <tr><td>6</td><td>1</td><td>5</td><td>bhari</td></tr>
+      <tr><td>7</td><td>0</td><td>7</td><td>bhari</td></tr>
+    </table></div>
+    <p>Shuruaat: sp = 0, st = n. Upar ke hisse mein <code>sp++</code>, <code>st -= 2</code>. Neeche ulta.</p>
+    <p>Stars wale loop ke andar ek shart: cell blank tab hai jab row khokhli ho (<code>i &gt; 1 &amp;&amp; i &lt;= n / 2</code>) <b>aur</b> cell kinaare par na ho (<code>j &gt; 1 &amp;&amp; j &lt; st</code>). Baaki har halat mein star.</p>
+
+    <div class="vz" data-viz="d03-pattern-18"></div>
+
+<!--code:pattern-18-->
+<div class="file">code/day03/pattern-18.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-pattern-18">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+
+    int sp = 0;
+    int st = n;
+    for (int i = 1; i &lt;= n; i++) {
+        for (int j = 1; j &lt;= sp; j++) {
+            cout &lt;&lt; "\t";
+        }
+        for (int j = 1; j &lt;= st; j++) {
+            if (i &gt; 1 &amp;&amp; i &lt;= n / 2 &amp;&amp; j &gt; 1 &amp;&amp; j &lt; st) {
+                cout &lt;&lt; "\t";
+            } else {
+                cout &lt;&lt; "*\t";
+            }
+        }
+        cout &lt;&lt; "\n";
+
+        if (i &lt;= n / 2) {
+            sp++;
+            st -= 2;
+        } else {
+            sp--;
+            st += 2;
+        }
+    }
+    return 0;
+}</code></pre>
+<!--/code-->
+
+    <h3>Yaad rakhne wali baat</h3>
+    <p>Ginti aur shart saath mein chal sakte hain. Ginti (<code>sp</code>, <code>st</code>) shape ka dhaancha deti hai. Row ke andar ki shart (<code>j</code> par) usme chhed karti hai.</p>
+  </div></details>
+</section>
+
+<!-- ================================================================ pattern 19 -->
+<section class="problem" id="pattern-19" data-id="d03-pattern-19" data-title="Pattern 19">
+  <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Pattern 19</h2></div>
+
+  <p><code>n</code> odd hai. Neeche wali shape n × n ki jaali mein banao. Picture n = 7 ke liye hai.</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>7</pre></div>
+    <div><h4>Output</h4><pre>*	*	*	*			*	
+			*			*	
+			*			*	
+*	*	*	*	*	*	*	
+*			*				
+*			*				
+*			*	*	*	*	</pre></div>
+  </div>
+
+  <div class="callout try"><p><b>Pehle khud try karo (20 minute).</b> Yeh aaj ka sabse lamba pattern hai, par mushkil nahi. Ek saath poori shape ki shart mat dhoondho. Rows ko hisson mein baanto.</p></div>
+
+  <details><summary>Hint 1</summary><div class="body"><p>Rows paanch tarah ki hain: pehli row, upar ka hissa, beech ki row, neeche ka hissa, aakhri row. Har tarah ki row ko alag se dekho: usme kaun se columns mein star hai?</p></div></details>
+  <details><summary>Hint 2</summary><div class="body"><p><code>mid = n / 2 + 1</code> rakho. Upar ke hisse mein star column <code>mid</code> aur column <code>n</code> par hai. Neeche ke hisse mein column 1 aur column <code>mid</code> par. Pehli aur aakhri row mein ek aadhi lakeer bhi hai.</p></div></details>
+
+  <details class="solution"><summary>Solution dekho (pehle khud try kar liya?)</summary><div class="body">
+    <h3>Soch</h3>
+    <p>Beech ki row aur beech ka column, dono ka number <code>mid = n / 2 + 1</code> hai. n = 7 mein mid = 4.</p>
+    <div class="tscroll"><table class="t">
+      <tr><th>Row</th><th>Shart (i par)</th><th>Star kab (j par)</th><th>n = 7 mein</th></tr>
+      <tr><td>Pehli</td><td><code>i == 1</code></td><td><code>j &lt;= mid || j == n</code></td><td>columns 1 se 4, aur 7</td></tr>
+      <tr><td>Upar ka hissa</td><td><code>i &lt; mid</code></td><td><code>j == mid || j == n</code></td><td>columns 4 aur 7</td></tr>
+      <tr><td>Beech</td><td><code>i == mid</code></td><td>hamesha</td><td>saare columns</td></tr>
+      <tr><td>Neeche ka hissa</td><td><code>i &lt; n</code></td><td><code>j == 1 || j == mid</code></td><td>columns 1 aur 4</td></tr>
+      <tr><td>Aakhri</td><td>(bacha hua)</td><td><code>j == 1 || j &gt;= mid</code></td><td>column 1, aur 4 se 7</td></tr>
+    </table></div>
+    <p>Yeh ek <code>if / else if</code> ladder hai, bilkul Day 1 ke Grading System jaisi. Order zaroori hai. Doosri shart sirf <code>i &lt; mid</code> hai, <code>i &gt; 1</code> likhne ki zaroorat nahi, kyunki <code>i == 1</code> upar pakda ja chuka hai. Isi tarah chauthi shart sirf <code>i &lt; n</code> hai.</p>
+    <p>Har cell ke liye pehle ek <code>bool star</code> tay hota hai, phir ek hi jagah print hota hai. Isse print wali lines paanch baar dohrani nahi padti.</p>
+
+    <div class="vz" data-viz="d03-pattern-19"></div>
+
+<!--code:pattern-19-->
+<div class="file">code/day03/pattern-19.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-pattern-19">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+
+    int mid = n / 2 + 1;
+    for (int i = 1; i &lt;= n; i++) {
+        for (int j = 1; j &lt;= n; j++) {
+            bool star;
+            if (i == 1) {
+                star = j &lt;= mid || j == n;
+            } else if (i &lt; mid) {
+                star = j == mid || j == n;
+            } else if (i == mid) {
+                star = true;
+            } else if (i &lt; n) {
+                star = j == 1 || j == mid;
+            } else {
+                star = j == 1 || j &gt;= mid;
+            }
+
+            if (star) {
+                cout &lt;&lt; "*\t";
+            } else {
+                cout &lt;&lt; "\t";
+            }
+        }
+        cout &lt;&lt; "\n";
+    }
+    return 0;
+}</code></pre>
+<!--/code-->
+
+    <h3>Aam galtiyan</h3>
+    <ul>
+      <li><code>mid</code> ko <code>n / 2</code> le lena. n = 7 mein n / 2 = 3 hai, par beech ki row 4 hai (ginti 1 se hai).</li>
+      <li>Ladder ka order badal dena. Agar <code>i &lt; n</code> sabse upar aa gaya toh pehli aur beech ki row bhi usi mein chali jayengi.</li>
+    </ul>
+
+    <h3>Yaad rakhne wali baat</h3>
+    <p>Badi shape ko row ke hisson mein baanto. Har hisse ka niyam chhota hota hai. Pehle "kya chhapna hai" tay karo (<code>bool</code>), phir ek hi jagah chhaapo.</p>
+  </div></details>
+</section>
+
+<!-- ================================================================ pattern 20 -->
+<section class="problem" id="pattern-20" data-id="d03-pattern-20" data-title="Pattern 20">
+  <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Pattern 20</h2></div>
+
+  <p><code>n</code> odd hai. Stars se letter W banao.</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>5</pre></div>
+    <div><h4>Output</h4><pre>*				*	
+*				*	
+*		*		*	
+*	*		*	*	
+*				*	</pre></div>
+  </div>
+
+  <div class="callout try"><p><b>Pehle khud try karo (10 minute).</b> W ko do hisson mein dekho: do khadi deewarein, aur neeche ke hisse mein ek ulta V. Ulta V tumne aaj pehle kahan dekha hai?</p></div>
+
+  <details><summary>Hint 1</summary><div class="body"><p>Deewarein: <code>j == 1</code> ya <code>j == n</code>, har row mein.</p></div></details>
+  <details><summary>Hint 2</summary><div class="body"><p>Beech wale stars Pattern 9 ke X ka neeche ka aadha hissa hain. Toh wahi do diagonal ki shartein, par sirf tab jab <code>i &gt; n / 2</code>.</p></div></details>
+
+  <details class="solution"><summary>Solution dekho (pehle khud try kar liya?)</summary><div class="body">
+    <h3>Soch</h3>
+    <p>Cell mein star hai agar:</p>
+    <ul>
+      <li>woh deewar par hai: <code>j == 1 || j == n</code>, ya</li>
+      <li>woh neeche ke hisse mein hai (<code>i &gt; n / 2</code>) aur kisi diagonal par hai (<code>i == j || i + j == n + 1</code>).</li>
+    </ul>
+    <p>n = 5 mein n / 2 = 2. Rows 3, 4, 5 neeche ka hissa hain. Row 3 mein (3,3), row 4 mein (4,2) aur (4,4). Row 5 ke diagonal cells (5,1) aur (5,5) pehle se deewar hain.</p>
+
+    <div class="vz" data-viz="d03-pattern-20"></div>
+
+<!--code:pattern-20-->
+<div class="file">code/day03/pattern-20.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-pattern-20">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+
+    for (int i = 1; i &lt;= n; i++) {
+        for (int j = 1; j &lt;= n; j++) {
+            if (j == 1 || j == n) {
+                cout &lt;&lt; "*\t";
+            } else if (i &gt; n / 2 &amp;&amp; (i == j || i + j == n + 1)) {
+                cout &lt;&lt; "*\t";
+            } else {
+                cout &lt;&lt; "\t";
+            }
+        }
+        cout &lt;&lt; "\n";
+    }
+    return 0;
+}</code></pre>
+<!--/code-->
+
+    <h3>Dhyan dene wali baat</h3>
+    <p>Line 12 mein <code>&amp;&amp;</code> ke baad wala bracket zaroori hai. <code>&amp;&amp;</code> ki taaqat <code>||</code> se zyada hoti hai. Bracket hataoge toh shart <code>(i &gt; n / 2 &amp;&amp; i == j) || i + j == n + 1</code> ban jayegi aur upar ke hisse mein bhi doosra diagonal chhap jayega.</p>
+
+    <h3>Yaad rakhne wali baat</h3>
+    <p>Nayi shape aksar purani shapes ka jod hoti hai. W = do deewarein + X ka neeche ka aadha. Shartein <code>||</code> se judti hain, aur "sirf is hisse mein" ke liye <code>&amp;&amp;</code> lagta hai.</p>
+  </div></details>
+</section>
+
+<!-- ================================================================ practice -->
+<section id="practice" data-id="d03-practice" data-title="Practice set">
+  <div class="sec-head"><span class="kind problem">Practice</span><h2>Practice set: ab bina sahare ke</h2></div>
+  <p>Yeh chhe patterns is page par solve nahi kiye gaye hain. Yeh kisi website ke sawaal nahi hain, isi course ke liye banaye gaye hain. Format wahi rakho: har cell ke baad tab. Har ek ke liye pehle table ya shart likho, phir code. Kam se kam pehle chaar aaj hi karo.</p>
+
+  <div class="tscroll"><table class="t">
+    <tr><th>#</th><th>Pattern</th><th>Kya practice hoga</th><th>Target</th></tr>
+    <tr><td>1</td><td><b>Khokhla square</b> (n × n ka sirf kinaara)</td><td>Kinaaron ki shart: <code>i</code> aur <code>j</code> par 1 aur n</td><td>O(n²)</td></tr>
+    <tr><td>2</td><td><b>Khokhla left triangle</b> (Pattern 1, andar se khaali)</td><td>Teen kinaaron ki shart ko <code>||</code> se jodna</td><td>O(n²)</td></tr>
+    <tr><td>3</td><td><b>Z, loops se</b> (Day 1 wala Z, par kisi bhi n ka)</td><td>Do rows aur ek diagonal ka jod</td><td>O(n²)</td></tr>
+    <tr><td>4</td><td><b>Number pyramid</b> (har row 1 se i tak, phir wapas 1 tak)</td><td><code>sp</code>, aur row ke andar badhta phir ghat-ta number</td><td>O(n²)</td></tr>
+    <tr><td>5</td><td><b>Numbers ka hourglass</b> (n odd)</td><td>Pattern 18 ki ginti, saath mein row ka shuruaati number</td><td>O(n²)</td></tr>
+    <tr><td>6</td><td><b>Butterfly</b> (2n − 1 rows, 2n cells chaudi)</td><td>Teen loops wali row aur do hisson wala update</td><td>O(n²)</td></tr>
+  </table></div>
+
+  <h3>1. Khokhla square, n = 5</h3>
+<pre class="snip">*   *   *   *   *
+*               *
+*               *
+*               *
+*   *   *   *   *</pre>
+  <details><summary>Sawaal 1 ka hint</summary><div class="body"><p>Jaali wali soch. Cell kinaare par hai agar <code>i == 1 || i == n || j == 1 || j == n</code>.</p></div></details>
+
+  <h3>2. Khokhla left triangle, n = 5</h3>
+<pre class="snip">*
+*   *
+*       *
+*           *
+*   *   *   *   *</pre>
+  <details><summary>Sawaal 2 ka hint</summary><div class="body"><p>Pattern 1 ke loops rakho (<code>j &lt;= i</code>). Star tab jab cell pehle column mein ho, row ke aakhri cell par ho (<code>j == i</code>), ya aakhri row mein ho. Warna blank cell.</p></div></details>
+
+  <h3>3. Z, loops se, n = 5</h3>
+<pre class="snip">*   *   *   *   *
+            *
+        *
+    *
+*   *   *   *   *</pre>
+  <details><summary>Sawaal 3 ka hint</summary><div class="body"><p>Pehli row, aakhri row, aur Pattern 8 wala diagonal. Teenon ko <code>||</code> se jodo.</p></div></details>
+
+  <h3>4. Number pyramid, n = 4</h3>
+<pre class="snip">            1
+        1   2   1
+    1   2   3   2   1
+1   2   3   4   3   2   1</pre>
+  <details><summary>Sawaal 4 ka hint</summary><div class="body"><p>sp = n − 1 se shuru, har row mein ek kam. Uske baad ek loop jo 1 se i tak chhaape, phir doosra loop jo i − 1 se 1 tak chhaape. Ya Pattern 15 ka <code>cval</code> wala tareeka lagao.</p></div></details>
+
+  <h3>5. Numbers ka hourglass, n = 5</h3>
+<pre class="snip">1   2   3   4   5
+    2   3   4
+        3
+    2   3   4
+1   2   3   4   5</pre>
+  <details><summary>Sawaal 5 ka hint</summary><div class="body"><p><code>sp</code> aur <code>st</code> Pattern 18 wale hain: (0, 5), (1, 3), (2, 1), phir wapas. Row ka pehla number hamesha sp + 1 hai, aur row ke andar woh bas badhta jaata hai.</p></div></details>
+
+  <h3>6. Butterfly, n = 3</h3>
+<pre class="snip">*                   *
+*   *           *   *
+*   *   *   *   *   *
+*   *           *   *
+*                   *</pre>
+  <details><summary>Sawaal 6 ka hint</summary><div class="body"><p>Row = <code>st</code> stars, <code>sp</code> blank cells, <code>st</code> stars, jaise Pattern 6. Shuruaat st = 1, sp = 2n − 2. Kul 2n − 1 rows hain, toh "upar ka hissa" ki shart <code>i &lt; n</code> hai. Upar: <code>st++</code>, <code>sp -= 2</code>. Neeche ulta.</p></div></details>
+</section>
+
+<!-- ================================================================ quiz -->
+<section id="quiz" data-id="d03-quiz" data-title="Quiz">
+  <div class="sec-head"><span class="kind lesson">Quiz</span><h2>Quiz: 5 sawaal, bina code dekhe</h2></div>
+  <p>Pehle jawaab zor se bolo ya likho. Phir kholo.</p>
+
+  <details><summary>1. Diamond (Pattern 5) mein update ki shart <code>i &lt;= n / 2</code> ki jagah <code>i &lt; n / 2</code> likh di. n = 5 par kya chhapega, aur kyun?</summary><div class="body">
+    <p>Stars 1, 3, 1 chhapenge, phir do khaali lines. n / 2 = 2 hai. Row 1 ke baad shape phailti hai (1 &lt; 2 sach). Par row 2 ke baad hi <code>else</code> chal jaata hai (2 &lt; 2 jhooth) aur shape sikudne lagti hai. Row 4 tak st = −1 ho jaata hai aur stars wala loop chalta hi nahi. Update row ke end mein hota hai aur agli row banata hai, isliye beech se pehle wali <b>har</b> row par "phailo" chalna chahiye.</p>
+  </div></details>
+
+  <details><summary>2. Pattern 10 mein <code>is</code> ki shuruaat −1 se kyun hai? 0 se shuru karte toh kya hota?</summary><div class="body">
+    <p>Andar ke blank cells 1, 3, 5 … hone chahiye, aur update har row mein +2 hai. −1 + 2 = 1, theek. 0 se shuru karte toh 2, 4 … aate aur diamond tedha ho jaata. −1 se pehli row mein koi nuksaan nahi hota, kyunki <code>j &lt;= -1</code> wala loop ek baar bhi nahi chalta.</p>
+  </div></details>
+
+  <details><summary>3. Pattern 13 mein kisi ne <code>val = val / (j + 1) * (i - j);</code> likh diya. Kya galat hoga?</summary><div class="body">
+    <p><code>int</code> ka bhaag point ke baad ka hissa kaat deta hai. Row 3 mein val = 3, j = 1: 3 / 2 = 1, phir 1 × 2 = 2. Sahi jawaab 3 tha. Pehle guna karne par (3 × 2 = 6, phir 6 / 2 = 3) bhaag hamesha poora jaata hai, kyunki nateeja ek <sup>i</sup>C<sub>j</sub> hai.</p>
+  </div></details>
+
+  <details><summary>4. Pattern 11 mein <code>int val = 1;</code> ko bahar wale loop ke andar le gaye. n = 3 par kya chhapega?</summary><div class="body">
+    <p>1 / 1 2 / 1 2 3. Ab <code>val</code> har row ki shuruaat mein dobara ban kar 1 ho jaata hai. Variable jahan banta hai, wahin se tay hota hai ki woh kab reset hoga. Pattern 13 aur 16 mein humein yahi chahiye tha, Pattern 11 aur 12 mein nahi.</p>
+  </div></details>
+
+  <details><summary>5. Koi nayi shape mili. Kaise tay karoge ki ginti (<code>sp</code>, <code>st</code>) lagani hai ya (i, j) ki shart?</summary><div class="body">
+    <p>Ek row ko dekho. Agar usme stars ek ya do jude hue tukdon mein hain (blank, phir stars, phir blank …), toh ginti aasaan hai: har tukde ka ek loop. Agar stars lakeeron ya kinaaron par bikhre hain (diagonal, X, border), toh har tukda ginna bhaari padta hai. Tab har cell par shart poochna aasaan hai. Dono ko mila bhi sakte ho, jaise Pattern 18 mein: ginti se chaudai, shart se khokhlapan.</p>
+  </div></details>
+</section>
+
+<!-- ================================================================ summary -->
+<section id="summary" data-title="Summary">
+  <div class="sec-head"><h2>Aaj kya seekha</h2></div>
+  <p>Bees patterns, par asal mein chhe parivaar. Har parivaar ki ek hi tarkeeb hai.</p>
+
+  <div class="tscroll"><table class="t">
+    <tr><th>Parivaar</th><th>Tarkeeb</th><th>Patterns</th></tr>
+    <tr><td><b>Triangles</b></td><td>Andar ke loop ki limit <code>i</code> par tiki hai, ya <code>sp</code> / <code>st</code> jo har row mein ek se badalte hain</td><td>1, 2, 3, 4</td></tr>
+    <tr><td><b>Beech se palat-ti shapes</b></td><td><code>sp</code> / <code>st</code>, aur row ke end mein <code>if (i &lt;= n / 2)</code> se do tarah ka update</td><td>5, 6, 15, 17, 18</td></tr>
+    <tr><td><b>Lakeer aur kinaare</b></td><td>Har row mein n cells, har cell par (i, j) ki shart: <code>i == j</code>, <code>i + j == n + 1</code>, <code>j == 1</code>, <code>j == n</code></td><td>7, 8, 9, 19, 20</td></tr>
+    <tr><td><b>Khokhli shapes</b></td><td>Ginti se dhaancha, phir kinaare ke stars alag ya row ke andar shart</td><td>10, 18</td></tr>
+    <tr><td><b>Chalti hui value</b></td><td>Shape ka code alag, value ka variable alag. Variable kahan bana hai, wahi tay karta hai ki kab reset hoga</td><td>11, 12, 13, 15, 16</td></tr>
+    <tr><td><b>Pichhle se agla</b></td><td>Har value ko shuru se mat nikaalo, pichhli se banao. <code>int</code> mein guna pehle, bhaag baad mein</td><td>12, 13</td></tr>
+  </table></div>
+
+  <p>Pattern 14 in sab se alag hai: ek seedha loop aur theek format.</p>
+
+  <div class="callout ok"><p><b>Kal (Day 4):</b> functions aur number systems. Code ko naam wale tukdon mein baantna, call stack par kya hota hai, aur phir decimal se binary, kisi bhi base se kisi bhi base mein, aur un bases mein jod, ghatao, guna. Kal ke sawaalon mein Day 2 ka <code>% 10</code> aur <code>/ 10</code> phir lautega, bas 10 ki jagah base hoga.</p></div>
+</section>
+
+<nav class="daynav" aria-label="Din badlo">
+  <a href="day02.html">← Day 02</a>
+  <a href="../index.html">Home</a>
+  <a href="day04.html">Day 04 →</a>
+</nav>
+
+</main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="../assets/viz.js"></script>
+<script src="day03.viz.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

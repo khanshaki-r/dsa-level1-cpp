@@ -1,0 +1,1342 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 07: 2-D Arrays ke sawaal — DSA Level 1 in C++</title>
+<script>try{var t=localStorage.getItem('dsa1.theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <a class="brand" href="../index.html">DSA Level 1 <b>in C++</b></a>
+  <span class="pill">Day 07 / 45</span>
+  <span class="grow"></span>
+  <span class="pill" id="day-count"></span>
+  <button class="icon-btn" id="theme" type="button" aria-label="Light ya dark theme badlo">◐ Theme</button>
+</div>
+
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Is page ke hisse"></nav>
+
+<main data-day="7">
+
+<header class="day-head">
+  <div class="eyebrow">Module 1 · Programming ki neev · Day 07</div>
+  <h1>2-D Arrays ke sawaal</h1>
+  <p class="lede">Kal tumne 2-D array banana aur usme seedha chalna seekha. Aaj usi matrix mein ghoom kar chalenge: spiral mein, tirchhe, mudte hue, aur ek poori parat ko ghuma kar. Saaton sawaalon mein naya data structure koi nahi hai. Mushkil sirf ek hai: <code>i</code> aur <code>j</code> ko sambhalna. Din ke end tak yeh mushkil nahi lagegi.</p>
+  <div class="meta">
+    <span class="pill">⏱ Lagbhag 5.5 ghante</span>
+    <span class="pill">1 lesson</span>
+    <span class="pill">7 sawaal</span>
+    <span class="pill">8 animations</span>
+  </div>
+  <ul class="checklist" id="checklist"></ul>
+</header>
+
+<!-- ================================================================ videos -->
+<section id="videos" data-title="Source videos">
+  <div class="sec-head"><h2>Aaj ke source videos</h2></div>
+  <p>Yeh page Pepcoding playlist ke in videos ka syllabus cover karta hai. Explanation yahan naye sire se likhi gayi hai. Video dekhna zaroori nahi hai, par chaho toh saath mein dekh sakte ho.</p>
+  <p>Playlist mein Spiral Traversal ka sirf question video hai, solution video nahi hai. Is page par woh sawaal poora solve kiya gaya hai.</p>
+<!--videos:347-359-->
+<ul class="videos">
+  <li><span class="len">2:03</span><a href="https://www.youtube.com/watch?v=UPEZBPh1UcU&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Spiral Traversal - Question | 2-D Arrays | Data Structures and Algorithms in JAVA</a></li>
+  <li><span class="len">1:57</span><a href="https://www.youtube.com/watch?v=FnywCfCcMRk&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Exit Point of a Matrix - Question | 2-D Arrays | Data Structure and Algorithms in JAVA</a></li>
+  <li><span class="len">17:16</span><a href="https://www.youtube.com/watch?v=FUBlb360kqU&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Exit Point of a Matrix - Solution | 2-D Arrays | Data Structures and Algorithms in JAVA</a></li>
+  <li><span class="len">1:05</span><a href="https://www.youtube.com/watch?v=0qj4kRcuKqo&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Rotate by 90 degree - Question | 2-D Arrays | Data Structure and Algorithms in JAVA</a></li>
+  <li><span class="len">11:00</span><a href="https://www.youtube.com/watch?v=SoxrXQbhCPI&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Rotate by 90 degree - Solution | 2-D Arrays | Data Structure and Algorithms in JAVA</a></li>
+  <li><span class="len">3:03</span><a href="https://www.youtube.com/watch?v=Eu1XAfmnGZ4&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Shell Rotate - Question | 2-D Arrays | Data Structures and Algorithms in JAVA</a></li>
+  <li><span class="len">29:57</span><a href="https://www.youtube.com/watch?v=atMK9aA-s7Y&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Shell Rotate - Solution | 2-D Arrays | Data Structures and Algorithms in JAVA</a></li>
+  <li><span class="len">0:50</span><a href="https://www.youtube.com/watch?v=rydBe9U-RtY&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Diagonal Traversal - Question | 2-D Arrays | Data Structures and Algorithms in JAVA</a></li>
+  <li><span class="len">5:54</span><a href="https://www.youtube.com/watch?v=lvRdFCMD_Ew&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Diagonal Traversal - Solution | 2-D Arrays | Data Structures and Algorithms in JAVA</a></li>
+  <li><span class="len">0:34</span><a href="https://www.youtube.com/watch?v=xt0Og8YaON4&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Saddle Point - Question | 2-D Arrays | Data Structures and Algorithms in JAVA</a></li>
+  <li><span class="len">8:46</span><a href="https://www.youtube.com/watch?v=6YIWq2JGzEQ&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Saddle Point - Solution | 2-D Arrays | Data Structures and Algorithms in JAVA</a></li>
+  <li><span class="len">0:48</span><a href="https://www.youtube.com/watch?v=N1RyGhXJ7Zc&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Search in sorted 2-D Array - Question | 2-D Arrays | Data Structures and Algorithms in JAVA</a></li>
+  <li><span class="len">4:42</span><a href="https://www.youtube.com/watch?v=5vP0-g94xEA&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Search in a sorted 2-D Array - Solution | 2-D Arrays | Data Structures and Algorithms in JAVA</a></li>
+</ul>
+<!--/videos-->
+</section>
+
+<!-- ================================================================ warm-up -->
+<section id="warmup" data-title="Warm-up">
+  <div class="sec-head"><h2>Warm-up: 20 minute, bina dekhe</h2></div>
+  <p>Naya shuru karne se pehle teen purane sawaal dobara likho. Solution mat kholo. Jahan atko, wahi tumhari kamzor jagah hai.</p>
+  <ol>
+    <li><a href="day06.html#wave-traversal">Wave Traversal</a> (Day 6). Aaj ka pehla sawaal isi ka bada bhai hai.</li>
+    <li><a href="day04.html#any-base-subtraction">Any Base Subtraction</a> (Day 4). Borrow wala hissa yaad hai?</li>
+    <li><a href="day01.html#fibonacci">Print Fibonacci Numbers till N</a> (Day 1). Do dabbe khiskana.</li>
+  </ol>
+</section>
+
+<!-- ================================================================ walls -->
+<section class="lesson" id="walls" data-id="d07-walls" data-title="Rows, columns aur deewarein">
+  <div class="sec-head"><span class="kind lesson">Lesson</span><h2>2-D array mein chalna: rows, columns aur deewarein</h2></div>
+
+  <p>Pehle ek minute mein kal ki baat. <code>arr[i][j]</code> mein <code>i</code> row hai aur <code>j</code> column. Row upar se neeche ginte hain, column baayein se daayein.</p>
+
+<pre class="snip">            j = 0   j = 1   j = 2   j = 3      j badhao  → daayein jao
+  i = 0      11      12      13      14        j ghatao  → baayein jao
+  i = 1      21      22      23      24        i badhao  → neeche jao
+  i = 2      31      32      33      34        i ghatao  → upar jao</pre>
+
+  <p>Dhyan do: <b>neeche jaane par <code>i</code> badhta hai</b>, ghat-ta nahi. Maths ke graph se yeh ulta hai, aur aadhi galtiyan yahin hoti hain. Aaj ke sample matrices mein number khud apna pata batate hain: <code>23</code> matlab row 2, column 3 (1 se ginne par). Isse dry run aasaan ho jaata hai.</p>
+
+  <p>Aaj ke saaton sawaal teen auzaaron se hal hote hain. Teeno abhi samajh lo, phir har sawaal mein bas pehchaanna hai ki kaunsa auzaar lagega.</p>
+
+  <h3>Auzaar 1: chaar boundary variables (box aur uski deewarein)</h3>
+  <p>Matrix ke kisi bhi rectangle ko chaar numbers se bataya ja sakta hai: sabse upar wali row <code>minr</code>, sabse baayan column <code>minc</code>, sabse neeche wali row <code>maxr</code>, sabse daayan column <code>maxc</code>. Is rectangle ko hum <b>box</b> kahenge. Box ki chaar kinaare wali lines uski <b>deewarein</b> (walls) hain.</p>
+
+  <div class="tscroll"><table class="t">
+    <tr><th>Deewar</th><th>Kya fixed hai</th><th>Kya chalta hai</th></tr>
+    <tr><td>Left wall</td><td>column <code>j = minc</code></td><td><code>i</code>, <code>minr</code> se <code>maxr</code> tak</td></tr>
+    <tr><td>Bottom wall</td><td>row <code>i = maxr</code></td><td><code>j</code>, <code>minc</code> se <code>maxc</code> tak</td></tr>
+    <tr><td>Right wall</td><td>column <code>j = maxc</code></td><td><code>i</code>, <code>maxr</code> se <code>minr</code> tak (ya ulta)</td></tr>
+    <tr><td>Top wall</td><td>row <code>i = minr</code></td><td><code>j</code>, <code>maxc</code> se <code>minc</code> tak (ya ulta)</td></tr>
+  </table></div>
+
+  <p>Har deewar par ek index ruka rehta hai aur doosra chalta hai. Bas itna hi hai. Chaaron deewarein milkar ek chhalla banati hain, jise <b>shell</b> (ya ring) kehte hain. Sabse bahar wala shell 1 hai.</p>
+  <p>Ab chaaron boundaries ko ek ek kadam andar le aao: <code>minr++</code>, <code>minc++</code>, <code>maxr--</code>, <code>maxc--</code>. Box chhota ho gaya aur uski deewarein ab shell 2 hain. Yeh tab tak kar sakte ho jab tak deewarein ek doosre ko paar na kar jayein. Pyaaz ki parat ki tarah: ek parat utaaro, andar ek aur parat.</p>
+
+  <p>Neeche ka chhota program yahi karta hai. Alag alag <code>n</code> aur <code>m</code> daal kar dekho: <code>4 4</code>, <code>1 6</code>, <code>5 1</code>.</p>
+
+  <div class="vz" data-viz="d07-shells"></div>
+
+<!--code:shells-->
+<div class="file">code/day07/shells.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-shells">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n, m;
+    cin &gt;&gt; n &gt;&gt; m;
+
+    int minr = 0, minc = 0;
+    int maxr = n - 1, maxc = m - 1;
+    int shell = 1;
+
+    while (minr &lt;= maxr &amp;&amp; minc &lt;= maxc) {
+        int rows = maxr - minr + 1;
+        int cols = maxc - minc + 1;
+        cout &lt;&lt; "shell " &lt;&lt; shell &lt;&lt; ": rows " &lt;&lt; minr &lt;&lt; " to " &lt;&lt; maxr
+             &lt;&lt; ", cols " &lt;&lt; minc &lt;&lt; " to " &lt;&lt; maxc
+             &lt;&lt; " (" &lt;&lt; rows &lt;&lt; " x " &lt;&lt; cols &lt;&lt; ")" &lt;&lt; "\n";
+
+        minr++;
+        minc++;
+        maxr--;
+        maxc--;
+        shell++;
+    }
+    return 0;
+}</code></pre>
+<!--/code-->
+
+  <h3>Shell ke baare mein teen baatein</h3>
+  <ul>
+    <li><b>Box ka size:</b> rows = <code>maxr - minr + 1</code>, cols = <code>maxc - minc + 1</code>. "+ 1" isliye, kyunki dono kinaare shaamil hain. Row 1 se row 3 tak teen rows hoti hain, do nahi.</li>
+    <li><b>Shell mein kitne elements:</b> <code>2 * (rows + cols) - 4</code>. Do lambi deewarein, do chhoti deewarein, aur chaar kone jo do do baar gine gaye, isliye 4 ghataye. 3 × 4 ke box mein 2 × 7 − 4 = 10.</li>
+    <li><b>Beech ka shell aksar chhalla nahi hota.</b> 5 × 6 ka teesra shell sirf 1 × 2 ki ek line hai. 3 × 3 ka doosra shell ek akela cell hai. Aisi line par upar wala formula galat ho jaata hai, aur "chaar deewarein" asal mein ek hi line ko baar baar chhooti hain. Aaj ke do sawaalon mein isi ka dhyan rakhna hai.</li>
+  </ul>
+
+  <h3>Auzaar 2: direction ek number hai</h3>
+  <p>Jab chalte chalte mudna ho, toh "abhi kis taraf ja rahe hain" yaad rakhna padta hai. Iske liye chaar <code>bool</code> ya ek string mat rakho. Direction ko 0 se 3 tak ka ek number bana do, <b>ghadi ki disha mein</b>:</p>
+
+  <div class="tscroll"><table class="t">
+    <tr><th><code>dir</code></th><th>Disha</th><th>Ek kadam</th></tr>
+    <tr><td>0</td><td>east (daayein →)</td><td><code>j++</code></td></tr>
+    <tr><td>1</td><td>south (neeche ↓)</td><td><code>i++</code></td></tr>
+    <tr><td>2</td><td>west (baayein ←)</td><td><code>j--</code></td></tr>
+    <tr><td>3</td><td>north (upar ↑)</td><td><code>i--</code></td></tr>
+  </table></div>
+
+  <p>Order ghadi ki disha mein rakhne ka fayda: <b>right mudna = number mein 1 jodna.</b> East (0) se right mudo toh south (1). South se right mudo toh west (2). North (3) se right mudo toh 4 aana chahiye, par 4 koi disha nahi hai, wapas east (0) aana hai. Yeh kaam <code>%</code> karta hai:</p>
+
+<pre class="snip"><code class="language-cpp">dir = (dir + 1) % 4;      // 90 degree right: 0 → 1 → 2 → 3 → 0 → 1 ...
+dir = (dir + 3) % 4;      // 90 degree left (teen baar right = ek baar left)</code></pre>
+
+  <p>Left ke liye <code>dir - 1</code> mat likho. <code>dir</code> 0 hua toh −1 aayega, aur C++ mein <code>-1 % 4</code> ka jawaab <code>-1</code> hota hai, 3 nahi. Isliye 3 jodte hain. Jab bhi koi cheez gol ghoomti ho (disha, ghadi, circular array), <code>% size</code> yaad karo.</p>
+
+  <h3>Auzaar 3: diagonal par <code>i</code> aur <code>j</code> ka rishta</h3>
+  <p>Square matrix mein upar-baayein se neeche-daayein jaane wali tirchhi line <b>main diagonal</b> hai. Us par har cell mein <code>i == j</code> hota hai: (0,0), (1,1), (2,2). Ab har cell ke liye <code>j - i</code> likh kar dekho:</p>
+
+<pre class="snip">  j - i :     j = 0   j = 1   j = 2   j = 3
+  i = 0         0       1       2       3
+  i = 1        -1       0       1       2
+  i = 2        -2      -1       0       1
+  i = 3        -3      -2      -1       0</pre>
+
+  <ul>
+    <li>Ek hi tirchhi line par <code>j - i</code> hamesha barabar hai. Is number ko <b>gap</b> kehte hain. Gap 0 main diagonal hai, gap 1 uske theek daayein wali line, gap 2 uske baad wali.</li>
+    <li><code>j &gt; i</code> (gap positive) wale cell diagonal ke upar hain: <b>upper triangle</b>. <code>j &lt; i</code> wale neeche hain: lower triangle.</li>
+    <li>Cell (i, j) aur cell (j, i) diagonal ke aar-paar ek doosre ka aaina hain. Inki adla-badli ko <b>transpose</b> kehte hain.</li>
+    <li>Diagonal par ek kadam aage jaana = <code>i++</code> aur <code>j++</code> saath saath.</li>
+  </ul>
+
+  <div class="callout">
+    <p><b>Matrix ko function mein bhejna.</b> Kal seekha tha ki <code>vector&lt;vector&lt;int&gt;&gt;</code> ko hamesha reference se bhejte hain, warna poori matrix ki copy banti hai. Aaj do roop dikhenge:</p>
+    <ul>
+      <li><code>const vector&lt;vector&lt;int&gt;&gt;&amp; arr</code>: function sirf padhega. <code>const</code> compiler se kehta hai ki agar galti se badalne ki koshish ho toh error do.</li>
+      <li><code>vector&lt;vector&lt;int&gt;&gt;&amp; arr</code>: function matrix ko badlega (Rotate by 90, Shell Rotate). Yahan <code>&amp;</code> bhool gaye toh function copy ko ghumayega aur asli matrix waisi ki waisi rahegi.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================================================================ spiral -->
+<section class="problem" id="spiral-traversal" data-id="d07-spiral-traversal" data-title="Spiral Traversal">
+  <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Spiral Traversal</h2></div>
+
+  <p><code>n</code> rows aur <code>m</code> columns ki ek matrix di hai. Uske saare elements <b>spiral order</b> mein print karo, har element nayi line mein.</p>
+  <p>Spiral ka raasta yeh hai: upar-baayein kone se shuru karo. Pehle baayi deewar par upar se neeche aao. Phir neeche wali deewar par baayein se daayein. Phir daayi deewar par neeche se upar. Phir upar wali deewar par daayein se baayein. Ab ek parat andar jao aur yahi dohrao, jab tak saare elements print na ho jayein.</p>
+  <p><b>Constraints:</b> 1 ≤ n, m ≤ 100.</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>3 5
+11 12 13 14 15
+21 22 23 24 25
+31 32 33 34 35</pre></div>
+    <div><h4>Output</h4><pre>11
+21
+31
+32
+33
+34
+35
+25
+15
+14
+13
+12
+22
+23
+24</pre></div>
+  </div>
+
+  <div class="callout try"><p><b>Pehle khud try karo (25 minute).</b> Kaagaz par 3 × 5 ki matrix banao aur ungli se raasta chalo. Likhne ke baad in par zaroor chalao: ek hi row (1 × 4), ek hi column (4 × 1), aur 3 × 3. Aksar code badi matrix par sahi chalta hai aur inhi par kuch elements do baar chhaap deta hai.</p></div>
+
+  <details><summary>Hint 1</summary><div class="body"><p>Lesson wala box yaad karo: <code>minr</code>, <code>minc</code>, <code>maxr</code>, <code>maxc</code>. Ek shell = chaar deewarein = chaar alag <code>for</code> loops. Har loop mein ek index ruka hai aur doosra chal raha hai. Chaaron ke baad box ko andar sikod do.</p></div></details>
+  <details><summary>Hint 2</summary><div class="body"><p>Do jagah elements dobara chhapte hain. Pehli: kone, kyunki har kona do deewaron ka hissa hai. Doosri: jab andar sirf ek row ya ek column bacha ho. Kone ke liye har deewar ke turant baad uski boundary khiska do. Doosri ke liye gin lo ki ab tak kitne elements print hue.</p></div></details>
+
+  <details class="solution"><summary>Solution dekho (pehle khud try kar liya?)</summary><div class="body">
+    <h3>Soch</h3>
+    <p>Matrix pyaaz ki tarah paraton se bani hai. Sabse bahar wali parat (shell) print karo, phir box ko chaaron taraf se ek kadam andar le aao, phir andar wali parat. Har parat mein kaam ek jaisa hai: chaar deewarein, ek fixed order mein. Yeh Wave Traversal jaisa hi hai. Wahan har column ek loop tha, yahan har deewar ek loop hai.</p>
+
+    <h3>Kone do baar na aayein</h3>
+    <p>Sample ka shell 1 dekho. Left wall 11, 21, 31 print karti hai. Agar bottom wall bhi column 0 se shuru hui toh 31 dobara aayega. Iska sabse saaf ilaaj: <b>jo deewar ho gayi, uski boundary turant khiska do.</b></p>
+    <div class="tscroll"><table class="t">
+      <tr><th>Deewar</th><th>Loop</th><th>Uske turant baad</th><th>Sample mein print</th></tr>
+      <tr><td>Left (upar se neeche)</td><td><code>j = minc</code>, <code>i</code>: <code>minr</code> → <code>maxr</code></td><td><code>minc++</code></td><td>11 21 31</td></tr>
+      <tr><td>Bottom (baayein se daayein)</td><td><code>i = maxr</code>, <code>j</code>: <code>minc</code> → <code>maxc</code></td><td><code>maxr--</code></td><td>32 33 34 35</td></tr>
+      <tr><td>Right (neeche se upar)</td><td><code>j = maxc</code>, <code>i</code>: <code>maxr</code> → <code>minr</code></td><td><code>maxc--</code></td><td>25 15</td></tr>
+      <tr><td>Top (daayein se baayein)</td><td><code>i = minr</code>, <code>j</code>: <code>maxc</code> → <code>minc</code></td><td><code>minr++</code></td><td>14 13 12</td></tr>
+    </table></div>
+    <p>Left wall ke baad <code>minc</code> 1 ho gaya, isliye bottom wall column 1 (yaani 32) se shuru hoti hai. Bottom ke baad <code>maxr</code> 1 ho gaya, isliye right wall row 1 (yaani 25) se shuru hoti hai. Har deewar apna aakhri kona khud leti hai aur agli deewar usse ek kadam aage se shuru hoti hai. Chaaron ke baad chaaron boundaries ek ek kadam andar aa chuki hoti hain, yaani box apne aap sikud gaya. Alag se "andar jao" likhne ki zaroorat hi nahi padi.</p>
+
+    <h3><code>cnt</code> kyun chahiye</h3>
+    <p>Sample ka shell 2 sirf ek row hai: 22 23 24. Us waqt <code>minr = 1, minc = 1, maxr = 1, maxc = 3</code>.</p>
+    <ul>
+      <li>Left wall: 22 print. <code>minc</code> = 2.</li>
+      <li>Bottom wall: 23, 24 print. <code>maxr</code> = 0.</li>
+      <li>Right wall: <code>i = maxr = 0</code> se shuru, par <code>i &gt;= minr</code> (0 &gt;= 1) jhooth. Theek hai, nahi chali. <code>maxc</code> = 2.</li>
+      <li>Top wall: <code>j = maxc = 2</code>, aur <code>j &gt;= minc</code> (2 &gt;= 2) sach hai. Yeh loop chalega aur <b>23 dobara print kar dega.</b></li>
+    </ul>
+    <p>Wajah: jab box ek hi row ka ho, toh uski top wall aur bottom wall ek hi row hain. Ek hi column ka ho toh left aur right wall ek hi column hain. Isse bachne ka sabse seedha tareeka ginti hai. Kul <code>n * m</code> elements hain. Jitne print hue, <code>cnt</code> mein gino. Har deewar ke loop ki condition mein <code>cnt &lt; total</code> bhi jod do. Jis pal saare print ho gaye, baaki loops apne aap band.</p>
+
+    <div class="vz" data-viz="d07-spiral"></div>
+
+<!--code:spiral-traversal-->
+<div class="file">code/day07/spiral-traversal.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-spiral-traversal">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+void spiralDisplay(const vector&lt;vector&lt;int&gt;&gt;&amp; arr) {
+    int n = (int)arr.size();
+    int m = (int)arr[0].size();
+    int minr = 0, minc = 0;
+    int maxr = n - 1, maxc = m - 1;
+    int total = n * m;
+    int cnt = 0;
+
+    while (cnt &lt; total) {
+        // left wall: top to bottom
+        for (int i = minr, j = minc; i &lt;= maxr &amp;&amp; cnt &lt; total; i++) {
+            cout &lt;&lt; arr[i][j] &lt;&lt; "\n";
+            cnt++;
+        }
+        minc++;
+
+        // bottom wall: left to right
+        for (int i = maxr, j = minc; j &lt;= maxc &amp;&amp; cnt &lt; total; j++) {
+            cout &lt;&lt; arr[i][j] &lt;&lt; "\n";
+            cnt++;
+        }
+        maxr--;
+
+        // right wall: bottom to top
+        for (int i = maxr, j = maxc; i &gt;= minr &amp;&amp; cnt &lt; total; i--) {
+            cout &lt;&lt; arr[i][j] &lt;&lt; "\n";
+            cnt++;
+        }
+        maxc--;
+
+        // top wall: right to left
+        for (int i = minr, j = maxc; j &gt;= minc &amp;&amp; cnt &lt; total; j--) {
+            cout &lt;&lt; arr[i][j] &lt;&lt; "\n";
+            cnt++;
+        }
+        minr++;
+    }
+}
+
+int main() {
+    int n, m;
+    cin &gt;&gt; n &gt;&gt; m;
+    vector&lt;vector&lt;int&gt;&gt; arr(n, vector&lt;int&gt;(m));
+    for (int i = 0; i &lt; n; i++) {
+        for (int j = 0; j &lt; m; j++) {
+            cin &gt;&gt; arr[i][j];
+        }
+    }
+
+    spiralDisplay(arr);
+    return 0;
+}</code></pre>
+<!--/code-->
+
+    <h3>Zaroori lines</h3>
+    <ul>
+      <li><b>Lines 10 aur 11:</b> <code>total</code> aur <code>cnt</code>. Poora program is ek ginti par ruk-ta hai.</li>
+      <li><b>Line 13:</b> bahar wala <code>while</code> ek shell ke liye ek chakkar lagata hai.</li>
+      <li><b>Line 15:</b> <code>for</code> mein do variable hain. <code>j = minc</code> ruka rehta hai, sirf <code>i++</code> hota hai. Condition mein do sharten hain: deewar khatam na hui ho <b>aur</b> elements bache hon.</li>
+      <li><b>Lines 19, 26, 33, 40:</b> har deewar ke baad uski boundary khiski. Yahi kone ko dobara aane se rokta hai.</li>
+      <li><b>Line 5:</b> <code>const ... &amp;</code>. Function matrix ko sirf padhta hai aur copy nahi banti.</li>
+    </ul>
+
+    <h3>Complexity</h3>
+    <p><b>Time: O(n × m).</b> Har element theek ek baar print hota hai. Jo loop nahi chalte, unki condition sirf ek baar check hoti hai. Isse kam ho hi nahi sakta, kyunki har element ko kam se kam ek baar chhoona toh padega.</p>
+    <p><b>Space: O(1)</b> extra. Matrix ke alawa sirf chhe-saat variables.</p>
+
+    <h3>Aam galtiyan</h3>
+    <ul>
+      <li><code>cnt &lt; total</code> sirf bahar wale <code>while</code> mein likhna. Tab 1 × 4 par output 1 2 3 4 3 2 aayega. Guard chaaron andar wale loops mein chahiye.</li>
+      <li>Boundary khiskana bhool jaana, ya chaaron ko end mein ek saath khiskana. Tab kone do baar print honge.</li>
+      <li>Right wall aur top wall mein bhi <code>++</code> likh dena. Yeh dono ulti disha mein chalti hain: <code>i--</code> aur <code>j--</code>.</li>
+      <li><code>arr[j][i]</code> likh dena. Pehla index hamesha row hai.</li>
+      <li><code>maxr = n</code> se shuru karna. Aakhri row ka index <code>n - 1</code> hai.</li>
+    </ul>
+
+    <div class="callout">
+      <p><b>LeetCode 54 "Spiral Matrix"</b> mein spiral upar wali row se shuru hota hai aur ghadi ki disha mein chalta hai: top, right, bottom, left. Idea bilkul yahi hai, bas pehli deewar aur ghoomne ki disha alag hai. Practice set mein woh pehla sawaal hai.</p>
+    </div>
+  </div></details>
+</section>
+
+<!-- ================================================================ exit point -->
+<section class="problem" id="exit-point" data-id="d07-exit-point" data-title="Exit Point of a Matrix">
+  <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Exit Point of a Matrix</h2></div>
+
+  <p><code>n</code> × <code>m</code> ki ek matrix di hai jisme sirf 0 aur 1 hain. Tum cell (0, 0) se andar aate ho aur <b>east</b> (daayein) ki taraf chal rahe ho. Niyam do hain:</p>
+  <ul>
+    <li>Jis cell par khade ho usme <b>0</b> hai: usi disha mein ek kadam aage badho.</li>
+    <li>Usme <b>1</b> hai: pehle 90° right (ghadi ki disha mein) mudo, phir ek kadam aage badho.</li>
+  </ul>
+  <p>Aise chalte chalte tum matrix se bahar nikal jaoge. Bahar nikalne se theek pehle jis cell par the, uski row aur column print karo, alag alag line mein.</p>
+  <p><b>Constraints:</b> 1 ≤ n, m ≤ 100. Har element 0 ya 1.</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>4 5
+0 0 0 1 0
+1 1 0 0 0
+0 0 0 0 0
+1 0 0 1 0</pre></div>
+    <div><h4>Output</h4><pre>3
+1</pre></div>
+  </div>
+
+  <p>Raasta: (0,0) se east mein (0,3) tak. Wahan 1 hai, toh south. (3,3) par 1, toh west. (3,0) par 1, toh north. (1,0) par 1, toh east. (1,1) par phir 1, toh south. (2,1), phir (3,1), aur agla kadam matrix ke neeche bahar. Aakhri andar wala cell (3, 1).</p>
+
+  <div class="callout try"><p><b>Pehle khud try karo (20 minute).</b> Sochne wali cheezein do hain: "abhi kis taraf ja raha hoon" ko kaise yaad rakhoge, aur "bahar nikal gaya" ko kaise pehchaanoge.</p></div>
+
+  <details><summary>Hint 1</summary><div class="body"><p>Lesson ka auzaar 2: direction ko 0 se 3 tak ka number banao (0 east, 1 south, 2 west, 3 north). Right mudna = 1 jodna. Aur cell mein jo likha hai woh bhi 0 ya 1 hi hai. Toh mudne ke liye <code>if</code> chahiye bhi ya nahi?</p></div></details>
+  <details><summary>Hint 2</summary><div class="body"><p>Pehle se yeh pata karna mushkil hai ki agla kadam bahar jayega ya nahi. Ulta karo: kadam le lo, phir dekho ki <code>i</code> ya <code>j</code> hadd ke bahar gaya kya. Gaya toh wahi kadam wapas le lo aur ruk jao.</p></div></details>
+
+  <details class="solution"><summary>Solution dekho (pehle khud try kar liya?)</summary><div class="body">
+    <h3>Soch</h3>
+    <p>Yeh ek <b>simulation</b> hai: jo sawaal mein likha hai, wahi kadam dar kadam karna hai. Har chakkar mein teen kaam hote hain, isi order mein:</p>
+    <ol>
+      <li><b>Mudo:</b> jis cell par khade ho, uski value direction mein jod do. <code>dir = (dir + arr[i][j]) % 4</code>. Value 0 hai toh kuch nahi badla. Value 1 hai toh ek right turn. Koi <code>if</code> nahi laga.</li>
+      <li><b>Chalo:</b> <code>dir</code> ke hisaab se <code>i</code> ya <code>j</code> ko ek se badlo.</li>
+      <li><b>Dekho:</b> kya bahar nikal gaye? Haan toh ek kadam wapas aur <code>break</code>.</li>
+    </ol>
+
+    <h3>Bahar nikalna kaise pakdein</h3>
+    <p>Matrix ke andar hone ka matlab hai <code>0 &lt;= i &lt; n</code> aur <code>0 &lt;= j &lt; m</code>. Ek kadam mein sirf ek index ek se badalta hai, isliye bahar nikalne ke chaar hi tareeke hain:</p>
+    <div class="tscroll"><table class="t">
+      <tr><th>Kya hua</th><th>Kis deewar se nikle</th><th>Wapas aane ke liye</th></tr>
+      <tr><td><code>i &lt; 0</code> (yaani −1)</td><td>upar</td><td><code>i++</code></td></tr>
+      <tr><td><code>j &lt; 0</code></td><td>baayein</td><td><code>j++</code></td></tr>
+      <tr><td><code>i == n</code></td><td>neeche</td><td><code>i--</code></td></tr>
+      <tr><td><code>j == m</code></td><td>daayein</td><td><code>j--</code></td></tr>
+    </table></div>
+    <p>Wapas aane ke baad <code>(i, j)</code> wahi cell hai jahan se bahar wala kadam liya tha. Wahi jawaab hai.</p>
+
+    <div class="vz" data-viz="d07-exit"></div>
+
+<!--code:exit-point-->
+<div class="file">code/day07/exit-point.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-exit-point">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+void exitPoint(const vector&lt;vector&lt;int&gt;&gt;&amp; arr) {
+    int n = (int)arr.size();
+    int m = (int)arr[0].size();
+    int i = 0, j = 0;
+    int dir = 0;    // 0 east, 1 south, 2 west, 3 north
+
+    while (true) {
+        dir = (dir + arr[i][j]) % 4;
+
+        if (dir == 0) {
+            j++;
+        } else if (dir == 1) {
+            i++;
+        } else if (dir == 2) {
+            j--;
+        } else {
+            i--;
+        }
+
+        if (i &lt; 0) {
+            i++;
+            break;
+        } else if (j &lt; 0) {
+            j++;
+            break;
+        } else if (i == n) {
+            i--;
+            break;
+        } else if (j == m) {
+            j--;
+            break;
+        }
+    }
+
+    cout &lt;&lt; i &lt;&lt; "\n";
+    cout &lt;&lt; j &lt;&lt; "\n";
+}
+
+int main() {
+    int n, m;
+    cin &gt;&gt; n &gt;&gt; m;
+    vector&lt;vector&lt;int&gt;&gt; arr(n, vector&lt;int&gt;(m));
+    for (int i = 0; i &lt; n; i++) {
+        for (int j = 0; j &lt; m; j++) {
+            cin &gt;&gt; arr[i][j];
+        }
+    }
+
+    exitPoint(arr);
+    return 0;
+}</code></pre>
+<!--/code-->
+
+    <h3>Zaroori lines</h3>
+    <ul>
+      <li><b>Line 12:</b> poore sawaal ki jaan. Cell ki value hi turn ki ginti hai. North (3) par 1 mila toh (3 + 1) % 4 = 0, wapas east.</li>
+      <li><b>Lines 14 se 22:</b> direction ke hisaab se ek kadam. Table wahi hai jo lesson mein thi.</li>
+      <li><b>Lines 24 se 36:</b> chaar mein se zyada se zyada ek shart sach hoti hai. Sach hui toh ek kadam wapas aur <code>break</code>.</li>
+      <li><b>Line 11:</b> <code>while (true)</code>. Loop kitni baar chalega pehle se pata nahi, isliye rukne ka kaam <code>break</code> karta hai.</li>
+    </ul>
+
+    <h3>Kya yeh loop kabhi atak sakta hai?</h3>
+    <p>Nahi. "Kis cell par ho aur kis disha se aaye ho" ko ek <b>haalat</b> maan lo. Har haalat se agli haalat tay hai. Aur ulta bhi sach hai: agli haalat pata ho toh pichhli nikaali ja sakti hai (ek kadam peeche jao, us cell ki value ghata do). Agar koi haalat dobara aati, toh peeche peeche chal kar sabse pehli haalat bhi dobara aani chahiye thi. Par pehli haalat mein hum matrix ke bahar se aaye the, aur wahan dobara koi nahi pahunch sakta. Isliye koi haalat dohrati nahi. Haalatein kul 4 × n × m hi hain, toh utne kadmon ke andar bahar nikalna pakka hai.</p>
+    <p>Dhyan do ki ek hi <b>cell</b> par do baar aana mumkin hai, alag disha se. Sample mein (3, 1) par pehle west jaate hue aaye, phir south jaate hue.</p>
+
+    <h3>Complexity</h3>
+    <p><b>Time: O(n × m).</b> Upar ki baat se zyada se zyada 4 × n × m kadam. Har kadam mein fixed kaam.</p>
+    <p><b>Space: O(1)</b> extra. Sirf <code>i</code>, <code>j</code>, <code>dir</code>.</p>
+
+    <h3>Aam galtiyan</h3>
+    <ul>
+      <li>Ek kadam wapas lena bhoolna. Tab jawaab mein −1 ya <code>n</code> chhap jaata hai, jo koi cell hi nahi hai.</li>
+      <li>Pehle chalna, phir mudna. Sawaal kehta hai ki jis cell par <b>khade ho</b> uski value dekho. (0, 0) mein 1 ho toh pehla kadam hi south mein jayega.</li>
+      <li><code>% 4</code> bhoolna. Tab <code>dir</code> 4, 5, 6 hota jaata hai aur <code>else</code> wali branch (north) galat chalti rehti hai.</li>
+      <li>Bahar nikalne ke baad bhi <code>arr[i][j]</code> padhna. C++ mein yeh koi error nahi deta, bas kachra padh leta hai. Isiliye check kadam ke turant baad hai.</li>
+    </ul>
+
+    <div class="callout">
+      <p><b>Aage ka ishaara.</b> Lines 14 se 22 ki jagah do chhote arrays bhi rakh sakte hain:</p>
+<pre class="snip"><code class="language-cpp">int di[4] = {0, 1, 0, -1};    // east, south, west, north
+int dj[4] = {1, 0, -1, 0};
+i += di[dir];
+j += dj[dir];</code></pre>
+      <p>Yeh "direction arrays" Flood Fill (Day 13) aur graphs ke Number of Islands (Day 42) mein baar baar aayenge.</p>
+    </div>
+  </div></details>
+</section>
+
+<!-- ================================================================ rotate by 90 -->
+<section class="problem" id="rotate-by-90" data-id="d07-rotate-by-90" data-title="Rotate by 90 Degree">
+  <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Rotate by 90 Degree</h2></div>
+
+  <p><code>n</code> × <code>n</code> ki ek square matrix di hai. Use 90° <b>clockwise</b> (ghadi ki disha mein) ghumao aur print karo. Shart: ghumana <b>in place</b> hai, yaani usi matrix ke andar. Doosri matrix bana kar usme bharna allowed nahi hai.</p>
+  <p>Output mein har row ek line mein, numbers ke beech ek space.</p>
+  <p><b>Constraints:</b> 1 ≤ n ≤ 100.</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>4
+11 12 13 14
+21 22 23 24
+31 32 33 34
+41 42 43 44</pre></div>
+    <div><h4>Output</h4><pre>41 31 21 11
+42 32 22 12
+43 33 23 13
+44 34 24 14</pre></div>
+  </div>
+
+  <div class="callout try"><p><b>Pehle khud try karo (20 minute).</b> Pehle doosri matrix ke saath kar lo, usme koi sharam nahi. Phir output ko dhyan se dekho: pehli row (11 12 13 14) kahan gayi? Aur agar tum original matrix ki rows ko columns bana do, toh output se kitni door ho?</p></div>
+
+  <details><summary>Hint 1</summary><div class="body"><p>Output mein pehli row aakhri <b>column</b> ban gayi hai (upar se neeche 11 12 13 14). Doosri row usse pehle wala column. Rows ko columns banane ka kaam transpose karta hai. Transpose karke dekho ki kya bacha.</p></div></details>
+  <details><summary>Hint 2</summary><div class="body"><p>Transpose ke baad pehli row pehla column banti hai, par chahiye tha aakhri column. Yaani columns ka order ulta hai. Columns ka order ulta karna = har row ko ulta kar dena. Woh tum Day 5 mein do pointers se kar chuke ho.</p></div></details>
+
+  <details class="solution"><summary>Solution dekho (pehle khud try kar liya?)</summary><div class="body">
+    <h3>Pehle yeh nikaalo: element (i, j) kahan jaata hai?</h3>
+    <p>Sample dekho. Row 0 ghoom kar aakhri column (column n − 1) ban gayi. Row 1 usse pehle wala column (n − 2) bani. Yaani <b>row i ban jaati hai column n − 1 − i</b>. Aur row ke andar jo element <code>j</code> number par tha, woh us column mein upar se <code>j</code> number par hai. Toh:</p>
+    <pre class="snip">  (i, j)   →   (j, n − 1 − i)</pre>
+    <p>Check: 12 ka pata (0, 1) tha. Naya pata (1, 4 − 1 − 0) = (1, 3). Output ki row 1 ka aakhri number 12 hi hai.</p>
+
+    <h3>Tareeka 1: doosri matrix (aasaan, par extra space)</h3>
+    <p>Upar ka formula seedha likh do:</p>
+<pre class="snip"><code class="language-cpp">vector&lt;vector&lt;int&gt;&gt; res(n, vector&lt;int&gt;(n));
+for (int i = 0; i &lt; n; i++) {
+    for (int j = 0; j &lt; n; j++) {
+        res[j][n - 1 - i] = arr[i][j];
+    }
+}</code></pre>
+    <p>Yeh sahi hai aur samajhna aasaan hai. Par isme n × n ki ek poori nayi matrix lagti hai: O(n²) extra space. Sawaal ne yahi mana kiya hai. Usi matrix mein seedha <code>arr[j][n - 1 - i] = arr[i][j]</code> bhi nahi likh sakte, kyunki jis cell mein likh rahe ho uski purani value abhi kisi aur ko chahiye thi aur woh mit gayi.</p>
+
+    <h3>Tareeka 2: transpose, phir har row ulti (in place)</h3>
+    <p>Ghumane ko do aise kaamon mein todo jo dono sirf <b>adla-badli</b> (swap) se hote hain. Swap mein kuch mit-ta nahi, isliye doosri matrix nahi chahiye.</p>
+<pre class="snip">  original          transpose          har row ulti
+  1  2  3           1  4  7            7  4  1
+  4  5  6    →      2  5  8     →      8  5  2
+  7  8  9           3  6  9            9  6  3</pre>
+    <p>Aakhri picture original ka 90° clockwise rotation hi hai: pehli row 1 2 3 ab aakhri column hai. Yeh ittefaaq nahi hai. Indices se dekho:</p>
+    <ul>
+      <li><b>Transpose</b> (i, j) ko (j, i) par bhejta hai.</li>
+      <li><b>Row ulti karna</b> row ko nahi chhedta, sirf column <code>c</code> ko <code>n − 1 − c</code> bana deta hai. Toh (j, i) ban gaya (j, n − 1 − i).</li>
+    </ul>
+    <p>Dono milkar (i, j) → (j, n − 1 − i). Yeh wahi formula hai jo upar rotation ke liye nikla tha.</p>
+
+    <h3>Transpose mein sirf upper triangle kyun?</h3>
+    <p>Transpose ka matlab hai <code>arr[i][j]</code> aur <code>arr[j][i]</code> ki adla-badli. Agar andar wala loop <code>j = 0</code> se chalaya, toh do cheezein hongi:</p>
+    <ul>
+      <li>(0, 1) par aaye: <code>arr[0][1]</code> aur <code>arr[1][0]</code> badal gaye. Theek.</li>
+      <li>Baad mein (1, 0) par aaye: <code>arr[1][0]</code> aur <code>arr[0][1]</code> phir badal gaye. <b>Sab wapas pehle jaisa.</b></li>
+    </ul>
+    <p>Har jodi do baar badli, toh matrix waisi ki waisi rahi. Isliye har jodi ko sirf ek baar chhoona hai. Jodi ka ek cell diagonal ke upar hota hai (<code>j &gt; i</code>) aur doosra neeche. Hum sirf upar wale cells par chalte hain: <code>j = i + 1</code> se. Diagonal wale cell (<code>i == j</code>) apne aap se badalte, unhe chhodne se kuch nahi bigadta.</p>
+
+    <div class="vz" data-viz="d07-rotate"></div>
+
+<!--code:rotate-by-90-->
+<div class="file">code/day07/rotate-by-90.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-rotate-by-90">#include &lt;iostream&gt;
+#include &lt;utility&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+void transpose(vector&lt;vector&lt;int&gt;&gt;&amp; arr) {
+    int n = (int)arr.size();
+    for (int i = 0; i &lt; n; i++) {
+        for (int j = i + 1; j &lt; n; j++) {
+            swap(arr[i][j], arr[j][i]);
+        }
+    }
+}
+
+void reverseRows(vector&lt;vector&lt;int&gt;&gt;&amp; arr) {
+    int n = (int)arr.size();
+    for (int i = 0; i &lt; n; i++) {
+        int left = 0;
+        int right = n - 1;
+        while (left &lt; right) {
+            swap(arr[i][left], arr[i][right]);
+            left++;
+            right--;
+        }
+    }
+}
+
+void display(const vector&lt;vector&lt;int&gt;&gt;&amp; arr) {
+    int n = (int)arr.size();
+    for (int i = 0; i &lt; n; i++) {
+        for (int j = 0; j &lt; n; j++) {
+            cout &lt;&lt; arr[i][j] &lt;&lt; " ";
+        }
+        cout &lt;&lt; "\n";
+    }
+}
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+    vector&lt;vector&lt;int&gt;&gt; arr(n, vector&lt;int&gt;(n));
+    for (int i = 0; i &lt; n; i++) {
+        for (int j = 0; j &lt; n; j++) {
+            cin &gt;&gt; arr[i][j];
+        }
+    }
+
+    transpose(arr);
+    reverseRows(arr);
+    display(arr);
+    return 0;
+}</code></pre>
+<!--/code-->
+
+    <h3>Zaroori lines</h3>
+    <ul>
+      <li><b>Line 9:</b> <code>j = i + 1</code>. Yahi "sirf upper triangle" hai.</li>
+      <li><b>Line 10:</b> <code>swap</code> header <code>&lt;utility&gt;</code> se aata hai. Yeh teen line wali adla-badli (temp ke saath) ek line mein kar deta hai.</li>
+      <li><b>Lines 18 se 24:</b> Day 5 ka Reverse an Array, bas <code>arr[left]</code> ki jagah <code>arr[i][left]</code>. <code>left &lt; right</code> par rukne se odd <code>n</code> mein beech wala element apni jagah rehta hai.</li>
+      <li><b>Lines 6 aur 15:</b> parameter <code>&amp;</code> ke saath hai aur <code>const</code> nahi hai, kyunki dono function matrix ko badalte hain. <code>&amp;</code> hata do toh program bina error ke chalega aur original matrix hi print karega.</li>
+      <li><b>Lines 28 se 36:</b> kal wala <code>display</code>. Har number ke baad ek space, har row ke baad nayi line.</li>
+    </ul>
+
+    <h3>Dono tareeke saath mein</h3>
+    <div class="tscroll"><table class="t">
+      <tr><th></th><th>Tareeka 1: doosri matrix</th><th>Tareeka 2: transpose + reverse</th></tr>
+      <tr><td>Time</td><td>O(n²)</td><td>O(n²)</td></tr>
+      <tr><td>Extra space</td><td>O(n²)</td><td>O(1)</td></tr>
+      <tr><td>Non-square (n × m) par</td><td>chalta hai (nayi matrix m × n ki)</td><td>nahi chalta, shape hi badal jaati hai</td></tr>
+      <tr><td>Kab</td><td>jab extra space ki rok na ho</td><td>jab "in place" kaha ho (interview mein aksar)</td></tr>
+    </table></div>
+
+    <h3>Complexity</h3>
+    <p><b>Time: O(n²).</b> Transpose mein n(n − 1)/2 swaps, reversal mein n rows × n/2 swaps. Dono n² ke hisaab se badhte hain. Matrix mein n² elements hain aur lagbhag har ek ki jagah badalni hai, toh isse kam mumkin nahi.</p>
+    <p><b>Space: O(1)</b> extra. Sirf swap ke liye ek temporary.</p>
+
+    <h3>Aam galtiyan</h3>
+    <ul>
+      <li>Transpose mein <code>j = 0</code> se chalana. Matrix badalti hi nahi (upar dekho).</li>
+      <li>Rows ki jagah columns ulte kar dena (yaani rows ka order palat dena). Tab rotation <b>anticlockwise</b> ho jaata hai.</li>
+      <li>Reversal ke loop ko <code>left &lt; right</code> par rokne ki jagah poori row par chala dena (<code>left &lt; n</code>). Tab row do baar ulti hokar seedhi ho jaati hai. Wahi "do baar swap" wali galti.</li>
+      <li>Non-square matrix par yahi code chala dena. <code>arr[j][i]</code> matrix ke bahar chala jayega.</li>
+    </ul>
+
+    <div class="callout">
+      <p><b>Baaki rotations muft mein.</b> Anticlockwise 90°: pehle har row ulti karo, phir transpose. 180°: clockwise wala do baar. In teeno ko 3 × 3 par kaagaz par ek baar kar ke dekh lo, phir kabhi ratna nahi padega.</p>
+      <p><b>STL:</b> ek row ulti karne ke liye <code>&lt;algorithm&gt;</code> mein <code>reverse(arr[i].begin(), arr[i].end());</code> bhi hai. Interview mein pehle haath se likh kar dikhao, phir batao ki yeh ready-made bhi milta hai.</p>
+    </div>
+  </div></details>
+</section>
+
+<!-- ================================================================ shell rotate -->
+<section class="problem" id="shell-rotate" data-id="d07-shell-rotate" data-title="Shell Rotate">
+  <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Shell Rotate</h2></div>
+
+  <p><code>n</code> × <code>m</code> ki ek matrix di hai. Saath mein do numbers hain: <code>s</code> aur <code>r</code>. Matrix ke <b>s-th shell</b> (1 = sabse bahar wala) ko <code>r</code> kadam <b>anticlockwise</b> ghumana hai. Baaki matrix ko haath nahi lagana. Phir poori matrix print karo.</p>
+  <p>"Ek kadam anticlockwise" ka matlab: shell ka har element chhalle par apne agle cell mein chala jaata hai. Left wall wale neeche jaate hain, bottom wall wale daayein, right wall wale upar, top wall wale baayein.</p>
+  <ul>
+    <li><code>r</code> negative ho sakta hai. Tab utne kadam clockwise ghumana hai.</li>
+    <li><code>r</code> shell ke size se bada bhi ho sakta hai.</li>
+  </ul>
+  <p><b>Constraints:</b> 1 ≤ n, m ≤ 100. 1 ≤ s ≤ min(n, m) / 2 (integer division), yaani diya hua shell hamesha ek poora chhalla hoga. −10<sup>9</sup> ≤ r ≤ 10<sup>9</sup>.</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>5 6
+11 12 13 14 15 16
+21 22 23 24 25 26
+31 32 33 34 35 36
+41 42 43 44 45 46
+51 52 53 54 55 56
+2
+3</pre></div>
+    <div><h4>Output</h4><pre>11 12 13 14 15 16
+21 25 35 45 44 26
+31 24 33 34 43 36
+41 23 22 32 42 46
+51 52 53 54 55 56</pre></div>
+  </div>
+
+  <p>Shell 2 woh chhalla hai jo 22 se shuru hota hai. Bahar wala shell (11, 12, …) aur beech ke 33, 34 apni jagah par hain. Sirf shell 2 ke das elements khiske hain. 22 ko dekho: woh (1, 1) se (3, 2) par pahuncha, yaani do kadam neeche aur ek kadam daayein. Kul 3.</p>
+
+  <div class="callout try"><p><b>Pehle khud try karo (35 minute).</b> Yeh aaj ka sabse lamba sawaal hai, par isme koi nayi trick nahi hai. Ise aise todo ki har tukda tum pehle kar chuke ho. Ek cheez pehle se tay kar lo: chhalle ko seedha 2-D mein ghumane ki koshish mat karna.</p></div>
+
+  <details><summary>Hint 1</summary><div class="body"><p>Chhalla asal mein ek seedhi line hai jise mod kar gol bana diya gaya hai. Use khol kar ek 1-D array mein utaar lo. Ab "shell ko r kadam ghumao" ban gaya "array ko r se rotate karo", jo Day 5 mein ho chuka hai. Phir array ko wapas chhalle mein bhar do.</p></div></details>
+  <details><summary>Hint 2</summary><div class="body"><p>Shell <code>s</code> ka box: <code>minr = s - 1</code>, <code>minc = s - 1</code>, <code>maxr = n - s</code>, <code>maxc = m - s</code>. Chhalle par usi order mein chalo jisme Spiral mein chale the: left, bottom, right, top. Is baar boundaries khiskani nahi hain, toh kone ka dhyan loop ki shuruaat aur end se rakhna hoga. Nikaalne aur bharne ka order bilkul ek hona chahiye.</p></div></details>
+
+  <details class="solution"><summary>Solution dekho (pehle khud try kar liya?)</summary><div class="body">
+    <h3>Soch</h3>
+    <p>Sabse seedha khayal yeh aata hai: shell ko ek kadam ghumane ka function likho aur use <code>r</code> baar chalao. Par <code>r</code> 10<sup>9</sup> tak ho sakta hai, aur ek kadam mein poora chhalla chalna padta hai. Yeh bahut dheema hai. Upar se 2-D mein ek kadam ghumana khud kaafi jhanjhat wala hai: chaar deewarein, chaar kone.</p>
+    <p>Behtar raasta: <b>mushkil sawaal ko us sawaal mein badlo jo tum pehle hal kar chuke ho.</b> Teen kaam, teen function:</p>
+    <ol>
+      <li><code>fillOnedFromShell</code>: shell ke elements ko ek 1-D array <code>oned</code> mein utaaro.</li>
+      <li><code>rotateOned</code>: <code>oned</code> ko <code>r</code> se rotate karo (Day 5, reversal wali trick).</li>
+      <li><code>fillShellFromOned</code>: <code>oned</code> ko usi order mein wapas shell mein bharo.</li>
+    </ol>
+    <p>Ab har function chhota hai aur akele test ho sakta hai. Yahi tareeka bade programs mein bhi chalta hai.</p>
+
+    <h3>Kaam 0: shell <code>s</code> ka box kahan hai?</h3>
+    <p>Shell 1 poori matrix ki kinaari hai: <code>minr = 0, minc = 0, maxr = n - 1, maxc = m - 1</code>. Har agla shell chaaron taraf se ek parat andar hai. Shell <code>s</code> tak pahunchne ke liye <code>s - 1</code> paratein chhodni hain:</p>
+<pre class="snip"><code class="language-cpp">int minr = s - 1,  minc = s - 1;
+int maxr = n - s,  maxc = m - s;      // (n - 1) - (s - 1) = n - s</code></pre>
+    <p>Sample (5 × 6, s = 2): <code>minr = 1, minc = 1, maxr = 3, maxc = 4</code>. Yeh 3 rows × 4 columns ka box hai.</p>
+
+    <h3>Kaam 1: shell se 1-D array</h3>
+    <p><b>Size.</b> Lesson wala formula: <code>2 * (rows + cols) - 4</code>. Sample mein 2 × (3 + 4) − 4 = 10.</p>
+    <p><b>Chalne ka order.</b> Wahi jo Spiral mein tha: left wall neeche, bottom wall daayein, right wall upar, top wall baayein. Par Spiral mein har deewar ke baad boundary khisak jaati thi. Yahan boundaries nahi khiska sakte, kyunki yahi chaar numbers wapas bharte waqt bhi chahiye. Isliye kone ka hisaab loop ki shuruaat aur end mein rakha hai:</p>
+    <div class="tscroll"><table class="t">
+      <tr><th>Deewar</th><th>Ruka hua</th><th>Chalne wala</th><th>Kitne cell</th><th>Sample mein</th></tr>
+      <tr><td>Left</td><td><code>j = minc</code></td><td><code>i</code>: <code>minr</code> → <code>maxr</code></td><td>rows</td><td>22 32 42</td></tr>
+      <tr><td>Bottom</td><td><code>i = maxr</code></td><td><code>j</code>: <code>minc + 1</code> → <code>maxc</code></td><td>cols − 1</td><td>43 44 45</td></tr>
+      <tr><td>Right</td><td><code>j = maxc</code></td><td><code>i</code>: <code>maxr - 1</code> → <code>minr</code></td><td>rows − 1</td><td>35 25</td></tr>
+      <tr><td>Top</td><td><code>i = minr</code></td><td><code>j</code>: <code>maxc - 1</code> → <code>minc + 1</code></td><td>cols − 2</td><td>24 23</td></tr>
+    </table></div>
+    <p>Left wall dono kone leti hai. Bottom wall <code>minc + 1</code> se shuru hoti hai, kyunki neeche-baayan kona left wall le chuki. Right wall <code>maxr - 1</code> se shuru hoti hai, kyunki neeche-daayan kona bottom wall le chuki. Top wall ke dono kone ja chuke hain, toh woh <code>maxc - 1</code> se <code>minc + 1</code> tak hi chalti hai. Ginti jod kar dekho: rows + (cols − 1) + (rows − 1) + (cols − 2) = 2 × (rows + cols) − 4. Formula se mel kha gaya, matlab koi cell chhoota nahi aur koi do baar nahi aaya.</p>
+<pre class="snip">  matrix ka shell 2                 oned (chalne ke order mein)
+  .   .   .   .   .   .
+  .  22  23  24  25   .             index:  0   1   2   3   4   5   6   7   8   9
+  .  32   .   .  35   .             value: 22  32  42  43  44  45  35  25  24  23
+  .  42  43  44  45   .                    └ left ──┘ └ bottom ─┘ └right┘ └ top ┘
+  .   .   .   .   .   .</pre>
+    <p><b>Yeh order kyun?</b> Left wall par neeche, bottom par daayein, right par upar, top par baayein: yeh chhalle par anticlockwise chalna hi hai. Iska matlab <code>oned</code> mein ek index aage jaana = chhalle par ek kadam anticlockwise jaana. Isi wajah se agla kaam itna aasaan ho jaata hai.</p>
+
+    <h3>Kaam 2: 1-D array ko ghumana</h3>
+    <p>Shell ko <code>r</code> kadam anticlockwise ghumana = <code>oned</code> ke har element ko <code>r</code> index aage bhejna. Jo end se bahar nikle, woh ghoom kar shuru mein aaye: index <code>i</code> wala element index <code>(i + r) % len</code> par jaata hai. Yeh Day 5 ka Rotate an Array hi hai.</p>
+    <p><b>Pehle <code>r</code> ko theek karo:</b></p>
+    <ul>
+      <li><code>r = r % len</code>. <code>len</code> kadam ghumane par chhalla wapas wahin aa jaata hai, toh poore chakkar bekaar hain. Sample mein r = 13 aur r = 3 ka jawaab ek hi hai.</li>
+      <li>Agar <code>r</code> ab bhi negative hai toh <code>r = r + len</code>. Chhalla gol hai, isliye 3 kadam peeche jaana aur <code>len - 3</code> kadam aage jaana ek hi jagah pahunchata hai. C++ mein <code>-3 % 10</code> ka jawaab <code>-3</code> aata hai (7 nahi), isliye yeh line zaroori hai.</li>
+    </ul>
+    <p>Ab <code>0 &lt;= r &lt; len</code> hai. <b>Teen reversal:</b> pehle <code>len - r</code> elements ulte karo, phir aakhri <code>r</code> elements ulte karo, phir poora array ulta karo. Sample (len = 10, r = 3):</p>
+<pre class="snip">  shuru mein          22 32 42 43 44 45 35 | 25 24 23
+  pehla hissa ulta    35 45 44 43 42 32 22 | 25 24 23
+  doosra hissa ulta   35 45 44 43 42 32 22 | 23 24 25
+  poora ulta          25 24 23 22 32 42 43 44 45 35</pre>
+    <p>Aakhri teen elements (25 24 23) shuru mein aa gaye aur baaki saat teen teen jagah aage khisak gaye. Order kisi ka nahi bigda. Yeh kaam kyun karta hai: poora ulta karne se dono hisse apni jagah badal lete hain, par andar se ulte ho jaate hain. Unhe pehle hi ek baar ulta kar diya tha, toh do baar ulta hokar woh seedhe ho gaye.</p>
+
+    <h3>Kaam 3: 1-D array se wapas shell</h3>
+    <p>Wahi chaar loops, wahi order, wahi shuruaat aur end. Bas assignment ki disha palat do: <code>oned[idx] = arr[i][j]</code> ki jagah <code>arr[i][j] = oned[idx]</code>. Ab <code>oned[0]</code> mein 25 hai, toh shell ke pehle cell (1, 1) mein 25 jayega, (2, 1) mein 24, aur aise hi aage.</p>
+
+    <div class="callout ok">
+      <p><b>Positive <code>r</code> elements ko kis taraf le jaata hai?</b> Chalne ke order mein aage: left wall par neeche, bottom wall par daayein, right wall par upar, top wall par baayein. Yahi anticlockwise hai. Program chala kar dekha gaya:</p>
+      <ul>
+        <li><code>s = 2, r = 3</code>: 22 jo (1, 1) par tha, (3, 2) par pahuncha. Left wall par do kadam neeche, phir bottom wall par ek kadam daayein.</li>
+        <li><code>s = 2, r = -3</code>: wahi 22 (1, 4) par pahunchta hai. Top wall par teen kadam daayein, yaani clockwise.</li>
+        <li><code>s = 2, r = 13</code>: output bilkul r = 3 jaisa. 13 % 10 = 3.</li>
+      </ul>
+    </div>
+
+    <p>Animation mein teeno kaam ek ke baad ek dekho. <code>r</code> ko <code>-3</code>, <code>13</code> aur <code>0</code> karke, aur <code>s</code> ko <code>1</code> karke bhi chalao.</p>
+
+    <div class="vz" data-viz="d07-shell-rotate"></div>
+
+<!--code:shell-rotate-->
+<div class="file">code/day07/shell-rotate.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-shell-rotate">#include &lt;iostream&gt;
+#include &lt;utility&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+vector&lt;int&gt; fillOnedFromShell(const vector&lt;vector&lt;int&gt;&gt;&amp; arr, int s) {
+    int n = (int)arr.size();
+    int m = (int)arr[0].size();
+    int minr = s - 1, minc = s - 1;
+    int maxr = n - s, maxc = m - s;
+    int rows = maxr - minr + 1;
+    int cols = maxc - minc + 1;
+    vector&lt;int&gt; oned(2 * (rows + cols) - 4);
+    int idx = 0;
+
+    // left wall: top to bottom (both corners)
+    for (int i = minr, j = minc; i &lt;= maxr; i++) {
+        oned[idx] = arr[i][j];
+        idx++;
+    }
+    // bottom wall: left to right (its left corner is already taken)
+    for (int i = maxr, j = minc + 1; j &lt;= maxc; j++) {
+        oned[idx] = arr[i][j];
+        idx++;
+    }
+    // right wall: bottom to top (its bottom corner is already taken)
+    for (int i = maxr - 1, j = maxc; i &gt;= minr; i--) {
+        oned[idx] = arr[i][j];
+        idx++;
+    }
+    // top wall: right to left (both its corners are already taken)
+    for (int i = minr, j = maxc - 1; j &gt;= minc + 1; j--) {
+        oned[idx] = arr[i][j];
+        idx++;
+    }
+    return oned;
+}
+
+void reverseRange(vector&lt;int&gt;&amp; oned, int lo, int hi) {
+    while (lo &lt; hi) {
+        swap(oned[lo], oned[hi]);
+        lo++;
+        hi--;
+    }
+}
+
+void rotateOned(vector&lt;int&gt;&amp; oned, int r) {
+    int len = (int)oned.size();
+    r = r % len;
+    if (r &lt; 0) {
+        r = r + len;
+    }
+    reverseRange(oned, 0, len - r - 1);
+    reverseRange(oned, len - r, len - 1);
+    reverseRange(oned, 0, len - 1);
+}
+
+void fillShellFromOned(vector&lt;vector&lt;int&gt;&gt;&amp; arr, int s, const vector&lt;int&gt;&amp; oned) {
+    int n = (int)arr.size();
+    int m = (int)arr[0].size();
+    int minr = s - 1, minc = s - 1;
+    int maxr = n - s, maxc = m - s;
+    int idx = 0;
+
+    for (int i = minr, j = minc; i &lt;= maxr; i++) {
+        arr[i][j] = oned[idx];
+        idx++;
+    }
+    for (int i = maxr, j = minc + 1; j &lt;= maxc; j++) {
+        arr[i][j] = oned[idx];
+        idx++;
+    }
+    for (int i = maxr - 1, j = maxc; i &gt;= minr; i--) {
+        arr[i][j] = oned[idx];
+        idx++;
+    }
+    for (int i = minr, j = maxc - 1; j &gt;= minc + 1; j--) {
+        arr[i][j] = oned[idx];
+        idx++;
+    }
+}
+
+void rotateShell(vector&lt;vector&lt;int&gt;&gt;&amp; arr, int s, int r) {
+    vector&lt;int&gt; oned = fillOnedFromShell(arr, s);
+    rotateOned(oned, r);
+    fillShellFromOned(arr, s, oned);
+}
+
+void display(const vector&lt;vector&lt;int&gt;&gt;&amp; arr) {
+    int n = (int)arr.size();
+    int m = (int)arr[0].size();
+    for (int i = 0; i &lt; n; i++) {
+        for (int j = 0; j &lt; m; j++) {
+            cout &lt;&lt; arr[i][j] &lt;&lt; " ";
+        }
+        cout &lt;&lt; "\n";
+    }
+}
+
+int main() {
+    int n, m;
+    cin &gt;&gt; n &gt;&gt; m;
+    vector&lt;vector&lt;int&gt;&gt; arr(n, vector&lt;int&gt;(m));
+    for (int i = 0; i &lt; n; i++) {
+        for (int j = 0; j &lt; m; j++) {
+            cin &gt;&gt; arr[i][j];
+        }
+    }
+    int s, r;
+    cin &gt;&gt; s &gt;&gt; r;
+
+    rotateShell(arr, s, r);
+    display(arr);
+    return 0;
+}</code></pre>
+<!--/code-->
+
+    <h3>Zaroori lines</h3>
+    <ul>
+      <li><b>Lines 9 aur 10:</b> <code>s</code> se box. <code>maxc</code> mein <code>m</code> aata hai, <code>n</code> nahi. Square matrix par yeh galti chhup jaati hai, isliye non-square par test karo.</li>
+      <li><b>Line 13:</b> <code>vector&lt;int&gt; oned(size)</code> utne size ka array banata hai aur sab 0 se bhar deta hai.</li>
+      <li><b>Lines 17, 22, 27, 32:</b> chaaron loops ki shuruaat aur end condition. Kone ka poora hisaab yahin hai. Inhe table se mila kar dekho.</li>
+      <li><b>Line 36:</b> <code>vector</code> ko function se seedha <code>return</code> kar sakte hain. C++ ise copy nahi karta, bahar wale variable mein khiska deta hai (move).</li>
+      <li><b>Lines 49 se 52:</b> <code>r</code> ko 0 se <code>len - 1</code> ke beech laana. Yeh na ho toh line 53 mein <code>len - r - 1</code> negative ya <code>len</code> se bada ho sakta hai aur array ke bahar likha jayega.</li>
+      <li><b>Lines 39 se 45 aur 53 se 55:</b> <code>reverseRange</code> Day 5 se jyon ka tyon aaya hai. Us par teen reversal.</li>
+      <li><b>Lines 65 se 80:</b> lines 17 se 35 ki hu-ba-hu nakal, sirf assignment ulta. Yahan ek bhi <code>+ 1</code> alag hua toh elements galat cell mein jayenge.</li>
+      <li><b>Line 58:</b> <code>arr</code> bina <code>const</code> ke reference hai (isme likhna hai), <code>oned</code> <code>const</code> reference hai (sirf padhna hai).</li>
+      <li><b>Lines 84 se 86:</b> poora sawaal teen line mein. Achhe se toda gaya code aisa hi dikhta hai.</li>
+    </ul>
+
+    <h3>Complexity</h3>
+    <p><b>Time:</b> ghumane ka kaam O(len) hai, jahan <code>len</code> shell ka size hai aur zyada se zyada 2 × (n + m) ho sakta hai. Nikaalna, teen reversal aur bharna, sab <code>len</code> ke hisaab se. <code>r</code> kitna bhi bada ho, fark nahi padta, kyunki <code>% len</code> use chhota kar deta hai. Poore program ka time O(n × m) hai, kyunki matrix padhni aur print karni bhi hai.</p>
+    <p><b>Space: O(len)</b> extra, <code>oned</code> ke liye.</p>
+    <p>Tulna: "ek kadam ghumao, r baar" wala tareeka O(r × len) leta. r = 10<sup>9</sup> par woh kabhi khatam nahi hota.</p>
+
+    <h3>Aam galtiyan aur kinaare ke cases</h3>
+    <ul>
+      <li><b>Kone do baar lena.</b> Chaaron loops <code>min</code> se <code>max</code> tak chala diye toh <code>idx</code> array ke bahar chala jayega. C++ isme koi error nahi deta, program bas kisi aur ki memory bigaad deta hai.</li>
+      <li><b>Nikaalne aur bharne ka order alag.</b> Nikaalte waqt left wall se shuru kiya aur bharte waqt top wall se, toh shell bina kahe khisak jayega.</li>
+      <li><b><code>r % len</code> bhoolna</b> ya negative <code>r</code> ko theek na karna.</li>
+      <li><b><code>r = 0</code> ya <code>len</code> ka multiple:</b> code alag se kuch nahi karta. Pehla aur teesra reversal poore array par chalte hain aur ek doosre ko kaat dete hain. Jawaab sahi.</li>
+      <li><b>Shell mein sirf 2 columns:</b> top wall ka loop ek baar bhi nahi chalta (cols − 2 = 0). Yeh sahi hai, dono cell kone the.</li>
+      <li><b><code>arr</code> ko bina <code>&amp;</code> ke lena.</b> Tab <code>rotateShell</code> ek copy ko ghumata hai aur <code>main</code> wali matrix waisi hi print hoti hai.</li>
+      <li><b>Beech ka akela row ya column.</b> 3 × 5 ka "shell 2" sirf teen cell ki ek line hai, chhalla nahi. Us par size ka formula 2 × (1 + 3) − 4 = 4 deta hai jo galat hai. Is sawaal ki constraint (s ≤ min(n, m) / 2) aise shell ko aane hi nahi deti. Ise bhi sambhaalna practice set ka paanchva sawaal hai.</li>
+    </ul>
+
+    <div class="callout">
+      <p><b>STL:</b> <code>&lt;algorithm&gt;</code> mein <code>rotate</code> pehle se hai. <code>rotate(oned.begin(), oned.end() - r, oned.end());</code> wahi kaam karta hai jo hamare teen reversal karte hain (<code>r</code> ko pehle 0 se <code>len - 1</code> ke beech laana tab bhi zaroori hai). Is course mein hum pehle haath se likhte hain, taaki pata rahe ki andar kya ho raha hai.</p>
+    </div>
+  </div></details>
+</section>
+
+<!-- ================================================================ diagonal -->
+<section class="problem" id="diagonal-traversal" data-id="d07-diagonal-traversal" data-title="Diagonal Traversal">
+  <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Diagonal Traversal</h2></div>
+
+  <p><code>n</code> × <code>n</code> ki ek square matrix di hai. Uske <b>upper triangle</b> ko diagonal dar diagonal print karo. Pehle main diagonal (upar-baayein se neeche-daayein). Phir uske theek daayein wala diagonal. Phir uske baad wala. Aise hi upar-daayein kone tak. Har diagonal upar se neeche padhna hai. Har number nayi line mein.</p>
+  <p><b>Constraints:</b> 1 ≤ n ≤ 100.</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>4
+11 12 13 14
+21 22 23 24
+31 32 33 34
+41 42 43 44</pre></div>
+    <div><h4>Output</h4><pre>11
+22
+33
+44
+12
+23
+34
+13
+24
+14</pre></div>
+  </div>
+
+  <div class="callout try"><p><b>Pehle khud try karo (15 minute).</b> Output ke har number ke saamne uska (i, j) likho. Ek diagonal ke andar <code>i</code> aur <code>j</code> mein kya rishta dikhta hai? Aur ek diagonal se agle par jaate hue kya badalta hai?</p></div>
+
+  <details><summary>Hint 1</summary><div class="body"><p>Pehla diagonal: (0,0) (1,1) (2,2) (3,3). Doosra: (0,1) (1,2) (2,3). Teesra: (0,2) (1,3). Har diagonal row 0 se shuru hota hai. Aur har diagonal ke andar <code>j - i</code> ek hi number hai: 0, phir 1, phir 2.</p></div></details>
+  <details><summary>Hint 2</summary><div class="body"><p>Bahar ka loop us number (gap) ko 0 se n − 1 tak le jaye. Andar ka loop <code>i = 0, j = gap</code> se shuru ho aur <code>i</code>, <code>j</code> dono ko saath saath badhaye. Rukna kab hai? Jab <code>j</code> matrix se bahar nikal jaye.</p></div></details>
+
+  <details class="solution"><summary>Solution dekho (pehle khud try kar liya?)</summary><div class="body">
+    <h3>Soch: gap wala loop</h3>
+    <p>Lesson ka auzaar 3 yahan seedha lagta hai. Ek diagonal ke saare cells mein <code>j - i</code> barabar hota hai. Is fark ko <b>gap</b> kaho. Toh sawaal yeh ban gaya: gap 0 wale saare cell print karo, phir gap 1 wale, phir gap 2 wale.</p>
+    <div class="tscroll"><table class="t">
+      <tr><th>gap <code>g</code></th><th>Shuruaat</th><th>Cells</th><th>Kitne</th></tr>
+      <tr><td>0</td><td>(0, 0)</td><td>(0,0) (1,1) (2,2) (3,3)</td><td>4</td></tr>
+      <tr><td>1</td><td>(0, 1)</td><td>(0,1) (1,2) (2,3)</td><td>3</td></tr>
+      <tr><td>2</td><td>(0, 2)</td><td>(0,2) (1,3)</td><td>2</td></tr>
+      <tr><td>3</td><td>(0, 3)</td><td>(0,3)</td><td>1</td></tr>
+    </table></div>
+    <p>Teen baatein table se nikalti hain:</p>
+    <ul>
+      <li>Har diagonal <b>row 0</b> se shuru hota hai, column <code>g</code> par. Toh andar wale loop ki shuruaat <code>i = 0, j = g</code>.</li>
+      <li>Diagonal par ek kadam = <code>i++</code> aur <code>j++</code> saath saath.</li>
+      <li>Diagonal <b>daayi deewar</b> par khatam hota hai. Upper triangle mein <code>j</code> hamesha <code>i</code> se bada ya barabar hai, toh pehle <code>j</code> hi <code>n</code> tak pahunchta hai. Isliye sirf <code>j &lt; n</code> check karna kaafi hai.</li>
+    </ul>
+
+    <div class="vz" data-viz="d07-diagonal"></div>
+
+<!--code:diagonal-traversal-->
+<div class="file">code/day07/diagonal-traversal.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-diagonal-traversal">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+void diagonalTraversal(const vector&lt;vector&lt;int&gt;&gt;&amp; arr) {
+    int n = (int)arr.size();
+    for (int g = 0; g &lt; n; g++) {
+        for (int i = 0, j = g; j &lt; n; i++, j++) {
+            cout &lt;&lt; arr[i][j] &lt;&lt; "\n";
+        }
+    }
+}
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+    vector&lt;vector&lt;int&gt;&gt; arr(n, vector&lt;int&gt;(n));
+    for (int i = 0; i &lt; n; i++) {
+        for (int j = 0; j &lt; n; j++) {
+            cin &gt;&gt; arr[i][j];
+        }
+    }
+
+    diagonalTraversal(arr);
+    return 0;
+}</code></pre>
+<!--/code-->
+
+    <h3>Zaroori lines</h3>
+    <ul>
+      <li><b>Line 7:</b> bahar wala loop cell nahi chunta, <b>diagonal</b> chunta hai. Day 1 ka sawaal yaad karo: "bahar wala kya chun raha hai, andar wala uske saath kya kar raha hai?"</li>
+      <li><b>Line 8:</b> ek <code>for</code> mein do variable. Shuruaat mein comma se dono bane, update mein comma se dono badhe. Condition ek hi hai.</li>
+    </ul>
+
+    <h3>Complexity</h3>
+    <p><b>Time: O(n²).</b> Diagonals mein n, n − 1, …, 1 cells hain. Jod n(n + 1)/2, yaani lagbhag aadhi matrix. O notation mein aadha bhi n² hi hai.</p>
+    <p><b>Space: O(1)</b> extra.</p>
+
+    <h3>Aam galtiyan</h3>
+    <ul>
+      <li>Andar wale loop mein sirf <code>j++</code> likhna. Tab tum diagonal par nahi, row 0 par chal rahe ho.</li>
+      <li>Condition mein <code>i &lt; n</code> rakhna aur <code>j</code> ko bhool jaana. gap 1 par <code>j</code> = 4 ho jayega jab <code>i</code> = 3 hai, aur <code>arr[3][4]</code> matrix ke bahar hai.</li>
+      <li>Gap ko 1 se shuru karna. Main diagonal (gap 0) chhoot jayega.</li>
+    </ul>
+
+    <div class="callout">
+      <p><b>Is pattern ka naam yaad rakho: "gap strategy".</b> Yeh loop Dynamic Programming mein wapas aata hai (Level 2 ke DP sawaalon mein, jaise Longest Palindromic Subsequence). Wahan table ka cell (i, j) kisi string ya array ke <code>i</code> se <code>j</code> tak wale tukde ka jawaab rakhta hai. Gap us tukde ki lambai batata hai: gap 0 matlab ek akshar, gap 1 matlab do. Chhote tukdon ke jawaab pehle chahiye hote hain, isliye table isi order mein bhari jaati hai: pehle main diagonal, phir uske upar wala, phir uske upar wala. Code ka dhaancha hu-ba-hu yahi rahega.</p>
+    </div>
+  </div></details>
+</section>
+
+<!-- ================================================================ saddle point -->
+<section class="problem" id="saddle-point" data-id="d07-saddle-point" data-title="Saddle Point">
+  <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Saddle Point</h2></div>
+
+  <p><code>n</code> × <code>n</code> ki ek matrix di hai jiske saare numbers alag alag hain. <b>Saddle point</b> woh element hai jo apni <b>row mein sabse chhota</b> ho aur apne <b>column mein sabse bada</b>. Agar aisa element hai toh use print karo. Nahi hai toh <code>Invalid input</code> print karo.</p>
+  <p><b>Constraints:</b> 1 ≤ n ≤ 100. Saare elements alag.</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>4
+21 15 34 40
+36 17 25 42
+28 19 31 33
+44 12 38 29</pre></div>
+    <div><h4>Output</h4><pre>19</pre></div>
+  </div>
+
+  <p>19 apni row (28 19 31 33) mein sabse chhota hai. Aur apne column (15 17 19 12) mein sabse bada hai.</p>
+
+  <div class="callout try"><p><b>Pehle khud try karo (15 minute).</b> Har cell ke liye poori row aur poora column check karna ek tareeka hai. Usse pehle socho: ek row mein kitne cell saddle point ho sakte hain?</p></div>
+
+  <details><summary>Hint 1</summary><div class="body"><p>Saddle point ko apni row ka sabse chhota hona hi hai. Har row mein sabse chhota element ek hi hota hai (sab alag hain). Toh har row mein sirf <b>ek</b> candidate hai. Baaki cells ko dekhne ki zaroorat hi nahi.</p></div></details>
+  <details><summary>Hint 2</summary><div class="body"><p>Har row ke liye: pehle us row ke sabse chhote element ka <b>column</b> dhoondho. Phir us column mein upar se neeche chal kar dekho ki koi isse bada toh nahi. Koi bada mila toh yeh row gayi, agli dekho. Yahan Day 1 ka flag + break pattern lagega.</p></div></details>
+
+  <details class="solution"><summary>Solution dekho (pehle khud try kar liya?)</summary><div class="body">
+    <h3>Tareeka 1: har cell ko jaancho (dheema)</h3>
+    <p>n² cells hain. Har cell ke liye uski poori row (n) aur poora column (n) dekho. Kul n² × 2n, yaani O(n³). n = 100 par 20 lakh comparisons. Chal jayega, par isse behtar aasaani se mil sakta hai.</p>
+
+    <h3>Tareeka 2: row ka sabse chhota, phir column mein check</h3>
+    <p>Saddle point ki do sharten hain. Pehli shart (row mein sabse chhota) har row mein sirf ek cell poori karta hai. Toh candidates n² nahi, sirf <b>n</b> hain. Har row ke liye do chhote kaam:</p>
+    <ol>
+      <li>Row mein chal kar sabse chhote element ka column nikaalo. Use <code>svj</code> kaho (smallest value ka j). Hum value nahi, <b>index</b> yaad rakhte hain, kyunki agle kaam mein column chahiye.</li>
+      <li>Column <code>svj</code> mein upar se neeche chalo. Koi element candidate se bada mila toh candidate fail.</li>
+    </ol>
+    <p>Sample par:</p>
+    <div class="tscroll"><table class="t">
+      <tr><th>Row</th><th>Sabse chhota</th><th>Column <code>svj</code></th><th>Us column mein bada?</th><th>Nateeja</th></tr>
+      <tr><td>0</td><td>15</td><td>1</td><td>haan, 17</td><td>fail</td></tr>
+      <tr><td>1</td><td>17</td><td>1</td><td>haan, 19</td><td>fail</td></tr>
+      <tr><td>2</td><td>19</td><td>1</td><td>nahi (15, 17, 12 sab chhote)</td><td>saddle point</td></tr>
+    </table></div>
+    <p>Row 3 tak jaane ki zaroorat hi nahi padi.</p>
+
+    <h3>Saddle point ek se zyada kyun nahi ho sakte?</h3>
+    <p>Maan lo do hain: <code>a</code> cell (i1, j1) par aur <code>b</code> cell (i2, j2) par. Dono ek hi row mein nahi ho sakte, kyunki ek row ka sabse chhota ek hi hota hai. Toh rows alag hain. Ab us cell ko dekho jo <code>a</code> ki row aur <code>b</code> ke column mein hai, yaani (i1, j2). Maan lo usme <code>c</code> hai.</p>
+    <ul>
+      <li><code>a</code> apni row ka sabse chhota hai, aur <code>c</code> usi row mein hai. Toh <code>a ≤ c</code>.</li>
+      <li><code>b</code> apne column ka sabse bada hai, aur <code>c</code> usi column mein hai. Toh <code>c ≤ b</code>.</li>
+    </ul>
+    <p>Yaani <code>a ≤ b</code>. Yahi baat <code>a</code> aur <code>b</code> ki jagah badal kar kaho toh <code>b ≤ a</code> milta hai. Dono saath mein tabhi sach hain jab <code>a = b</code>. Par saare numbers alag hain, toh <code>a</code> aur <code>b</code> ek hi cell hain. Isiliye pehla saddle point milte hi <code>return</code> kar sakte hain.</p>
+
+    <div class="vz" data-viz="d07-saddle"></div>
+
+<!--code:saddle-point-->
+<div class="file">code/day07/saddle-point.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-saddle-point">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+void saddlePoint(const vector&lt;vector&lt;int&gt;&gt;&amp; arr) {
+    int n = (int)arr.size();
+    for (int i = 0; i &lt; n; i++) {
+        int svj = 0;    // column of the smallest value in row i
+        for (int j = 1; j &lt; n; j++) {
+            if (arr[i][j] &lt; arr[i][svj]) {
+                svj = j;
+            }
+        }
+
+        bool isSaddle = true;
+        for (int k = 0; k &lt; n; k++) {
+            if (arr[k][svj] &gt; arr[i][svj]) {
+                isSaddle = false;
+                break;
+            }
+        }
+
+        if (isSaddle) {
+            cout &lt;&lt; arr[i][svj] &lt;&lt; "\n";
+            return;
+        }
+    }
+    cout &lt;&lt; "Invalid input" &lt;&lt; "\n";
+}
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+    vector&lt;vector&lt;int&gt;&gt; arr(n, vector&lt;int&gt;(n));
+    for (int i = 0; i &lt; n; i++) {
+        for (int j = 0; j &lt; n; j++) {
+            cin &gt;&gt; arr[i][j];
+        }
+    }
+
+    saddlePoint(arr);
+    return 0;
+}</code></pre>
+<!--/code-->
+
+    <h3>Zaroori lines</h3>
+    <ul>
+      <li><b>Lines 8 se 13:</b> array ka minimum dhoondhna, par index ke saath. Pehle element ko sabse chhota maan lo (<code>svj = 0</code>), phir <code>j = 1</code> se compare karo.</li>
+      <li><b>Lines 15 se 21:</b> Day 1 ka flag + break. "Maan lo saddle hai, galat saabit karne ki koshish karo."</li>
+      <li><b>Line 17:</b> row index <code>k</code> chal raha hai aur column <code>svj</code> ruka hai. Yeh column mein chalna hai. <code>k == i</code> par element khud se compare hota hai, jo "bada" nahi hai, toh alag se chhodne ki zaroorat nahi.</li>
+      <li><b>Line 25:</b> <code>return</code> function ko turant khatam kar deta hai. Isi wajah se line 28 tabhi chalti hai jab kisi row mein saddle point nahi mila.</li>
+    </ul>
+
+    <h3>Complexity</h3>
+    <p><b>Time: O(n²).</b> n rows. Har row mein minimum dhoondhna n kadam, column check karna n kadam. Kul n × 2n. Matrix padhne mein hi n² lagta hai, toh isse behtar mumkin nahi.</p>
+    <p><b>Space: O(1)</b> extra.</p>
+
+    <h3>Aam galtiyan</h3>
+    <ul>
+      <li>Column check mein <code>arr[i][k]</code> likh dena. Yeh row mein chalna hai, column mein nahi. Column ke liye pehla index badalta hai: <code>arr[k][svj]</code>.</li>
+      <li>Sharten ulti yaad rakhna (row mein bada, column mein chhota). Sawaal dobara padho.</li>
+      <li>Value ki jagah <code>svj</code> ya <code>i</code> print kar dena. Sawaal element maangta hai.</li>
+      <li><code>Invalid input</code> ko loop ke andar <code>else</code> mein print karna. Tab har fail hui row par yeh chhap jayega.</li>
+      <li>Output ki spelling: <code>Invalid input</code>, capital I, chhota i.</li>
+    </ul>
+  </div></details>
+</section>
+
+<!-- ================================================================ search sorted 2d -->
+<section class="problem" id="search-sorted-2d" data-id="d07-search-sorted-2d" data-title="Search in a Sorted 2-D Array">
+  <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Search in a Sorted 2-D Array</h2></div>
+
+  <p><code>n</code> × <code>n</code> ki ek matrix di hai. Uski <b>har row baayein se daayein sorted</b> hai aur <b>har column upar se neeche sorted</b> hai. Ek number <code>x</code> diya hai. Agar <code>x</code> matrix mein hai toh uski row aur column alag alag line mein print karo. Nahi hai toh <code>Not Found</code> print karo.</p>
+  <p><b>Constraints:</b> 1 ≤ n ≤ 100.</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>4
+10 20 30 40
+15 25 35 45
+27 29 37 48
+32 33 39 50
+29</pre></div>
+    <div><h4>Output</h4><pre>2
+1</pre></div>
+  </div>
+
+  <p>Dhyan do: poori matrix ek lambi sorted list <b>nahi</b> hai. Row 0 ka 40 row 1 ke 15 se bada hai. Sirf har row apne andar aur har column apne andar sorted hai.</p>
+
+  <div class="callout try"><p><b>Pehle khud try karo (20 minute).</b> Kal ka binary search har row par laga sakte ho. Par ek aur tareeka hai jo usse bhi tez hai aur code mein chhota. Ishaara: chaaron konon par khade hokar socho ki wahan se ek comparison kitna kuch bata deta hai.</p></div>
+
+  <details><summary>Hint 1</summary><div class="body"><p>Upar-daayein kone par khade ho jao. Us cell ke baayein wale sab usse chhote hain (row sorted hai) aur neeche wale sab usse bade (column sorted hai). Ab <code>x</code> se compare karo. Agar cell <code>x</code> se bada hai, toh uske neeche wala poora column kaisa hoga?</p></div></details>
+  <details><summary>Hint 2</summary><div class="body"><p>Cell <code>x</code> se bada: poora column bekaar, <code>j--</code>. Cell <code>x</code> se chhota: poori row bekaar, <code>i++</code>. Barabar: mil gaya. Jab <code>i</code> ya <code>j</code> matrix se bahar nikal jaye, tab <code>x</code> hai hi nahi.</p></div></details>
+
+  <details class="solution"><summary>Solution dekho (pehle khud try kar liya?)</summary><div class="body">
+    <h3>Tareeka 1: har cell dekho</h3>
+    <p>Do loops, har cell ko <code>x</code> se milao. O(n²). Sahi hai, par isme "sorted" wali jaankari ka koi use nahi hua. Jab sawaal mein sorted likha ho aur tumne use use nahi kiya, toh samajh lo ki behtar tareeka bacha hai.</p>
+
+    <h3>Tareeka 2: har row mein binary search</h3>
+    <p>Har row sorted hai, toh har row par kal wala binary search chalao. n rows × log n. O(n log n). Yeh kaafi behtar hai. Par isme sirf rows ka sorted hona use hua. Columns wali jaankari ab bhi bekaar padi hai.</p>
+
+    <h3>Tareeka 3: upar-daayein kone se seedhi (staircase search)</h3>
+    <p>Upar-daayein kona ek khaas jagah hai. Wahan ka element apni <b>row ka sabse bada</b> hai aur apne <b>column ka sabse chhota</b>. Isliye <code>x</code> se ek hi comparison ek poori line ka faisla kar deta hai:</p>
+    <div class="tscroll"><table class="t">
+      <tr><th>Agar <code>arr[i][j]</code> …</th><th>Toh</th><th>Kyun</th><th>Kya karo</th></tr>
+      <tr><td><code>== x</code></td><td>mil gaya</td><td></td><td>print, <code>return</code></td></tr>
+      <tr><td><code>&gt; x</code></td><td>column <code>j</code> ka bacha hissa bekaar</td><td>is cell ke neeche wale sab isse bhi bade hain, toh <code>x</code> se bhi bade</td><td><code>j--</code></td></tr>
+      <tr><td><code>&lt; x</code></td><td>row <code>i</code> ka bacha hissa bekaar</td><td>is cell ke baayein wale sab isse bhi chhote hain, toh <code>x</code> se bhi chhote</td><td><code>i++</code></td></tr>
+    </table></div>
+    <p>Ek line hatne ke baad jo matrix bachi, usme hum phir se upar-daayein kone par hi khade hain. Toh wahi sawaal, chhoti matrix par. Raasta seedhi jaisa dikhta hai: kabhi baayein, kabhi neeche, kabhi wapas nahi.</p>
+    <p>Sample (x = 29): 40 bada → baayein. 30 bada → baayein. 20 chhota → neeche. 25 chhota → neeche. 29 mil gaya, (2, 1) par. Sirf paanch cell dekhe, solah mein se.</p>
+
+    <h3>Upar-baayein kone se kyun nahi?</h3>
+    <p>Upar-baayein wala element apni row ka bhi sabse chhota hai aur apne column ka bhi. Agar woh <code>x</code> se chhota nikla, toh <code>x</code> daayein bhi ho sakta hai aur neeche bhi. Dono taraf numbers badhte hain. Koi line discard nahi hoti, aur pata nahi chalta kidhar jaana hai. Neeche-daayein kone mein yahi dikkat ulti hai: dono taraf numbers ghat-te hain.</p>
+    <p>Kaam wahi kona karta hai jahan ek taraf numbers <b>badhte</b> hon aur doosri taraf <b>ghat-te</b> hon. Aise do kone hain: upar-daayein (jo humne liya) aur neeche-baayein. Neeche-baayein se bhi bilkul yahi algorithm chalta hai, bas <code>i--</code> aur <code>j++</code> ke saath.</p>
+
+    <div class="vz" data-viz="d07-search"></div>
+
+<!--code:search-sorted-2d-->
+<div class="file">code/day07/search-sorted-2d.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-search-sorted-2d">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+void searchSorted(const vector&lt;vector&lt;int&gt;&gt;&amp; arr, int x) {
+    int n = (int)arr.size();
+    int i = 0;
+    int j = n - 1;
+
+    while (i &lt; n &amp;&amp; j &gt;= 0) {
+        if (arr[i][j] == x) {
+            cout &lt;&lt; i &lt;&lt; "\n";
+            cout &lt;&lt; j &lt;&lt; "\n";
+            return;
+        } else if (arr[i][j] &gt; x) {
+            j--;
+        } else {
+            i++;
+        }
+    }
+    cout &lt;&lt; "Not Found" &lt;&lt; "\n";
+}
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+    vector&lt;vector&lt;int&gt;&gt; arr(n, vector&lt;int&gt;(n));
+    for (int i = 0; i &lt; n; i++) {
+        for (int j = 0; j &lt; n; j++) {
+            cin &gt;&gt; arr[i][j];
+        }
+    }
+    int x;
+    cin &gt;&gt; x;
+
+    searchSorted(arr, x);
+    return 0;
+}</code></pre>
+<!--/code-->
+
+    <h3>Zaroori lines</h3>
+    <ul>
+      <li><b>Lines 7 aur 8:</b> shuruaat upar-daayein kone se: row 0, column n − 1.</li>
+      <li><b>Line 10:</b> loop tab tak, jab tak hum matrix ke andar hain. <code>i</code> sirf badhta hai aur <code>j</code> sirf ghat-ta hai, isliye bas yahi do haddein check karni hain.</li>
+      <li><b>Lines 15 se 19:</b> har chakkar mein ya toh ek column gaya ya ek row. Kabhi dono nahi, kabhi kuch nahi.</li>
+      <li><b>Line 21:</b> loop se bahar aane ka matlab hai ki saari rows ya saare columns discard ho gaye.</li>
+    </ul>
+
+    <h3>Teeno tareeke saath mein</h3>
+    <div class="tscroll"><table class="t">
+      <tr><th>Tareeka</th><th>Time (n × m matrix)</th><th>n = m = 1000 par lagbhag</th><th>Kya use hua</th></tr>
+      <tr><td>Har cell dekho</td><td>O(n × m)</td><td>10,00,000 comparisons</td><td>kuch nahi</td></tr>
+      <tr><td>Har row mein binary search</td><td>O(n log m)</td><td>10,000</td><td>rows sorted</td></tr>
+      <tr><td>Staircase search</td><td>O(n + m)</td><td>2,000</td><td>rows aur columns dono sorted</td></tr>
+    </table></div>
+
+    <h3>Complexity</h3>
+    <p><b>Time: O(n + m)</b>, is sawaal mein O(n) kyunki matrix square hai. Har chakkar mein ya <code>i</code> ek badhta hai ya <code>j</code> ek ghat-ta hai. <code>i</code> zyada se zyada n baar badh sakta hai aur <code>j</code> zyada se zyada m baar ghat sakta hai. Toh kul chakkar n + m se zyada nahi.</p>
+    <p><b>Space: O(1)</b> extra.</p>
+
+    <h3>Aam galtiyan</h3>
+    <ul>
+      <li>(0, 0) se shuru karna. Upar dekho ki wahan se faisla kyun nahi hota.</li>
+      <li><code>&gt;</code> par <code>i++</code> aur <code>&lt;</code> par <code>j--</code> likh dena (ulta). Yaad rakhne ka tareeka: bada mila toh chhote ki taraf jao, aur is kone se chhote baayein hain.</li>
+      <li>Loop ki condition mein <code>j &gt;= 0</code> bhoolna. Tab <code>x</code> sabse chhote element se bhi chhota ho toh <code>arr[0][-1]</code> padha jayega.</li>
+      <li><code>Not Found</code> ko loop ke andar print karna.</li>
+    </ul>
+
+    <div class="callout">
+      <p><b>Milta-julta par alag sawaal.</b> LeetCode 240 "Search a 2D Matrix II" bilkul yahi hai. LeetCode 74 "Search a 2D Matrix" mein ek shart aur hai: har row ka pehla element pichhli row ke aakhri element se bada hota hai. Wahan poori matrix sach mein ek lambi sorted list hai, aur us par ek hi binary search O(log(n × m)) mein kaam kar deta hai. Sawaal padhte waqt yeh fark pakadna zaroori hai.</p>
+    </div>
+  </div></details>
+</section>
+
+<!-- ================================================================ java to c++ -->
+<section id="java-cpp" data-title="Java se C++">
+  <div class="sec-head"><h2>Video Java mein hai, yahan C++: aaj ka fark</h2></div>
+  <p>Aaj ka logic dono bhashaon mein ek jaisa hai. Fark sirf matrix banane aur function mein bhejne ka hai. Doosri row sabse zaroori hai.</p>
+  <div class="tscroll"><table class="t">
+    <tr><th>Kaam</th><th>Java (video mein)</th><th>C++ (is course mein)</th></tr>
+    <tr><td>Matrix banana</td><td><code>int[][] arr = new int[n][m];</code></td><td><code>vector&lt;vector&lt;int&gt;&gt; arr(n, vector&lt;int&gt;(m));</code></td></tr>
+    <tr><td>Function mein bhejna</td><td><code>void f(int[][] arr)</code>. Java array ka reference hi bhejta hai, function ke andar ka badlaav bahar dikhta hai.</td><td><code>void f(vector&lt;vector&lt;int&gt;&gt;&amp; arr)</code>. <code>&amp;</code> khud likhna padta hai. Nahi likha toh poori copy banti hai aur badlaav bahar nahi dikhta.</td></tr>
+    <tr><td>Sirf padhne wala function</td><td>koi alag tareeka nahi</td><td><code>const vector&lt;vector&lt;int&gt;&gt;&amp; arr</code></td></tr>
+    <tr><td>Rows / columns ki ginti</td><td><code>arr.length</code>, <code>arr[0].length</code></td><td><code>arr.size()</code>, <code>arr[0].size()</code></td></tr>
+    <tr><td>1-D array banana aur lautaana</td><td><code>int[] oned = new int[sz]; return oned;</code></td><td><code>vector&lt;int&gt; oned(sz); return oned;</code></td></tr>
+    <tr><td>Adla-badli</td><td>teen line, <code>temp</code> ke saath</td><td><code>swap(a, b);</code> (<code>&lt;utility&gt;</code>)</td></tr>
+    <tr><td>Negative ka <code>%</code></td><td><code>-3 % 10</code> → <code>-3</code></td><td><code>-3 % 10</code> → <code>-3</code> (dono mein ek jaisa, isliye <code>+ len</code> dono mein chahiye)</td></tr>
+    <tr><td>Hadd ke bahar ka index</td><td>program <code>ArrayIndexOutOfBoundsException</code> dekar ruk jaata hai</td><td>koi error nahi. Kachra padha ya likha jaata hai. Khud dhyan rakhna padta hai.</td></tr>
+  </table></div>
+</section>
+
+<!-- ================================================================ practice -->
+<section id="practice" data-id="d07-practice" data-title="Practice set">
+  <div class="sec-head"><span class="kind problem">Practice</span><h2>Practice set: ab bina sahare ke</h2></div>
+  <p>Yeh sawaal is page par solve nahi kiye gaye hain. Inhe khud lagao. Order aasaan se mushkil hai. Kam se kam pehle chaar aaj hi karo.</p>
+  <p>LeetCode par matrix <code>vector&lt;vector&lt;int&gt;&gt;&amp; matrix</code> ke roop mein milti hai aur jawaab <code>return</code> karna hota hai. Rows <code>matrix.size()</code> aur columns <code>matrix[0].size()</code> se nikaalo.</p>
+
+  <div class="tscroll"><table class="t">
+    <tr><th>#</th><th>Sawaal</th><th>Kya practice hoga</th><th>Target</th></tr>
+    <tr><td>1</td><td><a href="https://leetcode.com/problems/spiral-matrix/" rel="noopener">LeetCode 54. Spiral Matrix</a></td><td>Chaar deewarein + ginti, par ab pehli deewar top hai aur disha clockwise</td><td>O(n × m)</td></tr>
+    <tr><td>2</td><td><a href="https://leetcode.com/problems/rotate-image/" rel="noopener">LeetCode 48. Rotate Image</a></td><td>Transpose + har row ulti, bina dekhe</td><td>O(n²) time, O(1) space</td></tr>
+    <tr><td>3</td><td><a href="https://leetcode.com/problems/lucky-numbers-in-a-matrix/" rel="noopener">LeetCode 1380. Lucky Numbers in a Matrix</a></td><td>Saddle Point hi hai, par matrix n × m hai aur jawaab ek list mein lautaana hai</td><td>O(n × m)</td></tr>
+    <tr><td>4</td><td><a href="https://leetcode.com/problems/search-a-2d-matrix-ii/" rel="noopener">LeetCode 240. Search a 2D Matrix II</a></td><td>Staircase search, non-square matrix par</td><td>O(n + m)</td></tr>
+    <tr><td>5</td><td>Khud banao: <b>Shell Rotate jo har shell par chale.</b> Aaj wala program aisa badlo ki beech ka akela row ya akela column (jaise 3 × 5 ka shell 2) bhi sahi ghoome.</td><td>Shell ka sahi size, kone aur "ek hi line" wala case</td><td>O(len)</td></tr>
+    <tr><td>6</td><td><a href="https://leetcode.com/problems/diagonal-traverse/" rel="noopener">LeetCode 498. Diagonal Traverse</a> (mushkil)</td><td>Doosri taraf ke diagonals (jin par <code>i + j</code> barabar hai), aur har diagonal par disha badalti hai</td><td>O(n × m)</td></tr>
+  </table></div>
+
+  <details><summary>Sawaal 1 ka hint</summary><div class="body"><p>Wahi chaar boundaries aur wahi <code>cnt</code>. Deewaron ka order: top (baayein se daayein), right (upar se neeche), bottom (daayein se baayein), left (neeche se upar). Har deewar ke baad uski boundary khiskao: top ke baad <code>minr++</code>, right ke baad <code>maxc--</code>, aur aise hi. Print ki jagah <code>push_back</code>.</p></div></details>
+  <details><summary>Sawaal 2 ka hint</summary><div class="body"><p>Bilkul aaj wala code, bas print nahi karna. Function <code>void</code> hai aur matrix reference se aati hai, toh usi mein badlaav karna hai.</p></div></details>
+  <details><summary>Sawaal 3 ka hint</summary><div class="body"><p>Row <code>m</code> lambi hai aur column <code>n</code> lamba. Dono loops ki haddein alag hongi. Aaj saabit kiya tha ki aisa element zyada se zyada ek hota hai, toh list mein 0 ya 1 element hi aayega.</p></div></details>
+  <details><summary>Sawaal 4 ka hint</summary><div class="body"><p>Shuruaat <code>i = 0, j = m - 1</code>. Loop <code>i &lt; n &amp;&amp; j &gt;= 0</code>. Print ki jagah <code>return true</code>, end mein <code>return false</code>.</p></div></details>
+  <details><summary>Sawaal 5 ka hint</summary><div class="body"><p>Size: agar rows 1 hai ya cols 1 hai toh <code>rows * cols</code>, warna <code>2 * (rows + cols) - 4</code>. Phir chaaron loops ki condition mein <code>idx &lt; size</code> bhi jod do, jaise Spiral mein <code>cnt &lt; total</code> joda tha. Ek line wale shell mein pehle do loops hi saare cell le lenge aur baaki do apne aap nahi chalenge. 3 × 5, 5 × 3 aur 3 × 3 (beech ka akela cell) par test karo.</p></div></details>
+  <details><summary>Sawaal 6 ka hint</summary><div class="body"><p>Is taraf ke diagonal par <code>i + j</code> barabar rehta hai: 0, phir 1, phir 2, … <code>n + m - 2</code> tak. Bahar ka loop is jod <code>d</code> ko chalaye. Har <code>d</code> ke cells nikaalo (<code>i</code> ko chalao, <code>j = d - i</code>, aur dono ki hadd check karo). Even <code>d</code> par ek disha mein jodo, odd par ulti disha mein. Pehle seedha likho, tez baad mein karna.</p></div></details>
+</section>
+
+<!-- ================================================================ quiz -->
+<section id="quiz" data-id="d07-quiz" data-title="Quiz">
+  <div class="sec-head"><span class="kind lesson">Quiz</span><h2>Quiz: 5 sawaal, bina code dekhe</h2></div>
+  <p>Pehle jawaab zor se bolo ya likho. Phir kholo.</p>
+
+  <details><summary>1. Spiral Traversal mein <code>cnt &lt; total</code> ko chaaron deewaron ke loop mein kyun rakha hai? Sirf bahar wale <code>while</code> mein rakhne se kis input par galat jawaab aayega?</summary><div class="body">
+    <p>Jab box mein ek hi row ya ek hi column bacha ho, toh uski do deewarein ek hi line hoti hain. Pehli do deewarein saare elements print kar deti hain, par baaki do ki apni condition (jaise <code>j &gt;= minc</code>) ab bhi sach ho sakti hai aur woh wahi elements dobara chhaap deti hain. Bahar wala <code>while</code> tab tak check hi nahi hota jab tak chaaron loops na chal chuke hon. Sabse chhota example: 1 × 4 matrix, jahan output 1 2 3 4 ke baad 3 2 bhi aa jaata hai.</p>
+  </div></details>
+
+  <details><summary>2. Exit Point mein <code>dir = (dir + arr[i][j]) % 4</code> bina kisi <code>if</code> ke kaise kaam kar jaata hai? Agar niyam "1 par left mudo" hota toh kya likhte?</summary><div class="body">
+    <p>Directions ghadi ki disha mein 0, 1, 2, 3 hain, isliye ek right turn = 1 jodna. Cell ki value khud hi batati hai ki kitne right turn lene hain: 0 ya 1. Toh value ko seedha jod dete hain. <code>% 4</code> north (3) ke baad wapas east (0) par laata hai. Left ke liye <code>dir = (dir + 3 * arr[i][j]) % 4</code>, kyunki ek left = teen right. <code>dir - 1</code> nahi likhte, kyunki C++ mein <code>-1 % 4</code> ka jawaab −1 aata hai.</p>
+  </div></details>
+
+  <details><summary>3. Transpose mein andar wala loop <code>j = i + 1</code> ki jagah <code>j = 0</code> se chala diya. Output kya aayega aur kyun?</summary><div class="body">
+    <p>Matrix bilkul nahi badlegi. Har jodi (i, j) aur (j, i) do baar swap hogi: ek baar jab loop (i, j) par hai, aur ek baar jab (j, i) par. Do baar swap = kuch nahi. Uske baad rows ulti hongi, toh output sirf har row ka ulta hoga, rotation nahi. <code>j = i + 1</code> har jodi ko ek hi baar chhoota hai.</p>
+  </div></details>
+
+  <details><summary>4. Shell Rotate mein shell ko seedha 2-D mein ghumane ki jagah 1-D array mein kyun utaara? Isse kya mila?</summary><div class="body">
+    <p>Teen cheezein. Ek: sawaal ek aise sawaal mein badal gaya jo pehle hal ho chuka hai (Rotate an Array), toh naya logic sirf "nikaalo" aur "bharo" ka bacha. Do: <code>r</code> kitna bhi bada ho, <code>r % len</code> aur teen reversal se kaam O(len) mein ho jaata hai. Ek ek kadam ghumane par O(r × len) lagta. Teen: kone ka jhanjhat ek hi jagah (chaar loops ki shuruaat aur end) mein simat gaya. Keemat hai O(len) extra space.</p>
+  </div></details>
+
+  <details><summary>5. Sorted 2-D array mein search upar-daayein kone se kyun shuru hota hai? Upar-baayein se kyun nahi? Aur kya koi doosra kona bhi chalega?</summary><div class="body">
+    <p>Upar-daayein wala element apni row ka sabse bada aur apne column ka sabse chhota hai. Isliye agar woh <code>x</code> se bada hai toh poora column bekaar, aur chhota hai toh poori row bekaar. Har comparison ek poori line hata deta hai. Upar-baayein wala dono ka sabse chhota hai: <code>x</code> usse bada ho toh daayein bhi ho sakta hai aur neeche bhi, kuch discard nahi hota. Neeche-baayein kona bhi chalega, kyunki wahan bhi ek taraf numbers badhte hain aur doosri taraf ghat-te hain.</p>
+  </div></details>
+</section>
+
+<!-- ================================================================ summary -->
+<section id="summary" data-title="Summary">
+  <div class="sec-head"><h2>Aaj kya seekha</h2></div>
+  <p>Aaj koi naya data structure nahi aaya. Aaj index sambhaalna aaya: box aur uski deewarein, direction ko number banana, aur diagonal par <code>i</code>, <code>j</code> ka rishta. In par saat patterns bane.</p>
+
+  <div class="tscroll"><table class="t">
+    <tr><th>Pattern</th><th>Kab use karna hai</th><th>Aaj kahan aaya</th></tr>
+    <tr><td><b>Chaar deewarein + ginti</b> (<code>minr, minc, maxr, maxc</code> aur <code>cnt</code>)</td><td>Jab matrix ko parat dar parat (bahar se andar) chalna ho</td><td>Spiral Traversal</td></tr>
+    <tr><td><b>Direction ek number</b> (<code>(dir + 1) % 4</code>)</td><td>Jab chalte chalte mudna ho, ya koi cheez gol ghoomti ho</td><td>Exit Point of a Matrix</td></tr>
+    <tr><td><b>Transpose + reverse</b></td><td>Square matrix ko in place 90° ghumana. Bada badlaav = do chhote swap wale kaam</td><td>Rotate by 90 Degree</td></tr>
+    <tr><td><b>2-D se 1-D aur wapas</b></td><td>Jab 2-D ka kaam mushkil ho, par wahi kaam 1-D par pehle se aata ho</td><td>Shell Rotate</td></tr>
+    <tr><td><b>Gap wala loop</b> (<code>j - i == g</code>)</td><td>Diagonal dar diagonal chalna. Aage DP ki tables</td><td>Diagonal Traversal</td></tr>
+    <tr><td><b>Row ka minimum, phir column mein check</b></td><td>Jab do sharton mein se ek candidates ko bahut kam kar de: pehle wahi lagao</td><td>Saddle Point</td></tr>
+    <tr><td><b>Staircase search</b> (kone se, har kadam ek line discard)</td><td>Rows aur columns dono sorted hon</td><td>Search in a Sorted 2-D Array</td></tr>
+  </table></div>
+
+  <div class="callout ok"><p><b>Kal (Day 8):</b> strings aur vectors. <code>string</code> ko banana, badalna aur usme chalna, palindromic substrings, string compression, aur <code>vector</code> mein se cheezein hataana. Kal Module 1 ka aakhri din bhi hai, isliye end mein <b>Module 1 checkpoint</b> hoga: paanch mile-jule sawaal, 90 minute ke timer ke saath. Aaj ke patterns usme aa sakte hain.</p></div>
+</section>
+
+<nav class="daynav" aria-label="Din badlo">
+  <a href="day06.html">← Day 06</a>
+  <a href="../index.html">Home</a>
+  <a href="../index.html" aria-disabled="true">Day 08 (jald aa raha hai) →</a>
+</nav>
+
+</main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="../assets/viz.js"></script>
+<script src="day07.viz.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

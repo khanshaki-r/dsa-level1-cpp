@@ -163,6 +163,8 @@ The engine is `docs/assets/viz.js`. Its header comment documents the API: a day 
 `Viz.register(id, spec)`; `spec.run(inp, t)` runs the algorithm and records frames with
 `t.vars`, `t.print()`, `t.view()` and `t.snap(line, caption)`. Views that exist today:
 `array`, `grid`, `table`, `stack` (call stack), plus the variables and output panels.
+Options: `noOut: true` and `noVars: true` hide a panel; `validate(inp)` may throw a Hinglish
+message for a bad input.
 `spec.file` names the C++ file, `spec.stdin(inp)` builds what that program reads, and
 `spec.tests` lists extra inputs; `tools/check.js` uses them to compare every animation with
 the real program. Captions are in Hinglish.

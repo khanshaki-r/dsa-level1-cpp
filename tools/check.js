@@ -88,7 +88,9 @@ html.replace(/\sid="([^"]+)"/g, (m, id) => { if (idsOnPage.has(id)) fail('duplic
 html.replace(/href="#([^"]+)"/g, (m, id) => { if (!idsOnPage.has(id)) fail('link to missing #' + id); return m; });
 html.replace(/(?:href|src)="((?!https?:|#|mailto:)[^"]+)"/g, (m, rel) => {
   const target = path.join(path.dirname(pagePath), rel.split('#')[0]);
-  if (!fs.existsSync(target)) fail('missing file ' + rel);
+  if (!fs.existsSync(target)) { fail('missing file ' + rel); return m; }
+  const anchor = rel.split('#')[1];
+  if (anchor && !new RegExp('\\sid="' + anchor + '"').test(fs.readFileSync(target, 'utf8'))) fail('link to missing anchor ' + rel);
   return m;
 });
 const tracked = (html.match(/<section[^>]*data-id="/g) || []).length;

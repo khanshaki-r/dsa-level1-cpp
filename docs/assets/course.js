@@ -16,12 +16,12 @@ window.COURSE = {
   ],
   days: [
     { n: 1, m: 1, ready: true, items: 13, title: 'Pehla program se loops tak', topics: 'Output, Print Z, variables, if-else, Grading System, loops, input, Is Prime, Primes till N, Fibonacci' },
-    { n: 2, m: 1, title: 'Digits ke saath khel', topics: 'Count digits, Digits of a number, Reverse, Inverse, Rotate, GCD & LCM, Prime factorization, Pythagorean triplet, Benjamin Bulbs' },
-    { n: 3, m: 1, title: 'Patterns 1 se 20', topics: 'Rows, spaces aur stars ka hisaab. Saare 20 patterns.' },
-    { n: 4, m: 1, title: 'Functions aur Number System', topics: 'Functions, Digit Frequency, Decimal to any base, Any base to decimal, Any base to any base, Any base add / subtract / multiply' },
-    { n: 5, m: 1, title: 'Arrays: shuruaat', topics: 'Arrays aur memory, Span, Find element, Bar chart, Sum of two arrays, Difference of two arrays, Reverse, Rotate, Inverse' },
-    { n: 6, m: 1, title: 'Subarrays, Binary Search, 2-D Arrays', topics: 'Subarrays, Subsets, Binary search, Ceil & Floor, First & Last index, 2-D arrays, Matrix multiplication, Wave traversal' },
-    { n: 7, m: 1, title: '2-D Arrays ke sawaal', topics: 'Spiral, Exit point, Rotate by 90, Shell rotate, Diagonal traversal, Saddle point, Search in sorted 2-D array' },
+    { n: 2, m: 1, ready: true, items: 12, title: 'Digits ke saath khel', topics: 'Count digits, Digits of a number, Reverse, Inverse, Rotate, GCD & LCM, Prime factorization, Pythagorean triplet, Benjamin Bulbs' },
+    { n: 3, m: 1, ready: true, items: 23, title: 'Patterns 1 se 20', topics: 'Rows, spaces aur stars ka hisaab. Saare 20 patterns.' },
+    { n: 4, m: 1, ready: true, items: 12, title: 'Functions aur Number System', topics: 'Functions, Digit Frequency, Decimal to any base, Any base to decimal, Any base to any base, Any base add / subtract / multiply' },
+    { n: 5, m: 1, ready: true, items: 12, title: 'Arrays: shuruaat', topics: 'Arrays aur memory, Span, Find element, Bar chart, Sum of two arrays, Difference of two arrays, Reverse, Rotate, Inverse' },
+    { n: 6, m: 1, ready: true, items: 10, title: 'Subarrays, Binary Search, 2-D Arrays', topics: 'Subarrays, Subsets, Binary search, Ceil & Floor, First & Last index, 2-D arrays, Matrix multiplication, Wave traversal' },
+    { n: 7, m: 1, ready: true, items: 10, title: '2-D Arrays ke sawaal', topics: 'Spiral, Exit point, Rotate by 90, Shell rotate, Diagonal traversal, Saddle point, Search in sorted 2-D array' },
     { n: 8, m: 1, title: 'Strings aur Vectors', topics: 'std::string, string banana, vector, Palindromic substrings, String compression, Toggle case, ASCII difference, Permutations (iterative), Remove primes. Checkpoint.' },
 
     { n: 9, m: 2, title: 'Recursion kaise kaam karta hai', topics: 'Print decreasing, Print increasing, Dec-Inc, Factorial, Power (linear), Power (log), Zig-zag, Tower of Hanoi' },

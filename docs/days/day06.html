@@ -1,0 +1,1146 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 06: Subarrays, Binary Search, 2-D Arrays — DSA Level 1 in C++</title>
+<script>try{var t=localStorage.getItem('dsa1.theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <a class="brand" href="../index.html">DSA Level 1 <b>in C++</b></a>
+  <span class="pill">Day 06 / 45</span>
+  <span class="grow"></span>
+  <span class="pill" id="day-count"></span>
+  <button class="icon-btn" id="theme" type="button" aria-label="Light ya dark theme badlo">◐ Theme</button>
+</div>
+
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Is page ke hisse"></nav>
+
+<main data-day="6">
+
+<header class="day-head">
+  <div class="eyebrow">Module 1 · Programming ki neev · Day 06</div>
+  <h1>Subarrays, Binary Search, 2-D Arrays</h1>
+  <p class="lede">Aaj teen kaam hain. Pehle array ke saare tukde nikalna: subarrays aur subsets. Phir sorted array mein tezi se dhoondhna, yaani binary search, aur uske do roop. End mein table jaisa data: 2-D arrays, matrix ka guna aur wave traversal.</p>
+  <div class="meta">
+    <span class="pill">⏱ Lagbhag 5.5 ghante</span>
+    <span class="pill">2 lessons</span>
+    <span class="pill">6 sawaal</span>
+    <span class="pill">8 animations</span>
+  </div>
+  <ul class="checklist" id="checklist"></ul>
+</header>
+
+<!-- ================================================================ videos -->
+<section id="videos" data-title="Source videos">
+  <div class="sec-head"><h2>Aaj ke source videos</h2></div>
+  <p>Yeh page Pepcoding playlist ke in videos ka syllabus cover karta hai. Explanation yahan naye sire se likhi gayi hai. Video dekhna zaroori nahi hai, par chaho toh saath mein dekh sakte ho.</p>
+<!--videos:366-374,342-346-->
+<ul class="videos">
+  <li><span class="len">1:44</span><a href="https://www.youtube.com/watch?v=YrE8E1J_rp4&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Subarrays of an Array - Question | Functions and Arrays | Data Structures and Algorithms in JAVA</a></li>
+  <li><span class="len">3:57</span><a href="https://www.youtube.com/watch?v=lUdWGkCUD54&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Subarrays of an Array - Solution | Functions and Arrays | Data Structures and Algorithms in JAVA</a></li>
+  <li><span class="len">1:35</span><a href="https://www.youtube.com/watch?v=vk8sfizNtsY&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Subsets of an Array - Question | Functions and Arrays | Data Structures and Algorithms in JAVA</a></li>
+  <li><span class="len">10:32</span><a href="https://www.youtube.com/watch?v=iKSI_9NHR1M&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Subsets of an Array - Solution | Functions and Arrays | Data Structures and Algorithms in JAVA</a></li>
+  <li><span class="len">9:43</span><a href="https://www.youtube.com/watch?v=j6BgMBIOCLQ&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Binary Search Algorithm | Functions and Arrays | Data Structures and Algorithms in JAVA</a></li>
+  <li><span class="len">1:00</span><a href="https://www.youtube.com/watch?v=kQx7nvN_8e4&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Ceil and Floor - Question | Functions and Arrays | Data Structures and Algorithms in JAVA</a></li>
+  <li><span class="len">6:49</span><a href="https://www.youtube.com/watch?v=qaQRRWXgFIQ&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Ceil and Floor - Solution | Functions and Arrays | Data Structures and Algorithms in JAVA</a></li>
+  <li><span class="len">1:13</span><a href="https://www.youtube.com/watch?v=PFaoQ72ziNk&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">First and Last Index - Question | Functions and Arrays | Data Structures and Algorithms in JAVA</a></li>
+  <li><span class="len">10:31</span><a href="https://www.youtube.com/watch?v=9NXZccIWNqU&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">First and Last Index - Solution | Functions and Arrays | Data Structures and Algorithms in JAVA</a></li>
+  <li><span class="len">10:30</span><a href="https://www.youtube.com/watch?v=aN9zP9M_FZ8&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Introduction to 2-D Arrays | Data Structures and Algorithms in JAVA</a></li>
+  <li><span class="len">3:08</span><a href="https://www.youtube.com/watch?v=eLIT5fnKmMI&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Matrix Multiplication - Question | 2-D Arrays | Data Structures and Algorithms in JAVA</a></li>
+  <li><span class="len">10:32</span><a href="https://www.youtube.com/watch?v=0dGuTLr6xT4&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Matrix Multiplication - Solution | 2-D Arrays | Data Structure and Algorithms in JAVA</a></li>
+  <li><span class="len">1:15</span><a href="https://www.youtube.com/watch?v=nUUc9DKTBdY&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Wave Traversal - Question | 2-D Arrays | Data Structures and Algorithms in JAVA</a></li>
+  <li><span class="len">5:05</span><a href="https://www.youtube.com/watch?v=_olQ9Rrnm_c&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Wave Traversal - Solution | 2-D Arrays | Data Structures and Algorithms in JAVA</a></li>
+</ul>
+<!--/videos-->
+</section>
+
+<!-- ================================================================ warm-up -->
+<section id="warmup" data-title="Warm-up">
+  <div class="sec-head"><h2>Warm-up: 20 minute, yaad se</h2></div>
+  <p>Naya shuru karne se pehle teen purane sawaal dobara likho. Solution mat kholo. Atak jao tabhi link par jao.</p>
+  <ul>
+    <li><a href="day05.html#rotate-array">Day 5: Rotate an Array</a>. Teen baar reverse wala tareeka yaad hai?</li>
+    <li><a href="day03.html#pattern-13">Day 3: Pattern 13 (Pascal)</a>. Har row ka agla number pichhle se kaise banta hai?</li>
+    <li><a href="day01.html#primes-range">Day 1: Print All Primes till N</a>. Bahar ka loop kya chunta hai, andar ka kya test karta hai?</li>
+  </ul>
+</section>
+
+<!-- ================================================================ subarrays -->
+<section class="problem" id="subarrays" data-id="d06-subarrays" data-title="Subarrays of an Array">
+  <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Subarrays of an Array</h2></div>
+
+  <p><b>Subarray</b> array ka ek <b>lagataar</b> tukda hota hai. Tum ek start index chunte ho, ek end index chunte ho, aur beech ka sab kuch le lete ho. Beech mein se kuch chhod nahi sakte, aur order nahi badal sakte.</p>
+  <p>Pehle <code>n</code> milega, phir array ke <code>n</code> numbers. Array ke saare subarrays print karo. Har subarray ek line mein, aur har element ke baad ek tab (<code>"\t"</code>).</p>
+  <p><b>Order:</b> pehle woh saare subarrays jo index 0 se shuru hote hain (chhote se bade), phir index 1 wale, aur aise hi aage.</p>
+  <p><b>Constraints:</b> 1 ≤ n ≤ 10.</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>3
+10
+20
+30</pre></div>
+    <div><h4>Output</h4><pre>10&#9;
+10&#9;20&#9;
+10&#9;20&#9;30&#9;
+20&#9;
+20&#9;30&#9;
+30&#9;</pre></div>
+  </div>
+
+  <h3>Teen milte julte shabd: subarray, subsequence, subset</h3>
+  <p>Interview mein in teenon ko mila dena bahut aam galti hai. Sawaal mein jo shabd likha hai, wahi tay karta hai ki jawaab kya hoga. <code>[10, 20, 30]</code> par teenon ko dekho:</p>
+  <div class="tscroll"><table class="t">
+    <tr><th>Naam</th><th>Niyam</th><th><code>[10, 30]</code> chalega?</th><th><code>[30, 10]</code> chalega?</th><th>Kitne bante hain</th></tr>
+    <tr><td><b>Subarray</b></td><td>Lagataar tukda. Order wahi.</td><td>Nahi. Beech ka 20 chhoot gaya.</td><td>Nahi</td><td>n(n+1)/2</td></tr>
+    <tr><td><b>Subsequence</b></td><td>Kuch elements hata do. Jo bache unka order wahi rahe.</td><td>Haan</td><td>Nahi. Order ulta ho gaya.</td><td>2<sup>n</sup> (khaali wala gin kar)</td></tr>
+    <tr><td><b>Subset</b></td><td>Koi bhi chunav. Order ka koi matlab nahi.</td><td>Haan</td><td>Haan, par yeh aur <code>{10, 30}</code> ek hi subset hain.</td><td>2<sup>n</sup> (khaali wala gin kar)</td></tr>
+  </table></div>
+  <p>Yaad rakhne ka tareeka: <b>subarray mein gap mana hai</b>. Subsequence mein gap chalta hai par order nahi badalta. Subset mein sirf yeh dekha jaata hai ki kaun andar hai. String ke subarray ko <b>substring</b> kehte hain.</p>
+
+  <div class="callout try"><p><b>Pehle khud try karo (15 minute).</b> Kaagaz par <code>[10, 20, 30]</code> ke saare subarrays likho. Har ek ke saath uska start index aur end index bhi likho. Code usi list se niklega.</p></div>
+
+  <details><summary>Hint 1</summary><div class="body"><p>Har subarray do numbers se poora tay ho jaata hai: start index <code>i</code> aur end index <code>j</code>. Toh sawaal yeh ban gaya: saari sahi (i, j) jodiyan banao. End kabhi start se pehle nahi ho sakta.</p></div></details>
+  <details><summary>Hint 2</summary><div class="body"><p>Do loops jodi banate hain: <code>i</code> 0 se n − 1 tak, aur <code>j</code> <b>i se</b> n − 1 tak. Ek teesra loop <code>k</code> us jodi ke beech ke elements print karta hai: <code>i</code> se <code>j</code> tak, dono shaamil.</p></div></details>
+
+  <details class="solution"><summary>Solution dekho (pehle khud try kar liya?)</summary><div class="body">
+    <h3>Soch</h3>
+    <p>Day 1 ka sawaal yaad karo: "bahar wala loop chunta hai, andar wala kaam karta hai". Yahan teen loops hain aur teenon ka kaam alag hai:</p>
+    <ul>
+      <li><b><code>i</code></b> subarray ka <b>start</b> chunta hai.</li>
+      <li><b><code>j</code></b> us start ke liye <b>end</b> chunta hai. Woh <code>i</code> se shuru hota hai, kyunki sabse chhota subarray ek element ka hai (start = end).</li>
+      <li><b><code>k</code></b> kuch nahi chunta. Woh bas <code>i</code> se <code>j</code> tak chal kar <b>print</b> karta hai.</li>
+    </ul>
+
+    <h3>Kitne subarrays bante hain, aur kyun</h3>
+    <p>Start 0 ke liye end n jagah ho sakta hai (0, 1, …, n − 1). Start 1 ke liye n − 1 jagah. Aakhri start ke liye sirf 1 jagah. Toh kul:</p>
+<pre class="snip">n + (n - 1) + (n - 2) + ... + 2 + 1  =  n(n + 1) / 2
+
+n = 3  →  3 + 2 + 1 = 6
+n = 10 →  55</pre>
+    <p>Animation ki table mein yahi ginti start by start banti dikhegi.</p>
+
+    <div class="vz" data-viz="d06-subarrays"></div>
+
+<!--code:subarrays-->
+<div class="file">code/day06/subarrays.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-subarrays">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+    vector&lt;int&gt; arr(n);
+    for (int i = 0; i &lt; n; i++) {
+        cin &gt;&gt; arr[i];
+    }
+
+    for (int i = 0; i &lt; n; i++) {
+        for (int j = i; j &lt; n; j++) {
+            for (int k = i; k &lt;= j; k++) {
+                cout &lt;&lt; arr[k] &lt;&lt; "\t";
+            }
+            cout &lt;&lt; "\n";
+        }
+    }
+    return 0;
+}</code></pre>
+<!--/code-->
+
+    <h3>Zaroori lines</h3>
+    <ul>
+      <li><b>Line 14:</b> <code>j = i</code> se shuru hota hai, 0 se nahi. 0 se shuru karoge toh end start se pehle aa jayega aur andar wala loop ek baar bhi nahi chalega. Khaali lines chhapengi.</li>
+      <li><b>Line 15:</b> <code>k &lt;= j</code>, kyunki end wala element bhi subarray ka hissa hai. <code>k &lt; j</code> likhne par har subarray ka aakhri element gayab ho jayega.</li>
+      <li><b>Line 18:</b> nayi line <code>k</code> wale loop ke <b>baad</b> hai, par <code>j</code> wale loop ke <b>andar</b>. Ek (i, j) jodi, ek line.</li>
+    </ul>
+
+    <h3>Complexity</h3>
+    <p><b>Time: O(n³).</b> Teen loops ek ke andar ek hain. Theek ginti chaho toh: kul n(n+1)/2 subarrays hain aur unki lambai ka jod n(n+1)(n+2)/6 hai. n = 10 ke liye 220 numbers print hote hain. Isse tez ho hi nahi sakta, kyunki itne numbers toh print karne hi hain.</p>
+    <p><b>Space: O(1)</b> extra. Array ke alawa sirf teen counters hain.</p>
+
+    <div class="callout">
+      <p><b>Aage ka ishaara.</b> Jab sawaal subarrays ko print nahi, sirf unka sum ya ginti maangta hai, tab teesra loop aksar hat jaata hai. Khud karke dekho: har subarray ka <b>sum</b> print karo, sirf do loops mein. Jab <code>j</code> ek kadam aage badhta hai toh naya sum = purana sum + <code>arr[j]</code>. Yeh O(n²) hai.</p>
+    </div>
+
+    <h3>Aam galtiyan</h3>
+    <ul>
+      <li><code>j</code> ko 0 se shuru karna. Upar dekho.</li>
+      <li>Subarray ki jagah subsequence ya subset print kar dena. <code>10 30</code> is sawaal ke output mein kabhi nahi aayega.</li>
+      <li>Loops ke andar wale variable ko bahar wale ka naam de dena. <code>i</code>, <code>j</code>, <code>k</code> teenon alag rakho.</li>
+    </ul>
+  </div></details>
+</section>
+
+<!-- ================================================================ subsets -->
+<section class="problem" id="subsets" data-id="d06-subsets" data-title="Subsets of an Array">
+  <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Subsets of an Array</h2></div>
+
+  <p>Pehle <code>n</code> milega, phir array ke <code>n</code> numbers. Array ke saare <b>subsets</b> print karo. Subset mein har element ya toh hota hai ya nahi hota. Khaali subset aur poora array, dono ginti mein aate hain.</p>
+  <p>Har subset ek line mein. Line mein har element ki apni jagah hai: element subset mein hai toh uski value print karo, nahi hai toh <code>-</code>. Dono ke baad ek tab.</p>
+  <p><b>Order:</b> line number <code>i</code> (0 se shuru) ko <code>n</code> bits ke binary mein likho. Sabse <b>baayan</b> bit <code>arr[0]</code> ka hai. Bit 1 matlab element lo, bit 0 matlab chhodo. Neeche ke output ko 000, 001, 010 … 111 ke saath mila kar dekho.</p>
+  <p><b>Constraints:</b> 1 ≤ n ≤ 10.</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>3
+10
+20
+30</pre></div>
+    <div><h4>Output</h4><pre>-&#9;-&#9;-&#9;
+-&#9;-&#9;30&#9;
+-&#9;20&#9;-&#9;
+-&#9;20&#9;30&#9;
+10&#9;-&#9;-&#9;
+10&#9;-&#9;30&#9;
+10&#9;20&#9;-&#9;
+10&#9;20&#9;30&#9;</pre></div>
+  </div>
+
+  <div class="callout try"><p><b>Pehle khud try karo (20 minute).</b> Pehle sirf yeh socho: 3 elements ke 8 subsets kyun hain, 6 ya 9 kyun nahi? Phir Day 4 ka decimal to binary yaad karo: <code>% 2</code> aur <code>/ 2</code>.</p></div>
+
+  <details><summary>Hint 1</summary><div class="body"><p>Har element se ek hi sawaal poocho: "subset mein aaoge?" Jawaab haan (1) ya nahi (0). Teen elements ke teen jawaab ek saath likho, jaise <code>101</code>. Yeh ek binary number hai. Saare subsets = saare 3-bit numbers = 0 se 7.</p></div></details>
+  <details><summary>Hint 2</summary><div class="body"><p><code>i</code> ko 0 se 2<sup>n</sup> − 1 tak chalao. Har <code>i</code> ke bits nikalo: <code>i % 2</code> sabse <b>daayan</b> bit deta hai, jo <b>aakhri</b> element ka hai. Isliye array par peeche se chalo (<code>j = n − 1</code> se 0 tak) aur line ko daayein se baayein banao.</p></div></details>
+
+  <details class="solution"><summary>Solution dekho (pehle khud try kar liya?)</summary><div class="body">
+    <h3>Soch: har element ke do raaste</h3>
+    <p>Subset banana matlab har element par ek faisla lena: lo ya chhodo. Pehle element ke 2 raaste. Har raaste ke liye doosre element ke phir 2 raaste. Aise hi aage. Faisle ek doosre par depend nahi karte, isliye raaste guna hote hain:</p>
+<pre class="snip">2 × 2 × 2 × ... (n baar)  =  2^n
+
+n = 3  →  8        n = 10 →  1024        n = 20 →  lagbhag 10 lakh</pre>
+    <p>Doosri nazar se: maan lo 2 elements ke 4 subsets ban chuke hain. Teesra element aaya. Har purana subset ab do ban jaata hai: ek jisme naya element nahi hai, ek jisme hai. Ginti <b>dugni</b> ho gayi. Har naya element ginti ko dugna karta hai.</p>
+
+    <h3>Binary numbers hi kyun?</h3>
+    <p>Ek subset ko n haan / nahi jawaabon ki ek line se likh sakte hain. Haan ko 1 aur nahi ko 0 likho toh woh line ek n-bit binary number ban jaati hai. Ab do baatein dekho:</p>
+    <ul>
+      <li>0 se 2<sup>n</sup> − 1 tak ginne par n bits ka <b>har</b> pattern aata hai. Koi chhoot-ta nahi.</li>
+      <li>Har pattern <b>ek hi baar</b> aata hai, kyunki do alag numbers ka binary roop alag hota hai.</li>
+    </ul>
+    <p>Matlab ek seedha loop <code>i = 0</code> se <code>2^n − 1</code> tak har subset ko theek ek baar bana deta hai. Na koi chhoota, na koi dobara aaya. Hume subsets "sochne" nahi pade, bas ginti ginni padi.</p>
+
+    <div class="tscroll"><table class="t">
+      <tr><th>i</th><th>binary</th><th>10 (index 0)</th><th>20 (index 1)</th><th>30 (index 2)</th><th>Line</th></tr>
+      <tr><td>0</td><td>000</td><td>chhodo</td><td>chhodo</td><td>chhodo</td><td><code>-  -  -</code></td></tr>
+      <tr><td>1</td><td>001</td><td>chhodo</td><td>chhodo</td><td>lo</td><td><code>-  -  30</code></td></tr>
+      <tr><td>2</td><td>010</td><td>chhodo</td><td>lo</td><td>chhodo</td><td><code>-  20  -</code></td></tr>
+      <tr><td>3</td><td>011</td><td>chhodo</td><td>lo</td><td>lo</td><td><code>-  20  30</code></td></tr>
+      <tr><td>4</td><td>100</td><td>lo</td><td>chhodo</td><td>chhodo</td><td><code>10  -  -</code></td></tr>
+      <tr><td>5</td><td>101</td><td>lo</td><td>chhodo</td><td>lo</td><td><code>10  -  30</code></td></tr>
+      <tr><td>6</td><td>110</td><td>lo</td><td>lo</td><td>chhodo</td><td><code>10  20  -</code></td></tr>
+      <tr><td>7</td><td>111</td><td>lo</td><td>lo</td><td>lo</td><td><code>10  20  30</code></td></tr>
+    </table></div>
+
+    <h3>Bits kaise nikalein: Day 4 wala tareeka</h3>
+    <p>Day 4 mein decimal ko binary banaya tha: <code>% 2</code> sabse daayan bit deta hai, <code>/ 2</code> use kaat deta hai. Yahan dikkat bas itni hai ki bits <b>daayein se</b> nikalte hain, jabki line <b>baayein se</b> chhapti hai. Hal: line ko ek <code>string</code> mein ulti taraf se banao.</p>
+    <ul>
+      <li>Sabse daayan bit aakhri element <code>arr[n − 1]</code> ka hai. Isliye <code>j</code> ko <code>n − 1</code> se 0 tak chalao.</li>
+      <li>Har bit ka tukda line ke <b>aage</b> jodo: <code>line = tukda + line</code>. Jo sabse baad mein juda (arr[0] ka), woh sabse aage pahunch gaya.</li>
+    </ul>
+    <p>Loop theek <code>n</code> baar chalta hai, "jab tak temp 0 na ho" tak nahi. Kyun? i = 1 ka binary <code>1</code> hai, par hume <code>001</code> chahiye. Aage ke zero bhi faisle hain ("chhodo"), unke liye bhi <code>-</code> chhapna hai.</p>
+
+    <div class="vz" data-viz="d06-subsets"></div>
+
+<!--code:subsets-->
+<div class="file">code/day06/subsets.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-subsets">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+    vector&lt;int&gt; arr(n);
+    for (int i = 0; i &lt; n; i++) {
+        cin &gt;&gt; arr[i];
+    }
+
+    int total = 1;
+    for (int i = 0; i &lt; n; i++) {
+        total = total * 2;
+    }
+
+    for (int i = 0; i &lt; total; i++) {
+        string line = "";
+        int temp = i;
+        for (int j = n - 1; j &gt;= 0; j--) {
+            int bit = temp % 2;
+            temp = temp / 2;
+            if (bit == 0) {
+                line = "-\t" + line;
+            } else {
+                line = to_string(arr[j]) + "\t" + line;
+            }
+        }
+        cout &lt;&lt; line &lt;&lt; "\n";
+    }
+    return 0;
+}</code></pre>
+<!--/code-->
+
+    <h3>Zaroori lines</h3>
+    <ul>
+      <li><b>Lines 14 se 17:</b> <code>total</code> = 2<sup>n</sup>, ek chhote loop se. <code>pow(2, n)</code> isliye nahi, kyunki <code>pow</code> <code>double</code> lautata hai. Point wale number mein 8 ki jagah 7.9999999 aa sakta hai, aur <code>int</code> banate hi woh 7 ho jayega. Poore numbers ka kaam poore numbers se karo.</li>
+      <li><b>Line 21:</b> <code>temp = i</code>. Bits nikalte hue number khatam ho jaata hai. <code>i</code> loop ka counter hai, isliye uski copy par kaam hota hai.</li>
+      <li><b>Line 22:</b> <code>j</code> peeche se chalta hai, kyunki pehla nikalne wala bit aakhri element ka hai.</li>
+      <li><b>Lines 26 aur 28:</b> naya tukda <code>line</code> ke aage judta hai. <code>to_string(arr[j])</code> number ko text banata hai, kyunki <code>int</code> aur <code>string</code> ko seedha <code>+</code> se nahi jod sakte. <code>to_string</code> <code>&lt;string&gt;</code> mein rehta hai.</li>
+      <li><b>Line 31:</b> poori line ek saath print hoti hai, <code>j</code> wale loop ke baad.</li>
+    </ul>
+
+    <h3>Complexity</h3>
+    <p><b>Time: O(n × 2<sup>n</sup>).</b> Bahar ka loop 2<sup>n</sup> baar chalta hai, andar ka n baar. Output mein hi n × 2<sup>n</sup> tukde hain, toh isse kam mein yeh ho nahi sakta.</p>
+    <p>Ek baareek baat: string ke <b>aage</b> jodne par poori string ek baar khisakti hai. Isliye ek line banane mein asal mein n se thoda zyada kaam lagta hai. n ≤ 10 par iska koi asar nahi. Isse bachna ho toh bits ko ek <code>vector&lt;int&gt;</code> mein rakh lo aur phir baayein se print karo.</p>
+    <p><b>Space: O(n)</b>, ek line ke liye.</p>
+
+    <div class="callout warn">
+      <p><b>2<sup>n</sup> bahut tez badhta hai.</b> n = 20 par 10 lakh lines, n = 30 par 100 crore. Aur n = 31 par <code>total</code> <code>int</code> mein aata hi nahi (overflow). Jab bhi kisi sawaal ka seedha tareeka "saare subsets dekho" ho, pehle n dekho. n 20 ke aas paas tak hi yeh chalta hai.</p>
+    </div>
+
+    <h3>Aam galtiyan</h3>
+    <ul>
+      <li><code>j</code> ko 0 se n − 1 chalana aur line ke peeche jodna. Tab sabse daayan bit <code>arr[0]</code> ko mil jaata hai aur poora order bigad jaata hai. Subsets wahi 8 aayenge, par galat kram mein.</li>
+      <li><code>while (temp &gt; 0)</code> likhna. Aage ke zero bits chhoot jayenge aur lines chhoti aayengi.</li>
+      <li>Seedha <code>i</code> ko hi <code>/ 2</code> karte jaana. Loop ka counter bigad jayega aur program kabhi khatam nahi hoga.</li>
+    </ul>
+
+    <div class="callout">
+      <p><b>Yeh idea aage kahan milega?</b> "Har element par lo ya chhodo" Day 11 aur 12 mein recursion se dobara aayega (get subsequence, print subsequence). Wahan bits ki jagah function calls yeh faisla lengi. Tareeka alag, soch wahi.</p>
+      <p>C++ mein 2<sup>n</sup> ko <code>1 &lt;&lt; n</code> bhi likhte hain, aur j-th bit ko <code>(i &gt;&gt; j) &amp; 1</code> se padhte hain. Abhi <code>% 2</code> aur <code>/ 2</code> kaafi hai. Jab code mein yeh dikhe toh pehchan lena ki baat wahi hai.</p>
+    </div>
+  </div></details>
+</section>
+
+<!-- ================================================================ binary search -->
+<section class="lesson" id="binary-search" data-id="d06-binary-search" data-title="Binary Search">
+  <div class="sec-head"><span class="kind lesson">Lesson</span><h2>Binary Search: aadha, phir aadha</h2></div>
+
+  <p>Dictionary mein "mango" dhoondhna hai. Tum pehle panne se ek ek word nahi padhte. Tum dictionary beech se kholte ho. Wahan "kite" likha hai. "mango" uske baad aata hai, toh pehla aadha hissa bekaar ho gaya. Bache hue hisse ko phir beech se kholte ho. Har baar aadhi dictionary bahar.</p>
+  <p>Yeh isliye chalta hai kyunki dictionary <b>sorted</b> hai. Ek word dekh kar tum pakka keh sakte ho ki jawaab kis taraf hai. Binary search yahi kaam array par karta hai.</p>
+
+  <div class="callout warn"><p><b>Shart:</b> array sorted hona chahiye. Bina sorted array par binary search galat jawaab dega aur koi error bhi nahi aayega. Sawaal mein "sorted" shabd dikhe toh sabse pehle binary search socho.</p></div>
+
+  <h3>Teen dabbe: <code>lo</code>, <code>hi</code>, <code>mid</code></h3>
+  <ul>
+    <li><code>lo</code> aur <code>hi</code> us hisse ke dono kinaare hain jahan jawaab <b>abhi bhi ho sakta hai</b>. Is hisse ko <b>search space</b> kehte hain. Shuru mein yeh poora array hai.</li>
+    <li><code>mid</code> us hisse ka beech wala index hai.</li>
+  </ul>
+  <p>Har chakkar mein <code>arr[mid]</code> ko <code>d</code> se milao. Teen hi cases ho sakte hain:</p>
+  <div class="tscroll"><table class="t">
+    <tr><th>Case</th><th>Iska matlab</th><th>Kya karna hai</th></tr>
+    <tr><td><code>arr[mid] &lt; d</code></td><td>mid aur uske baayein wale sab d se chhote hain</td><td><code>lo = mid + 1</code> (daayein jao)</td></tr>
+    <tr><td><code>arr[mid] &gt; d</code></td><td>mid aur uske daayein wale sab d se bade hain</td><td><code>hi = mid - 1</code> (baayein jao)</td></tr>
+    <tr><td>barabar</td><td>mil gaya</td><td><code>return mid</code></td></tr>
+  </table></div>
+  <p>Loop tab tak chalta hai jab tak <code>lo &lt;= hi</code>. Jis pal <code>lo</code> <code>hi</code> se aage nikal gaya, search space khaali ho gaya. Matlab <code>d</code> array mein hai hi nahi, aur jawaab <code>-1</code> hai.</p>
+
+  <p>Neeche ka program <code>n</code>, sorted array aur <code>d</code> padhta hai, aur <code>d</code> ka index print karta hai (na mile toh <code>-1</code>). Animation mein in inputs par bhi chala kar dekho: <code>d = 45</code> (hai hi nahi), <code>d = 10</code> (pehla), <code>d = 70</code> (aakhri).</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>7
+10 20 30 40 50 60 70
+50</pre></div>
+    <div><h4>Output</h4><pre>4</pre></div>
+  </div>
+
+  <div class="vz" data-viz="d06-binary-search"></div>
+
+<!--code:binary-search-->
+<div class="file">code/day06/binary-search.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-binary-search">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+int binarySearch(const vector&lt;int&gt;&amp; arr, int d) {
+    int lo = 0;
+    int hi = (int)arr.size() - 1;
+
+    while (lo &lt;= hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (arr[mid] &lt; d) {
+            lo = mid + 1;
+        } else if (arr[mid] &gt; d) {
+            hi = mid - 1;
+        } else {
+            return mid;
+        }
+    }
+    return -1;
+}
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+    vector&lt;int&gt; arr(n);
+    for (int i = 0; i &lt; n; i++) {
+        cin &gt;&gt; arr[i];
+    }
+    int d;
+    cin &gt;&gt; d;
+
+    cout &lt;&lt; binarySearch(arr, d) &lt;&lt; "\n";
+    return 0;
+}</code></pre>
+<!--/code-->
+
+  <h3>Zaroori lines</h3>
+  <ul>
+    <li><b>Line 5:</b> <code>const vector&lt;int&gt;&amp; arr</code>. <code>&amp;</code> ka matlab Day 5 mein dekha tha: array ki copy nahi banti. <code>const</code> ek vaada hai ki yeh function array ko sirf padhega, badlega nahi. Galti se badalne ki koshish ki toh compiler rok dega.</li>
+    <li><b>Line 7:</b> <code>(int)arr.size() - 1</code>. <code>size()</code> bina sign wala number deta hai. Khaali array par <code>size() - 1</code> −1 nahi, ek bahut bada number ban jaata hai. Isliye pehle <code>int</code> banao, phir ghatao.</li>
+    <li><b>Line 9:</b> <code>lo &lt;= hi</code>, sirf <code>&lt;</code> nahi. Jab <code>lo == hi</code> hai tab bhi ek element bacha hai jo abhi dekha nahi gaya.</li>
+    <li><b>Lines 12 aur 14:</b> <code>mid + 1</code> aur <code>mid - 1</code>. <code>mid</code> ko hum dekh chuke hain, use dobara search space mein rakhne ka koi kaam nahi.</li>
+  </ul>
+
+  <h3><code>mid = (lo + hi) / 2</code> kyun nahi?</h3>
+  <p>Ganit mein dono ek hi hain. Fark computer mein hai. <code>lo + hi</code> pehle joda jaata hai, aur woh jod <code>int</code> ki hadd (2,147,483,647) paar kar sakta hai:</p>
+<pre class="snip">lo = 1,500,000,000     hi = 2,000,000,000
+
+(lo + hi) / 2        →  lo + hi = 3,500,000,000   int mein nahi aata: overflow
+lo + (hi - lo) / 2   →  1,500,000,000 + 250,000,000 = 1,750,000,000   theek</pre>
+  <p><code>hi - lo</code> hamesha chhota hota hai, isliye doosra roop kabhi overflow nahi karta. Itna bada array kam milta hai, par binary search sirf array ke index par nahi chalta. Kai sawaalon mein <code>lo</code> aur <code>hi</code> khud jawaab ki range hote hain, jaise 1 se 2 × 10<sup>9</sup> (practice set ka Sqrt(x) aisa hi hai). Isliye aadat hi yeh daal lo: <b>hamesha <code>lo + (hi - lo) / 2</code></b>.</p>
+
+  <h3>Yeh itna tez kyun hai: O(log n)</h3>
+  <p>Har chakkar mein search space aadha ho jaata hai: n, n/2, n/4, … , 1. Sawaal yeh hai ki n ko kitni baar aadha karein ki 1 bache. Is ginti ko <b>log<sub>2</sub> n</b> kehte hain. "2 ki kaunsi power n hai" ka jawaab hi log hai.</p>
+  <div class="tscroll"><table class="t">
+    <tr><th>Array ka size</th><th>Linear search, sabse bura case</th><th>Binary search, sabse bura case</th></tr>
+    <tr><td>10</td><td>10 checks</td><td>4</td></tr>
+    <tr><td>1,000</td><td>1,000</td><td>10</td></tr>
+    <tr><td>10<sup>6</sup> (10 lakh)</td><td>10 lakh</td><td>20</td></tr>
+    <tr><td>10<sup>9</sup> (100 crore)</td><td>100 crore</td><td>30</td></tr>
+  </table></div>
+  <p>Array 1000 guna bada hua toh sirf 10 steps badhe. Yahi log ki taakat hai. <b>Time: O(log n). Space: O(1)</b>, sirf teen variables.</p>
+
+  <h3>Linear search ya binary search?</h3>
+  <p>Day 5 ka Find Element linear search tha: shuru se end tak ek ek dekho. Woh O(n) hai, par use sorted array nahi chahiye.</p>
+  <ul>
+    <li><b>Array sorted hai:</b> binary search. O(log n).</li>
+    <li><b>Sorted nahi hai aur ek hi baar dhoondhna hai:</b> linear search. Pehle sort karna O(n log n) lagta hai, jo ek linear search se mehenga hai.</li>
+    <li><b>Sorted nahi hai par hazaaron baar dhoondhna hai:</b> ek baar sort kar lo, phir har baar binary search.</li>
+  </ul>
+
+  <div class="callout">
+    <p><b>C++ mein bana banaya.</b> <code>&lt;algorithm&gt;</code> mein <code>binary_search</code>, <code>lower_bound</code> aur <code>upper_bound</code> hain. Interview mein binary search haath se likhwaya jaata hai, isliye pehle yeh loop ungliyon mein baitha lo. Aaj ke agle do sawaal isi loop ke do chhote badlaav hain.</p>
+  </div>
+
+  <h3>Aam galtiyan</h3>
+  <ul>
+    <li><code>lo = mid</code> ya <code>hi = mid</code> likhna (bina ± 1 ke). lo = 3, hi = 4 par mid = 3 aata hai. <code>lo = mid</code> kiya toh lo 3 hi raha. Kuch nahi badla, loop kabhi nahi rukega.</li>
+    <li><code>while (lo &lt; hi)</code> likhna. Ek element wala array, ya woh case jahan jawaab aakhri bache element par hai, chhoot jayega.</li>
+    <li>Bina sorted array par chala dena.</li>
+    <li><code>hi = n</code> se shuru karna. Tab <code>arr[mid]</code> array ke bahar padh sakta hai. Aakhri sahi index <code>n - 1</code> hai.</li>
+  </ul>
+</section>
+
+<!-- ================================================================ ceil and floor -->
+<section class="problem" id="ceil-floor" data-id="d06-ceil-floor" data-title="Ceil and Floor (Broken Economy)">
+  <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Ceil and Floor (Broken Economy)</h2></div>
+
+  <p>Ek desh mein sirf <code>n</code> tarah ke notes chalte hain. Unki values chhote se bade order mein di hain aur sab alag hain. Tumhe ek rakam <code>d</code> di gayi hai. Do cheezein batao:</p>
+  <ul>
+    <li><b>Ceil:</b> sabse chhota note jo <code>d</code> se bada ya barabar hai. Yaani <code>d</code> ke theek upar wala.</li>
+    <li><b>Floor:</b> sabse bada note jo <code>d</code> se chhota ya barabar hai. Yaani <code>d</code> ke theek neeche wala.</li>
+  </ul>
+  <p>Pehle ceil print karo, phir nayi line mein floor. Agar <code>d</code> khud ek note hai toh dono <code>d</code> hi hain.</p>
+  <p><b>Jab ceil ya floor hai hi nahi:</b> agar <code>d</code> sabse bade note se bhi bada hai toh ceil nahi hai. Agar sabse chhote se bhi chhota hai toh floor nahi hai. Aise mein uski jagah <code>-1</code> print karo. Pepcoding ke sawaal mein <code>d</code> hamesha range ke andar rehta hai. Bahar wale case ka yeh niyam is page ka apna hai, taaki program har input par saaf jawaab de.</p>
+  <p><b>Constraints:</b> 1 ≤ n ≤ 1000. Saari values aur <code>d</code> positive hain (1 se 10<sup>9</sup>), isliye <code>-1</code> kabhi asli jawaab nahi ho sakta.</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>10
+1 5 10 15 22 33 40 42 55 66
+34</pre></div>
+    <div><h4>Output</h4><pre>40
+33</pre></div>
+  </div>
+
+  <div class="tscroll"><table class="t">
+    <tr><th>Array</th><th>d</th><th>Ceil</th><th>Floor</th><th>Kyun</th></tr>
+    <tr><td>1 5 10 15 22 33 40 42 55 66</td><td>33</td><td>33</td><td>33</td><td>d khud array mein hai</td></tr>
+    <tr><td>1 5 10 15 22 33 40 42 55 66</td><td>70</td><td>-1</td><td>66</td><td>70 se bada koi note nahi</td></tr>
+    <tr><td>5 10 15 22</td><td>2</td><td>5</td><td>-1</td><td>2 se chhota koi note nahi</td></tr>
+  </table></div>
+
+  <div class="callout try"><p><b>Pehle khud try karo (15 minute).</b> Binary search chalao aur dhyan do: jab <code>d</code> array mein nahi hota, tab loop khatam hote waqt <code>lo</code> aur <code>hi</code> kahan khade hote hain? Aur raaste mein tumne kaun kaun si values dekhi thi?</p></div>
+
+  <details><summary>Hint 1</summary><div class="body"><p>Binary search mein jab <code>arr[mid] &lt; d</code> nikalta hai, toh <code>arr[mid]</code> ek aisi value hai jo d se chhoti hai. Kya yeh floor ho sakti hai? Aur jab <code>arr[mid] &gt; d</code> nikalta hai?</p></div></details>
+  <details><summary>Hint 2</summary><div class="body"><p>Do variable rakho. Chhoti value dikhe toh use floor mein likh lo aur daayein jao. Badi value dikhe toh use ceil mein likh lo aur baayein jao. Baad mein behtar value mili toh purani apne aap mit jayegi. Loop ke baad jo likha bacha hai, wahi jawaab hai.</p></div></details>
+
+  <details class="solution"><summary>Solution dekho (pehle khud try kar liya?)</summary><div class="body">
+    <h3>Soch: binary search jo candidate yaad rakhta hai</h3>
+    <p>Seedha tareeka: poora array ek baar chalo aur d ke dono taraf ki sabse paas wali values dhoondho. Yeh O(n) hai aur sorted hone ka koi fayda nahi uthata.</p>
+    <p>Behtar tareeka wahi binary search hai, bas ek badlaav ke saath. Aam binary search "nahi mila" par kuch yaad nahi rakhta. Yahan hum raaste mein dekhi hui har kaam ki value ko <b>candidate</b> (ummeedvaar) ki tarah yaad rakhte hain:</p>
+    <ul>
+      <li><code>arr[mid] &lt; d</code>: yeh value d ke neeche hai, toh <b>floor ka candidate</b> hai. Likh lo, phir daayein jao.</li>
+      <li><code>arr[mid] &gt; d</code>: yeh value d ke upar hai, toh <b>ceil ka candidate</b> hai. Likh lo, phir baayein jao.</li>
+      <li>barabar: dono ka jawaab d hi hai. Ruk jao.</li>
+    </ul>
+
+    <h3>Yeh sahi kyun hai?</h3>
+    <p>Floor wala case lo. <code>arr[mid] &lt; d</code> hai. Array sorted hai, toh mid ke baayein wali saari values <code>arr[mid]</code> se bhi chhoti hain, yaani d se <b>aur door</b>. Woh kabhi behtar floor nahi ho sakti. Behtar floor sirf daayein mil sakta hai, aur hum daayein hi ja rahe hain. Toh:</p>
+    <ul>
+      <li>Baayan hissa chhodne se koi behtar jawaab nahi chhoot-ta.</li>
+      <li>Aage jo bhi naya floor candidate milega, woh purane ke daayein hoga, yaani usse bada aur d ke zyada paas. Isliye bina soche <b>overwrite</b> kar sakte hain.</li>
+    </ul>
+    <p>Ceil ke liye yahi baat ulti taraf se. Loop khatam hone par dono variables mein sabse paas wali values bachi hoti hain.</p>
+    <p>Sample par chal kar dekho (d = 34): 22 dekha (floor = 22), 42 dekha (ceil = 42), 33 dekha (floor = 33), 40 dekha (ceil = 40). Search space khaali. Jawaab 40 aur 33.</p>
+
+    <div class="vz" data-viz="d06-ceil-floor"></div>
+
+<!--code:ceil-floor-->
+<div class="file">code/day06/ceil-floor.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-ceil-floor">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+    vector&lt;int&gt; arr(n);
+    for (int i = 0; i &lt; n; i++) {
+        cin &gt;&gt; arr[i];
+    }
+    int d;
+    cin &gt;&gt; d;
+
+    int lo = 0;
+    int hi = n - 1;
+    int ceilVal = -1;
+    int floorVal = -1;
+
+    while (lo &lt;= hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (arr[mid] &lt; d) {
+            floorVal = arr[mid];
+            lo = mid + 1;
+        } else if (arr[mid] &gt; d) {
+            ceilVal = arr[mid];
+            hi = mid - 1;
+        } else {
+            ceilVal = arr[mid];
+            floorVal = arr[mid];
+            break;
+        }
+    }
+
+    cout &lt;&lt; ceilVal &lt;&lt; "\n";
+    cout &lt;&lt; floorVal &lt;&lt; "\n";
+    return 0;
+}</code></pre>
+<!--/code-->
+
+    <h3>Zaroori lines</h3>
+    <ul>
+      <li><b>Lines 17 aur 18:</b> dono <code>-1</code> se shuru. Agar loop mein kabhi koi badi value dikhi hi nahi, toh <code>ceilVal</code> −1 hi rahega aur wahi "ceil nahi hai" ka jawaab ban jayega. Alag se koi <code>if</code> nahi likhna pada.</li>
+      <li><b>Lines 23 aur 24:</b> pehle yaad rakho, phir aage badho. Sirf <code>lo = mid + 1</code> likha toh yeh aam binary search ban jayega jo kuch yaad nahi rakhta.</li>
+      <li><b>Lines 29 se 31:</b> d mil gaya toh dono jawaab wahi hain. <code>break</code> isliye ki isse behtar kuch ho hi nahi sakta.</li>
+      <li><b>Lines 35 aur 36:</b> sawaal ceil pehle maangta hai, floor baad mein.</li>
+      <li>Variables ka naam <code>ceilVal</code> aur <code>floorVal</code> hai, <code>ceil</code> aur <code>floor</code> nahi. <code>&lt;cmath&gt;</code> mein in naamon ke functions pehle se hain. Naam alag rakhne se padhne wale ko koi uljhan nahi hoti.</li>
+    </ul>
+
+    <h3>Complexity</h3>
+    <p><b>Time: O(log n).</b> Loop wahi binary search ka hai, bas har chakkar mein ek value likhne ka fixed kaam aur jud gaya. <b>Space: O(1).</b></p>
+
+    <h3>Aam galtiyan aur edge cases</h3>
+    <ul>
+      <li>Ceil aur floor ko ulta likh dena. Yaad rakho: chhoti value (<code>arr[mid] &lt; d</code>) neeche wali hai, toh floor.</li>
+      <li>Candidates ko <code>0</code> se shuru karna. Tab "nahi mila" aur "jawaab 0 hai" mein fark nahi dikhega.</li>
+      <li><b>d range ke bahar:</b> upar ki table ki doosri aur teesri line. Animation mein <code>d = 70</code> daal kar dekho: loop sirf daayein jaata hai, <code>ceilVal</code> ko kabhi kuch milta hi nahi.</li>
+      <li><b>Ek hi element:</b> <code>[8]</code> aur d = 3 par ceil 8, floor −1.</li>
+      <li><b>Negative values bhi ho sakti hon:</b> tab <code>-1</code> asli jawaab se takra sakta hai. Us haal mein value ki jagah <b>index</b> yaad rakho (index kabhi negative nahi hota), ya ek alag <code>bool</code> rakho.</li>
+    </ul>
+
+    <div class="callout">
+      <p><b>Yeh pattern yaad rakho:</b> "binary search chalao aur raaste mein best candidate likhte jao". Square root nikalna, sabse chhoti speed jisse kaam time par ho jaye, sabse pehla kharab version: yeh sab isi dhaanche par bante hain. STL ka <code>lower_bound</code> asal mein ceil ka index hi lautata hai.</p>
+    </div>
+  </div></details>
+</section>
+
+<!-- ================================================================ first and last index -->
+<section class="problem" id="first-last-index" data-id="d06-first-last-index" data-title="First and Last Index">
+  <div class="sec-head"><span class="kind problem">Sawaal</span><h2>First and Last Index</h2></div>
+
+  <p>Ek sorted array diya hai jisme values <b>dobara</b> aa sakti hain, aur ek value <code>d</code>. Array mein <code>d</code> jis index par pehli baar aata hai woh print karo, phir nayi line mein jis index par aakhri baar aata hai woh. Agar <code>d</code> array mein nahi hai toh dono ke liye <code>-1</code>.</p>
+  <p><b>Constraints:</b> 1 ≤ n ≤ 10<sup>5</sup>. Array chhote se bade order mein hai.</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>10
+1 5 10 15 22 33 33 33 40 42
+33</pre></div>
+    <div><h4>Output</h4><pre>5
+7</pre></div>
+  </div>
+
+  <div class="callout try"><p><b>Pehle khud try karo (20 minute).</b> Aam binary search yahan index 7 lauta deta hai. Woh ek 33 hai, par pehla nahi. Socho: match milne ke baad kya karein ki pehla wala mil jaye, aur phir bhi kaam O(log n) rahe?</p></div>
+
+  <details><summary>Hint 1</summary><div class="body"><p>Match milne par <code>return</code> mat karo. Us index ko ek variable mein likh lo. Phir socho: pehla <code>d</code> is index par hai ya iske kis taraf ho sakta hai?</p></div></details>
+  <details><summary>Hint 2</summary><div class="body"><p>Pehle index ke liye: match par <code>ans = mid</code> aur <code>hi = mid - 1</code>, yaani baayein dhoondhte raho. Aakhri index ke liye: match par <code>ans = mid</code> aur <code>lo = mid + 1</code>. Do alag binary search likho.</p></div></details>
+
+  <details class="solution"><summary>Solution dekho (pehle khud try kar liya?)</summary><div class="body">
+    <h3>Tareeka 1: ek match dhoondho, phir dono taraf chalo (dheema)</h3>
+    <p>Sabse pehle yahi sujhta hai: binary search se koi ek <code>d</code> dhoondh lo, phir wahan se baayein chalte jao jab tak <code>d</code> milta rahe, aur phir daayein.</p>
+    <p>Yeh sahi jawaab deta hai, par sabse bure case mein O(n) hai. Maan lo array mein 10 lakh elements hain aur <b>sab</b> 33 hain. Binary search pehle hi step mein beech wala 33 de dega. Phir tumhe 5 lakh kadam baayein aur 5 lakh kadam daayein chalna padega. Binary search ka poora fayda khatam.</p>
+
+    <h3>Tareeka 2: match ke baad bhi binary search hi chalao</h3>
+    <p>Pichhle sawaal ki soch yahan phir kaam aati hai: match ko <b>candidate</b> maano aur dhoondhte raho.</p>
+    <p><b>Pehla index.</b> <code>arr[mid] == d</code> mila. Pehla <code>d</code> ya toh yahi hai, ya iske baayein kahin hai. Daayein toh ho hi nahi sakta. Toh <code>ans = mid</code> likho aur <code>hi = mid - 1</code> karke baayein dhoondho.</p>
+    <ul>
+      <li>Baayein ek aur <code>d</code> mila: uska index chhota hai, <code>ans</code> overwrite ho jayega.</li>
+      <li>Nahi mila: <code>ans</code> waisa hi rahega, aur wahi pehla tha.</li>
+    </ul>
+    <p><b>Aakhri index.</b> Bilkul wahi, bas ulti taraf: match par <code>ans = mid</code> aur <code>lo = mid + 1</code>.</p>
+    <p>Dono functions mein sirf <b>ek line</b> alag hai. Baaki sab wahi binary search hai jo upar lesson mein tha.</p>
+
+    <div class="vz" data-viz="d06-first-last-index"></div>
+
+<!--code:first-last-index-->
+<div class="file">code/day06/first-last-index.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-first-last-index">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+int firstIndex(const vector&lt;int&gt;&amp; arr, int d) {
+    int lo = 0;
+    int hi = (int)arr.size() - 1;
+    int ans = -1;
+
+    while (lo &lt;= hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (arr[mid] &lt; d) {
+            lo = mid + 1;
+        } else if (arr[mid] &gt; d) {
+            hi = mid - 1;
+        } else {
+            ans = mid;
+            hi = mid - 1;
+        }
+    }
+    return ans;
+}
+
+int lastIndex(const vector&lt;int&gt;&amp; arr, int d) {
+    int lo = 0;
+    int hi = (int)arr.size() - 1;
+    int ans = -1;
+
+    while (lo &lt;= hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (arr[mid] &lt; d) {
+            lo = mid + 1;
+        } else if (arr[mid] &gt; d) {
+            hi = mid - 1;
+        } else {
+            ans = mid;
+            lo = mid + 1;
+        }
+    }
+    return ans;
+}
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+    vector&lt;int&gt; arr(n);
+    for (int i = 0; i &lt; n; i++) {
+        cin &gt;&gt; arr[i];
+    }
+    int d;
+    cin &gt;&gt; d;
+
+    cout &lt;&lt; firstIndex(arr, d) &lt;&lt; "\n";
+    cout &lt;&lt; lastIndex(arr, d) &lt;&lt; "\n";
+    return 0;
+}</code></pre>
+<!--/code-->
+
+    <h3>Zaroori lines</h3>
+    <ul>
+      <li><b>Line 8:</b> <code>ans = -1</code>. Agar <code>d</code> kabhi mila hi nahi, toh yahi −1 lautega. "Nahi hai" wala case apne aap sambhal gaya.</li>
+      <li><b>Lines 17 aur 18:</b> match par yaad rakho aur <b>baayein</b> jao. Yahan <code>return mid</code> hota toh yeh aam binary search ban jaata.</li>
+      <li><b>Lines 36 aur 37:</b> wahi, par <b>daayein</b> jao. Line 18 aur line 37 hi dono functions ka poora fark hain.</li>
+      <li><b>Line 21:</b> <code>return</code> loop ke baad hai. Loop poora chalta hai, beech mein kahin nahi rukta.</li>
+    </ul>
+
+    <h3>Complexity</h3>
+    <p><b>Time: O(log n).</b> Do binary search hain, har ek O(log n). 2 × log n bhi O(log n) hi hai. Saare elements barabar hon tab bhi 10 lakh ke array par lagbhag 40 steps lagte hain, 10 lakh nahi.</p>
+    <p><b>Space: O(1).</b></p>
+
+    <div class="callout ok"><p><b>Ek muft ka jawaab.</b> Sorted array mein <code>d</code> kitni baar aaya? <code>last - first + 1</code> (jab <code>first</code> −1 na ho). Ginne ke liye chalna nahi pada. Sample mein 7 − 5 + 1 = 3.</p></div>
+
+    <h3>Aam galtiyan aur edge cases</h3>
+    <ul>
+      <li>Match par <code>hi = mid</code> likhna (<code>mid - 1</code> ki jagah). lo = hi = mid ho gaya toh kuch nahi badlega aur loop kabhi nahi rukega. <code>mid</code> ko <code>ans</code> mein bacha liya hai, toh use search space se nikaal dena theek hai.</li>
+      <li>Dono functions mein ek hi taraf chale jaana. Tab dono lines mein same index chhapega.</li>
+      <li><b>Saare elements barabar:</b> <code>[7, 7, 7, 7, 7]</code>, d = 7 par jawaab 0 aur 4.</li>
+      <li><b>d ek hi baar hai:</b> pehla aur aakhri index same aayega.</li>
+      <li><b>d nahi hai:</b> −1 aur −1. Animation mein <code>d = 20</code> try karo.</li>
+    </ul>
+
+    <p><b>Khud karo:</b> dono functions ko ek function mein milao jo ek extra <code>bool findFirst</code> parameter leta hai. Sirf match wali branch mein ek <code>if</code> lagega.</p>
+  </div></details>
+</section>
+
+<!-- ================================================================ 2-D arrays -->
+<section class="lesson" id="two-d-arrays" data-id="d06-two-d-arrays" data-title="2-D Arrays">
+  <div class="sec-head"><span class="kind lesson">Lesson</span><h2>2-D Arrays: rows aur columns ki table</h2></div>
+
+  <p>Ab tak array ek line thi. Par bahut sa data table jaisa hota hai: marksheet (students × subjects), chess board, photo ke pixels, game ka naksha. Iske liye <b>2-D array</b> hai, jise <b>matrix</b> bhi kehte hain.</p>
+  <p>2-D array mein har dabbe ka pata do numbers se banta hai: <b>row</b> aur <b>column</b>. Dono 0 se shuru hote hain. <code>arr[i][j]</code> ka matlab hai row <code>i</code>, column <code>j</code>. Pehla bracket hamesha row.</p>
+<pre class="snip">            column 0   column 1   column 2
+row 0          11         12         13
+row 1          21         22         23
+
+arr[1][2] = 23        n = 2 rows,  m = 3 columns</pre>
+
+  <h3>C++ mein banana: vector ka vector</h3>
+<pre class="snip"><code class="language-cpp">vector&lt;vector&lt;int&gt;&gt; arr(n, vector&lt;int&gt;(m));
+//     │                │  └── har row kaisi hai: m ints ka vector (sab 0)
+//     │                └── kitni rows
+//     └── aisa vector jiska har element khud ek vector&lt;int&gt; hai</code></pre>
+  <p>Ise aise padho: "<code>arr</code> <b>rows ka vector</b> hai. Usme <code>n</code> rows hain, aur har row <code>m</code> ints ka vector hai." Isiliye:</p>
+  <ul>
+    <li><code>arr.size()</code> rows ki ginti hai (<code>n</code>).</li>
+    <li><code>arr[i]</code> ek poori row hai, yaani ek <code>vector&lt;int&gt;</code>.</li>
+    <li><code>arr[0].size()</code> ek row ki lambai, yaani columns ki ginti hai (<code>m</code>).</li>
+    <li><code>arr[i][j]</code>: pehle row <code>i</code> nikali, phir us row ka <code>j</code>-th element.</li>
+  </ul>
+
+  <h3>Memory mein yeh kaisa dikhta hai</h3>
+  <p>Day 5 mein dekha tha ki <code>vector</code> apne elements heap par rakhta hai. Yahan har row khud ek vector hai, toh har row ka <b>apna alag</b> heap block hai. Bahar wala vector bas yeh yaad rakhta hai ki kaunsi row kahan hai.</p>
+<pre class="snip">vector&lt;vector&lt;int&gt;&gt; arr(2, vector&lt;int&gt;(3));
+
+arr (bahar wala vector)             heap par, har row alag jagah
+┌─────────┐
+│ row 0 ──┼──────────►  [ 11 | 12 | 13 ]
+│ row 1 ──┼──────────►  [ 21 | 22 | 23 ]
+└─────────┘
+Rows ka ek doosre ke paas hona zaroori nahi.
+
+
+int a[2][3];                        C wala raw 2-D array
+
+[ 11 | 12 | 13 | 21 | 22 | 23 ]     ek hi lagataar block
+  └── row 0 ───┘ └── row 1 ───┘     pehle poori row 0, phir row 1 (row-major)
+
+a[i][j] is block ka (i * 3 + j)-th dabba hai.</pre>
+
+  <div class="tscroll"><table class="t">
+    <tr><th>Baat</th><th>Raw 2-D array</th><th>Vector ka vector</th></tr>
+    <tr><td>Likhte kaise hain</td><td><code>int a[3][4];</code></td><td><code>vector&lt;vector&lt;int&gt;&gt; arr(3, vector&lt;int&gt;(4));</code></td></tr>
+    <tr><td>Memory</td><td>Ek lagataar block, row-major order</td><td>Bahar wala vector, aur har row ka alag block</td></tr>
+    <tr><td>Size kab tay hota hai</td><td>Compile time par (standard C++ mein size fixed number hona chahiye)</td><td>Run time par. <code>n</code> aur <code>m</code> input se aa sakte hain.</td></tr>
+    <tr><td>Apna size pata hai?</td><td>Function mein bhejte hi rows ki ginti kho jaati hai. Alag se bhejni padti hai.</td><td>Haan: <code>arr.size()</code>, <code>arr[0].size()</code></td></tr>
+    <tr><td>Function ko bhejna</td><td><code>void f(int a[][4], int n)</code>: columns ki ginti likhni hi padti hai</td><td><code>void f(vector&lt;vector&lt;int&gt;&gt;&amp; arr)</code>: kisi bhi size ke liye chalta hai</td></tr>
+    <tr><td>Alag lambai ki rows</td><td>Nahi ho sakti</td><td>Ho sakti hain. Har row apna vector hai.</td></tr>
+    <tr><td>Speed</td><td>Thodi tez (sab ek jagah hai)</td><td>Har access mein ek kadam zyada. Interview ke sawaalon mein fark nahi padta.</td></tr>
+  </table></div>
+  <div class="callout ok"><p><b>Niyam:</b> is course mein 2-D array hamesha <code>vector&lt;vector&lt;int&gt;&gt;</code> hoga. Raw array ki picture isliye dikhayi ki C code padhte waqt aur "row-major" shabd sunte waqt tum atko nahi.</p></div>
+
+  <h3>Bharna aur print karna: do loops</h3>
+  <p>Table par chalne ke liye nested loop lagta hai. <b>Bahar ka loop row chunta hai, andar ka loop us row ke columns par chalta hai.</b> Input bhi isi order mein aata hai: pehle poori row 0, phir row 1.</p>
+  <p>Neeche ka program <code>n</code> aur <code>m</code> padhta hai, phir <code>n × m</code> numbers, aur table ko wapas print karta hai. Print ka kaam ek function <code>display</code> karta hai.</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>2 3
+11 12 13
+21 22 23</pre></div>
+    <div><h4>Output</h4><pre>11 12 13
+21 22 23</pre></div>
+  </div>
+
+  <div class="vz" data-viz="d06-matrix-2d"></div>
+
+<!--code:matrix-2d-->
+<div class="file">code/day06/matrix-2d.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-matrix-2d">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+void display(const vector&lt;vector&lt;int&gt;&gt;&amp; arr) {
+    int n = (int)arr.size();
+    int m = (int)arr[0].size();
+    for (int i = 0; i &lt; n; i++) {
+        for (int j = 0; j &lt; m; j++) {
+            cout &lt;&lt; arr[i][j] &lt;&lt; " ";
+        }
+        cout &lt;&lt; "\n";
+    }
+}
+
+int main() {
+    int n, m;
+    cin &gt;&gt; n &gt;&gt; m;
+
+    vector&lt;vector&lt;int&gt;&gt; arr(n, vector&lt;int&gt;(m));
+    for (int i = 0; i &lt; n; i++) {
+        for (int j = 0; j &lt; m; j++) {
+            cin &gt;&gt; arr[i][j];
+        }
+    }
+
+    display(arr);
+    return 0;
+}</code></pre>
+<!--/code-->
+
+  <h3>Zaroori lines</h3>
+  <ul>
+    <li><b>Line 5:</b> <code>const vector&lt;vector&lt;int&gt;&gt;&amp; arr</code>. <code>&amp;</code> ke bina poori table ki copy banti: bahar wala vector, har row, har int. 1000 × 1000 ki table par yeh 10 lakh ints ki copy hai, har call par. <code>&amp;</code> lagane se kuch copy nahi hota. <code>const</code> batata hai ki <code>display</code> sirf padhega.</li>
+    <li><b>Lines 6 aur 7:</b> function ko <code>n</code> aur <code>m</code> alag se bhejne nahi pade. Table apna size khud jaanti hai. Dhyan rahe: <code>arr[0]</code> tabhi padh sakte ho jab kam se kam ek row ho.</li>
+    <li><b>Line 20:</b> table yahin banti hai, <code>n</code> aur <code>m</code> padhne ke <b>baad</b>. <code>vector&lt;int&gt;(m)</code> apne saare ints 0 se bhar deta hai. Raw array aisa nahi karta, usme kachra hota hai.</li>
+    <li><b>Lines 21 se 25:</b> rows bahar, columns andar. <code>cin &gt;&gt; arr[i][j]</code> input ka agla number us dabbe mein rakh deta hai.</li>
+    <li><b>Line 12:</b> nayi line andar wale loop ke baad, bahar wale loop ke andar. Ek row, ek line.</li>
+  </ul>
+  <p>Jo function table ko <b>badalta</b> hai (jaise use bharne wala), uska parameter bina <code>const</code> ke hota hai: <code>vector&lt;vector&lt;int&gt;&gt;&amp; arr</code>. Kal ke rotate wale sawaalon mein yeh aayega.</p>
+
+  <h3>Cost</h3>
+  <p>Table banana, bharna aur print karna, teenon <b>O(n × m)</b> hain: har dabbe par ek baar jaana padta hai. Memory bhi O(n × m). Kisi ek dabbe <code>arr[i][j]</code> tak pahunchna O(1) hai.</p>
+
+  <h3>Aam galtiyan</h3>
+  <ul>
+    <li><code>arr[i, j]</code> likhna. C++ mein yeh <code>arr[j]</code> ban jaata hai (comma operator), yaani poori row. Hamesha do alag bracket: <code>arr[i][j]</code>.</li>
+    <li><code>n</code> aur <code>m</code> ko ulta kar dena. Square matrix par yeh galti chhupi rehti hai, isliye hamesha ek 2 × 3 jaisi table par test karo.</li>
+    <li><code>vector&lt;vector&lt;int&gt;&gt; arr;</code> likh kar seedha <code>arr[0][0]</code> padhna. Bina size ka vector khaali hota hai. Usme koi row hai hi nahi, program crash karega.</li>
+    <li>Function mein <code>&amp;</code> bhool jaana. Program sahi chalega par har call par poori table copy hogi. Aur agar function table badalta hai, toh badlaav copy mein hoga aur asli table waisi ki waisi rahegi.</li>
+  </ul>
+</section>
+
+<!-- ================================================================ matrix multiplication -->
+<section class="problem" id="matrix-multiplication" data-id="d06-matrix-multiplication" data-title="Matrix Multiplication">
+  <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Matrix Multiplication</h2></div>
+
+  <p>Do matrix di hain. Pehle <code>n1</code> aur <code>m1</code>, phir pehli matrix ke <code>n1 × m1</code> numbers. Phir <code>n2</code> aur <code>m2</code>, phir doosri matrix ke <code>n2 × m2</code> numbers.</p>
+  <p>Agar dono ka guna ho sakta hai toh product matrix print karo: har row ek line mein, numbers ke beech space. Agar nahi ho sakta toh sirf <code>Invalid input</code> print karo.</p>
+  <p><b>Guna ka niyam:</b> product ke row <code>i</code>, column <code>j</code> wale dabbe mein pehli matrix ki row <code>i</code> aur doosri matrix ke column <code>j</code> ka "guna karke jodo" aata hai. Neeche sample mein 16 aise bana: 4×1 + 5×0 + 6×2.</p>
+  <p><b>Constraints:</b> 1 ≤ n1, m1, n2, m2 ≤ 100. Values chhoti hain, jawaab <code>int</code> mein aa jaata hai.</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>2 3
+1 2 3
+4 5 6
+3 2
+1 0
+0 1
+2 1</pre></div>
+    <div><h4>Output</h4><pre>7 5
+16 11</pre></div>
+  </div>
+  <div class="io">
+    <div><h4>Input (guna nahi ho sakta)</h4><pre>2 3
+1 2 3
+4 5 6
+2 2
+1 0
+0 1</pre></div>
+    <div><h4>Output</h4><pre>Invalid input</pre></div>
+  </div>
+
+  <div class="callout try"><p><b>Pehle khud try karo (20 minute).</b> Pehle kaagaz par sample ke chaaron jawaab haath se nikalo. Dekho ki ek jawaab banane mein kaunse index saath saath chalte hain. Phir socho: guna kab ho hi nahi sakta, aur jawaab ki matrix kitni badi hogi?</p></div>
+
+  <details><summary>Hint 1</summary><div class="body"><p>Pehli matrix ki ek row mein <code>m1</code> numbers hain. Doosri matrix ke ek column mein <code>n2</code> numbers hain. In dono ko jodi bana kar guna karna hai. Jodi tabhi banegi jab dono ginti barabar hon.</p></div></details>
+  <details><summary>Hint 2</summary><div class="body"><p>Teen loops: <code>i</code> jawaab ki row chunta hai, <code>j</code> jawaab ka column, aur <code>k</code> row aur column par saath saath chalta hai: <code>prd[i][j] += a[i][k] * b[k][j]</code>. Jawaab ka size <code>n1 × m2</code> hai.</p></div></details>
+
+  <details class="solution"><summary>Solution dekho (pehle khud try kar liya?)</summary><div class="body">
+    <h3>Soch: row guna column</h3>
+    <p>Jawaab ka har dabba ek <b>row</b> aur ek <b>column</b> se banta hai. Row pehli matrix se aati hai, column doosri se. Dono ko saath saath chalo, jodiyon ka guna karo, sab jod do.</p>
+<pre class="snip">        a                 b              prd
+
+   [ 1  2  3 ]        [ 1  0 ]
+   [ 4  5  6 ]   ×    [ 0  1 ]    =    [  7   5 ]
+                      [ 2  1 ]         [ 16  11 ]
+
+prd[1][0]  =  a ki row 1  ×  b ka column 0
+           =  4×1  +  5×0  +  6×2
+           =  4 + 0 + 12  =  16</pre>
+
+    <h3>Size ka niyam</h3>
+    <p><code>a</code> ki row mein <code>m1</code> numbers hain. <code>b</code> ke column mein <code>n2</code> numbers hain. Har number ko ek saathi chahiye, toh <b><code>m1 == n2</code></b> hona zaroori hai. Nahi hai toh guna ka koi matlab hi nahi banta.</p>
+    <p>Jawaab mein <code>a</code> ki har row ke liye ek row hai aur <code>b</code> ke har column ke liye ek column. Toh jawaab <b><code>n1 × m2</code></b> ka hai.</p>
+<pre class="snip">(n1 × m1)  ×  (n2 × m2)
+      └────────┘          andar wale barabar hone chahiye:  m1 == n2
+  └──────────────────┘    bahar wale jawaab ka size hain:   n1 × m2
+
+(2 × 3) × (3 × 2)  →  theek hai, jawaab 2 × 2
+(2 × 3) × (2 × 2)  →  3 != 2, Invalid input</pre>
+    <p>Isi wajah se matrix mein <code>a × b</code> aur <code>b × a</code> ek cheez nahi hain. Kai baar ek ho sakta hai aur doosra nahi.</p>
+
+    <h3>Teen loops, teen kaam</h3>
+    <ul>
+      <li><code>i</code> (0 se n1 − 1): jawaab ki kaunsi row bhar rahe hain, aur <code>a</code> ki kaunsi row lagegi.</li>
+      <li><code>j</code> (0 se m2 − 1): jawaab ka kaunsa column, aur <code>b</code> ka kaunsa column lagega.</li>
+      <li><code>k</code> (0 se m1 − 1): row mein daayein aur column mein neeche, dono par <b>ek saath</b> chalta hai. Isiliye <code>k</code> <code>a</code> mein column ki jagah baitha hai (<code>a[i][k]</code>) aur <code>b</code> mein row ki jagah (<code>b[k][j]</code>).</li>
+    </ul>
+
+    <div class="vz" data-viz="d06-matrix-multiplication"></div>
+
+<!--code:matrix-multiplication-->
+<div class="file">code/day06/matrix-multiplication.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-matrix-multiplication">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+int main() {
+    int n1, m1;
+    cin &gt;&gt; n1 &gt;&gt; m1;
+    vector&lt;vector&lt;int&gt;&gt; a(n1, vector&lt;int&gt;(m1));
+    for (int i = 0; i &lt; n1; i++) {
+        for (int j = 0; j &lt; m1; j++) {
+            cin &gt;&gt; a[i][j];
+        }
+    }
+
+    int n2, m2;
+    cin &gt;&gt; n2 &gt;&gt; m2;
+    vector&lt;vector&lt;int&gt;&gt; b(n2, vector&lt;int&gt;(m2));
+    for (int i = 0; i &lt; n2; i++) {
+        for (int j = 0; j &lt; m2; j++) {
+            cin &gt;&gt; b[i][j];
+        }
+    }
+
+    if (m1 != n2) {
+        cout &lt;&lt; "Invalid input" &lt;&lt; "\n";
+        return 0;
+    }
+
+    vector&lt;vector&lt;int&gt;&gt; prd(n1, vector&lt;int&gt;(m2));
+    for (int i = 0; i &lt; n1; i++) {
+        for (int j = 0; j &lt; m2; j++) {
+            for (int k = 0; k &lt; m1; k++) {
+                prd[i][j] += a[i][k] * b[k][j];
+            }
+        }
+    }
+
+    for (int i = 0; i &lt; n1; i++) {
+        for (int j = 0; j &lt; m2; j++) {
+            cout &lt;&lt; prd[i][j] &lt;&lt; " ";
+        }
+        cout &lt;&lt; "\n";
+    }
+    return 0;
+}</code></pre>
+<!--/code-->
+
+    <h3>Zaroori lines</h3>
+    <ul>
+      <li><b>Line 24:</b> check dono matrix padhne ke <b>baad</b> hai. Input poora padh liya, phir faisla. <code>return 0</code> program ko wahin khatam kar deta hai.</li>
+      <li><b>Line 29:</b> <code>prd</code> ka size <code>n1 × m2</code>. <code>vector&lt;int&gt;(m2)</code> har dabbe ko 0 se bharta hai, isliye line 33 mein seedha <code>+=</code> chal jaata hai. Raw array hota toh pehle khud 0 rakhna padta.</li>
+      <li><b>Line 32:</b> <code>k</code> <code>m1</code> tak jaata hai. <code>m1</code> aur <code>n2</code> barabar hain (line 24 ne pakka kiya), toh <code>n2</code> likhte tab bhi wahi hota.</li>
+      <li><b>Line 33:</b> <code>+=</code>, sirf <code>=</code> nahi. Har <code>k</code> ek guna jodta hai. <code>=</code> likhoge toh sirf aakhri guna bachega.</li>
+    </ul>
+    <p>Dono matrix padhne ka code ek jaisa hai (lines 8 se 13 aur 17 se 22). Practice ke liye ise ek function <code>readMatrix</code> mein nikaal kar dekho jo matrix ko reference se leta hai.</p>
+
+    <h3>Complexity</h3>
+    <p><b>Time: O(n1 × m2 × m1).</b> Jawaab mein n1 × m2 dabbe hain aur har dabbe ke liye m1 guna hote hain. Sample mein 2 × 2 × 3 = 12 guna. Dono matrix n × n ki hon toh yeh O(n³) hai.</p>
+    <p><b>Space: O(n1 × m2)</b>, jawaab ki matrix ke liye.</p>
+
+    <h3>Aam galtiyan</h3>
+    <ul>
+      <li><code>n1 == n2</code> ya <code>m1 == m2</code> check kar lena. Sahi check <b>andar wale do</b> hain: <code>m1</code> aur <code>n2</code>.</li>
+      <li><code>prd</code> ko <code>n1 × m1</code> ya <code>n2 × m2</code> ka bana dena. Jawaab ka size <b>bahar wale do</b> hain.</li>
+      <li><code>a[i][k] * b[j][k]</code> likh dena. <code>b</code> mein <code>k</code> row ki jagah aata hai, kyunki hum uske column mein neeche chal rahe hain.</li>
+      <li>Jawaab ko <code>a</code> mein hi likhte jaana. <code>a</code> ki purani values aage ke dabbon ke liye chahiye. Isliye hamesha nayi matrix.</li>
+      <li><b>Overflow:</b> badi values par ek dabba <code>int</code> se bahar ja sakta hai. Tab <code>prd</code> ko <code>long long</code> ka banao.</li>
+    </ul>
+  </div></details>
+</section>
+
+<!-- ================================================================ wave traversal -->
+<section class="problem" id="wave-traversal" data-id="d06-wave-traversal" data-title="Wave Traversal">
+  <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Wave Traversal (The State of Wakanda 1)</h2></div>
+
+  <p>Ek <code>n × m</code> matrix di hai. Use <b>column by column</b> print karo, lehar ki tarah: pehla column upar se neeche, doosra neeche se upar, teesra phir upar se neeche, aur aise hi aage. Har number nayi line mein.</p>
+  <p>Index ki bhasha mein: even index wale column (0, 2, 4 …) upar se neeche, odd index wale (1, 3, 5 …) neeche se upar.</p>
+  <p><b>Constraints:</b> 1 ≤ n, m ≤ 100.</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>3 4
+11 12 13 14
+21 22 23 24
+31 32 33 34</pre></div>
+    <div><h4>Output</h4><pre>11
+21
+31
+32
+22
+12
+13
+23
+33
+34
+24
+14</pre></div>
+  </div>
+
+  <div class="callout try"><p><b>Pehle khud try karo (10 minute).</b> Lesson mein bahar ka loop row ka tha. Yahan pehle poora column khatam karna hai. Toh bahar ka loop kiska hoga?</p></div>
+
+  <details><summary>Hint 1</summary><div class="body"><p>Bahar ka loop column <code>j</code> ka, andar ka loop row <code>i</code> ka. Dabbe ka pata phir bhi <code>arr[i][j]</code> hi rahega: row pehle, column baad mein. Sirf loops ka order badla hai.</p></div></details>
+  <details><summary>Hint 2</summary><div class="body"><p>Disha <code>j</code> se tay hoti hai. <code>j % 2 == 0</code> hai toh <code>i</code> ko 0 se n − 1 chalao. Warna <code>i</code> ko n − 1 se 0 tak <b>ulta</b> chalao.</p></div></details>
+
+  <details class="solution"><summary>Solution dekho (pehle khud try kar liya?)</summary><div class="body">
+    <h3>Soch</h3>
+    <p>Do baatein hain. Pehli: jo cheez <b>dheere</b> badalti hai woh bahar ke loop mein jaati hai. Yahan ek poore column tak <code>j</code> wahi rehta hai aur <code>i</code> badalta hai. Toh <code>j</code> bahar, <code>i</code> andar.</p>
+    <p>Doosri: disha har column par palat-ti hai. Jo cheez "ek baar yeh, ek baar woh" hoti hai, uske liye <b>even / odd</b> (parity) dekhna sabse seedha tareeka hai: <code>j % 2</code>.</p>
+<pre class="snip">column:   0     1     2     3
+          ↓     ↑     ↓     ↑
+         11    12    13    14
+         21    22    23    24
+         31    32    33    34</pre>
+
+    <div class="vz" data-viz="d06-wave-traversal"></div>
+
+<!--code:wave-traversal-->
+<div class="file">code/day06/wave-traversal.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-wave-traversal">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+int main() {
+    int n, m;
+    cin &gt;&gt; n &gt;&gt; m;
+    vector&lt;vector&lt;int&gt;&gt; arr(n, vector&lt;int&gt;(m));
+    for (int i = 0; i &lt; n; i++) {
+        for (int j = 0; j &lt; m; j++) {
+            cin &gt;&gt; arr[i][j];
+        }
+    }
+
+    for (int j = 0; j &lt; m; j++) {
+        if (j % 2 == 0) {
+            for (int i = 0; i &lt; n; i++) {
+                cout &lt;&lt; arr[i][j] &lt;&lt; "\n";
+            }
+        } else {
+            for (int i = n - 1; i &gt;= 0; i--) {
+                cout &lt;&lt; arr[i][j] &lt;&lt; "\n";
+            }
+        }
+    }
+    return 0;
+}</code></pre>
+<!--/code-->
+
+    <h3>Zaroori lines</h3>
+    <ul>
+      <li><b>Line 15:</b> bahar ka loop <code>j</code> ka hai aur <code>m</code> tak jaata hai. Columns <code>m</code> hain, rows <code>n</code>.</li>
+      <li><b>Line 16:</b> <code>j % 2 == 0</code> disha chunta hai.</li>
+      <li><b>Line 21:</b> ulta loop <code>n - 1</code> se shuru hota hai (aakhri sahi row) aur <code>i &gt;= 0</code> tak chalta hai, taaki row 0 bhi print ho.</li>
+      <li><b>Lines 18 aur 22:</b> dono jagah <code>arr[i][j]</code> hi hai. Loops ka order badalne se bracket ka order nahi badalta.</li>
+    </ul>
+
+    <h3>Complexity</h3>
+    <p><b>Time: O(n × m).</b> Har dabba theek ek baar print hota hai. <b>Space: O(1)</b> extra.</p>
+
+    <h3>Aam galtiyan</h3>
+    <ul>
+      <li>Ulta loop <code>i = n</code> se shuru karna. <code>arr[n]</code> koi row nahi hai, program crash karega ya kachra chhapega.</li>
+      <li>Ulte loop mein <code>i &gt; 0</code> likhna. Row 0 chhoot jayegi.</li>
+      <li><code>arr[j][i]</code> likh dena, yeh soch kar ki ab column pehle hai.</li>
+      <li>Bahar ke loop mein <code>n</code> aur andar <code>m</code> rakh dena. Square matrix par pakda nahi jaata, 3 × 4 par turant pakda jaata hai.</li>
+    </ul>
+
+    <p><b>Khud karo:</b> yahi lehar row by row chalao. Row 0 baayein se daayein, row 1 daayein se baayein, aur aise hi aage.</p>
+  </div></details>
+</section>
+
+<!-- ================================================================ java to c++ -->
+<section id="java-cpp" data-title="Java se C++">
+  <div class="sec-head"><h2>Video Java mein hai, yahan C++: aaj ka fark</h2></div>
+  <p>Logic dono mein ek hi hai. Yeh table sirf likhne ka fark dikhati hai.</p>
+  <div class="tscroll"><table class="t">
+    <tr><th>Kaam</th><th>Java (video mein)</th><th>C++ (is course mein)</th></tr>
+    <tr><td>2-D array banana</td><td><code>int[][] arr = new int[n][m];</code></td><td><code>vector&lt;vector&lt;int&gt;&gt; arr(n, vector&lt;int&gt;(m));</code></td></tr>
+    <tr><td>Rows ki ginti</td><td><code>arr.length</code></td><td><code>arr.size()</code></td></tr>
+    <tr><td>Columns ki ginti</td><td><code>arr[0].length</code></td><td><code>arr[0].size()</code></td></tr>
+    <tr><td>Function ko array dena</td><td>Hamesha reference jaata hai</td><td><code>&amp;</code> likhna padta hai, warna poori copy banti hai</td></tr>
+    <tr><td>2 ki power</td><td><code>(int) Math.pow(2, n)</code></td><td>Loop se guna, ya <code>1 &lt;&lt; n</code>. <code>pow</code> se bacho.</td></tr>
+    <tr><td>Number ko text ke saath jodna</td><td><code>arr[j] + "\t" + set</code> (apne aap text ban jaata hai)</td><td><code>to_string(arr[j]) + "\t" + line</code></td></tr>
+    <tr><td>Bana banaya binary search</td><td><code>Arrays.binarySearch(arr, d)</code></td><td><code>binary_search</code>, <code>lower_bound</code>, <code>upper_bound</code> (<code>&lt;algorithm&gt;</code>)</td></tr>
+  </table></div>
+</section>
+
+<!-- ================================================================ practice -->
+<section id="practice" data-id="d06-practice" data-title="Practice set">
+  <div class="sec-head"><span class="kind problem">Practice</span><h2>Practice set: ab bina sahare ke</h2></div>
+  <p>Yeh sawaal is page par solve nahi kiye gaye hain. Inhe khud lagao. Order aasaan se mushkil hai. Kam se kam pehle chaar aaj hi karo.</p>
+  <p>LeetCode par array <code>vector&lt;int&gt;&amp; nums</code> ki tarah function ke parameter mein aata hai aur jawaab <code>return</code> karna hota hai. Aaj ke functions bilkul isi roop mein the.</p>
+
+  <div class="tscroll"><table class="t">
+    <tr><th>#</th><th>Sawaal</th><th>Kya practice hoga</th><th>Target</th></tr>
+    <tr><td>1</td><td><a href="https://leetcode.com/problems/binary-search/" rel="noopener">LeetCode 704. Binary Search</a></td><td>Aaj ka loop bina dekhe likhna</td><td>O(log n)</td></tr>
+    <tr><td>2</td><td><a href="https://leetcode.com/problems/search-insert-position/" rel="noopener">LeetCode 35. Search Insert Position</a></td><td>Ceil ka index, aur loop ke baad <code>lo</code> kahan khada hai</td><td>O(log n)</td></tr>
+    <tr><td>3</td><td><a href="https://leetcode.com/problems/transpose-matrix/" rel="noopener">LeetCode 867. Transpose Matrix</a></td><td>2-D array banana, rows aur columns ki adla badli</td><td>O(n × m)</td></tr>
+    <tr><td>4</td><td><a href="https://leetcode.com/problems/sqrtx/" rel="noopener">LeetCode 69. Sqrt(x)</a></td><td>Binary search index par nahi, jawaab ki range par. Candidate yaad rakhna. Overflow.</td><td>O(log x)</td></tr>
+    <tr><td>5</td><td><a href="https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/" rel="noopener">LeetCode 34. Find First and Last Position of Element in Sorted Array</a></td><td>Aaj ka First and Last Index, function ke roop mein</td><td>O(log n)</td></tr>
+    <tr><td>6</td><td><a href="https://leetcode.com/problems/subsets/" rel="noopener">LeetCode 78. Subsets</a></td><td>Bits se subsets banana, par print nahi, <code>vector&lt;vector&lt;int&gt;&gt;</code> mein jama karna</td><td>O(n × 2<sup>n</sup>)</td></tr>
+  </table></div>
+
+  <details><summary>Sawaal 1 ka hint</summary><div class="body"><p>Lesson wala <code>binarySearch</code> function hi jawaab hai. Page band karke likho, phir milao. Teen cheezein check karo: <code>lo &lt;= hi</code>, <code>lo + (hi - lo) / 2</code>, aur <code>mid ± 1</code>.</p></div></details>
+  <details><summary>Sawaal 2 ka hint</summary><div class="body"><p>Target mil gaya toh uska index. Nahi mila toh woh jagah jahan use daalna chahiye, yaani pehli badi value ka index. Aam binary search chalao aur dekho ki loop khatam hone par <code>lo</code> kahan hai. Chhote example par haath se chala kar pakka karo.</p></div></details>
+  <details><summary>Sawaal 3 ka hint</summary><div class="body"><p>Jawaab ki matrix <code>m × n</code> ki hogi, <code>n × m</code> ki nahi. <code>ans[j][i] = matrix[i][j]</code>. 2 × 3 ki matrix par test karo.</p></div></details>
+  <details><summary>Sawaal 4 ka hint</summary><div class="body"><p><code>lo = 0</code>, <code>hi = x</code>. Agar <code>mid * mid &lt;= x</code> hai toh <code>mid</code> ek candidate hai (floor jaisa): yaad rakho aur daayein jao. Warna baayein jao. <code>mid * mid</code> <code>int</code> mein overflow karega, isliye <code>(long long)mid * mid</code> likho.</p></div></details>
+  <details><summary>Sawaal 5 ka hint</summary><div class="body"><p>Aaj ke <code>firstIndex</code> aur <code>lastIndex</code> ko hi call karo aur dono jawaab ek <code>vector&lt;int&gt;</code> mein rakh kar return karo. Khaali array ka case bhi apne aap theek chalna chahiye.</p></div></details>
+  <details><summary>Sawaal 6 ka hint</summary><div class="body"><p><code>i</code> ko 0 se 2<sup>n</sup> − 1 tak chalao. Har <code>i</code> ke liye ek khaali <code>vector&lt;int&gt;</code> banao aur jis <code>j</code> ka bit 1 hai, us <code>nums[j]</code> ko <code>push_back</code> karo. Yahan order ki koi shart nahi hai, toh bits kisi bhi taraf se padh sakte ho.</p></div></details>
+</section>
+
+<!-- ================================================================ quiz -->
+<section id="quiz" data-id="d06-quiz" data-title="Quiz">
+  <div class="sec-head"><span class="kind lesson">Quiz</span><h2>Quiz: 5 sawaal, bina code dekhe</h2></div>
+  <p>Pehle jawaab zor se bolo ya likho. Phir kholo.</p>
+
+  <details><summary>1. 4 elements ke array ke kitne subarrays hain aur kitne subsets? Dono ginti alag kyun hain?</summary><div class="body">
+    <p>Subarrays 4 + 3 + 2 + 1 = 10 (n(n+1)/2). Subsets 2 × 2 × 2 × 2 = 16 (2<sup>n</sup>, khaali wala gin kar). Subarray ko sirf ek start aur ek end chahiye aur beech ka sab lena padta hai, isliye chunav kam hain. Subset mein har element par alag se "lo ya chhodo" ka faisla hota hai, isliye chunav har element par dugne ho jaate hain.</p>
+  </div></details>
+
+  <details><summary>2. Binary search mein <code>while (lo &lt;= hi)</code> ki jagah <code>while (lo &lt; hi)</code> likh diya. Kaunsa input galat jawaab dega, aur kyun?</summary><div class="body">
+    <p>Sabse chhota example: <code>[7]</code> mein 7 dhoondho. lo = 0, hi = 0. <code>0 &lt; 0</code> jhooth hai, loop ek baar bhi nahi chalta aur −1 lautta hai. Jab lo aur hi barabar hote hain tab bhi search space mein ek element bacha hota hai jo dekha nahi gaya. <code>&lt;=</code> usi aakhri element ko check karwata hai.</p>
+  </div></details>
+
+  <details><summary>3. Ceil and Floor mein <code>arr[mid] &lt; d</code> par hum <code>floorVal</code> ko bina soche overwrite kar dete hain. Kya isse kabhi behtar floor mit sakta hai?</summary><div class="body">
+    <p>Nahi. Jab bhi floor ka candidate milta hai, hum uske <b>daayein</b> chale jaate hain. Toh agla candidate hamesha pichhle ke daayein hoga. Sorted array mein daayein wali value badi hoti hai, aur woh ab bhi d se chhoti hai, toh woh d ke zyada paas hai. Har naya candidate pichhle se behtar hi hota hai.</p>
+  </div></details>
+
+  <details><summary>4. First Index mein ek <code>d</code> milne ke baad wahan se baayein ek ek kadam kyun nahi chalte? Aur <code>hi = mid - 1</code> karne se jawaab kho kyun nahi jaata?</summary><div class="body">
+    <p>Ek ek kadam chalna sabse bure case mein O(n) hai: agar saare elements <code>d</code> hon toh aadha array chalna padega. Binary search jaari rakhne se kaam O(log n) rehta hai. Jawaab isliye nahi khota kyunki <code>hi</code> badalne se pehle <code>mid</code> ko <code>ans</code> mein likh liya tha. Baayein kuch nahi mila toh <code>ans</code> wahi rahega.</p>
+  </div></details>
+
+  <details><summary>5. <code>a</code> 2 × 3 ki hai aur <code>b</code> bhi 2 × 3 ki. Kya <code>a × b</code> ho sakta hai? Agar <code>b</code> 3 × 4 ki hoti toh jawaab kitna bada hota, aur kyun?</summary><div class="body">
+    <p>2 × 3 aur 2 × 3 ka guna nahi ho sakta. <code>a</code> ki row mein 3 numbers hain, <code>b</code> ke column mein 2. Jodiyan poori nahi banti (m1 != n2). 2 × 3 aur 3 × 4 ka guna ho sakta hai aur jawaab 2 × 4 ka hoga: <code>a</code> ki har row ke liye ek row, <code>b</code> ke har column ke liye ek column.</p>
+  </div></details>
+</section>
+
+<!-- ================================================================ summary -->
+<section id="summary" data-title="Summary">
+  <div class="sec-head"><h2>Aaj kya seekha</h2></div>
+  <p>Aaj array ke tukde ginna aur banana seekha, sorted array mein log n mein dhoondhna seekha, aur table jaisa data rakhna seekha. In par saat patterns bane jo aage baar baar milenge.</p>
+
+  <div class="tscroll"><table class="t">
+    <tr><th>Pattern</th><th>Kab use karna hai</th><th>Aaj kahan aaya</th></tr>
+    <tr><td><b>Teen nested loops:</b> start, end, print</td><td>Jab saare lagataar tukde (subarrays, substrings) chahiye hon</td><td>Subarrays of an Array</td></tr>
+    <tr><td><b>Bits as choices:</b> 0 se 2<sup>n</sup> − 1 tak gino, har bit ek "lo ya chhodo"</td><td>Jab saare subsets chahiye hon aur n chhota ho (20 ke aas paas tak)</td><td>Subsets of an Array</td></tr>
+    <tr><td><b>Binary search ka dhaancha:</b> <code>lo &lt;= hi</code>, <code>lo + (hi - lo) / 2</code>, <code>mid ± 1</code></td><td>Sorted data mein dhoondhna. "Sorted" shabd dikhte hi.</td><td>Binary Search</td></tr>
+    <tr><td><b>Binary search jo candidate yaad rakhta hai</b></td><td>Jab theek value na mile toh sabse paas wali chahiye</td><td>Ceil and Floor</td></tr>
+    <tr><td><b>Match ke baad bhi dhoondhte raho</b> (<code>ans = mid</code>, phir ek taraf jao)</td><td>Duplicates mein pehla ya aakhri match, ya ginti</td><td>First and Last Index</td></tr>
+    <tr><td><b>Row guna column:</b> <code>prd[i][j] += a[i][k] * b[k][j]</code></td><td>Matrix ka guna. Andar wale size barabar, bahar wale jawaab ka size.</td><td>Matrix Multiplication</td></tr>
+    <tr><td><b>Parity se disha:</b> <code>j % 2</code></td><td>Jab har doosre chakkar mein kaam palatna ho (zig-zag, wave)</td><td>Wave Traversal</td></tr>
+  </table></div>
+
+  <div class="callout ok"><p><b>Kal (Day 7):</b> 2-D arrays ke asli sawaal. Spiral traversal, exit point, matrix ko 90 degree ghumana, shell rotate, diagonal traversal, saddle point aur sorted 2-D array mein search. Aaj ke <code>arr[i][j]</code>, rows aur columns ke loops, aur binary search wali soch, sab kal lagenge.</p></div>
+</section>
+
+<nav class="daynav" aria-label="Din badlo">
+  <a href="day05.html">← Day 05</a>
+  <a href="../index.html">Home</a>
+  <a href="day07.html">Day 07 →</a>
+</nav>
+
+</main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="../assets/viz.js"></script>
+<script src="day06.viz.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

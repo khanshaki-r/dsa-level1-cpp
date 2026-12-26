@@ -1,0 +1,1116 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 02: Digits ke saath khel — DSA Level 1 in C++</title>
+<script>try{var t=localStorage.getItem('dsa1.theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <a class="brand" href="../index.html">DSA Level 1 <b>in C++</b></a>
+  <span class="pill">Day 02 / 45</span>
+  <span class="grow"></span>
+  <span class="pill" id="day-count"></span>
+  <button class="icon-btn" id="theme" type="button" aria-label="Light ya dark theme badlo">◐ Theme</button>
+</div>
+
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Is page ke hisse"></nav>
+
+<main data-day="2">
+
+<header class="day-head">
+  <div class="eyebrow">Module 1 · Programming ki neev · Day 02</div>
+  <h1>Digits ke saath khel</h1>
+  <p class="lede">Kal loops aur <code>%</code> seekha. Aaj unhi do cheezon se ek number ko digit digit todenge: ginna, ulta karna, ghumana. Phir GCD, prime factors aur ek puzzle aayega jisme code se pehle soch chahiye. Aaj ka har sawaal sirf <code>%</code>, <code>/</code> aur ek loop se banta hai.</p>
+  <div class="meta">
+    <span class="pill">⏱ Lagbhag 5 ghante</span>
+    <span class="pill">1 lesson</span>
+    <span class="pill">9 sawaal</span>
+    <span class="pill">11 animations</span>
+  </div>
+  <ul class="checklist" id="checklist"></ul>
+</header>
+
+<!-- ================================================================ videos -->
+<section id="videos" data-title="Source videos">
+  <div class="sec-head"><h2>Aaj ke source videos</h2></div>
+  <p>Yeh page Pepcoding playlist ke in videos ka syllabus cover karta hai. Explanation yahan naye sire se likhi gayi hai. Video dekhna zaroori nahi hai, par chaho toh saath mein dekh sakte ho.</p>
+<!--videos:17-34-->
+<ul class="videos">
+  <li><span class="len">0:40</span><a href="https://www.youtube.com/watch?v=4wtESDtEBp4&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Count Digits in a Number - Question | Java Foundation Course | Lecture 16</a></li>
+  <li><span class="len">3:19</span><a href="https://www.youtube.com/watch?v=Ue3MTpyPHoU&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Count Digits in a Number - Solution | Java Foundation Course | Lecture 17</a></li>
+  <li><span class="len">0:40</span><a href="https://www.youtube.com/watch?v=wq-Cp3kl1nI&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Digits of a number - Question | Java Foundation Course | Lecture 18</a></li>
+  <li><span class="len">9:20</span><a href="https://www.youtube.com/watch?v=gZp776a-pbQ&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Digits of a number - Solution | Java Foundation Course | Lecture 19</a></li>
+  <li><span class="len">0:36</span><a href="https://www.youtube.com/watch?v=uYOIb1-47qw&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Reverse a number - Question | Java Foundation Course | Lecture 20</a></li>
+  <li><span class="len">2:36</span><a href="https://www.youtube.com/watch?v=D_yKIOnhMRc&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Reverse a number - Solution | Java Foundation Course | Lecture 21</a></li>
+  <li><span class="len">4:20</span><a href="https://www.youtube.com/watch?v=dbk42TKwk4M&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Inverse of a number - Question | Java Foundation Course | Lecture 22</a></li>
+  <li><span class="len">15:05</span><a href="https://www.youtube.com/watch?v=O7PlWc9lOzg&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Inverse of a number - Solution | Java Foundation Course | Lecture 23</a></li>
+  <li><span class="len">4:00</span><a href="https://www.youtube.com/watch?v=ysMHtDIlU0c&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Rotate a number - Question | Java Foundation Course | Lecture 24</a></li>
+  <li><span class="len">10:25</span><a href="https://www.youtube.com/watch?v=lt8oCGqYMGg&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Rotate a number - Solution | Java Foundation Course | Lecture 25</a></li>
+  <li><span class="len">1:00</span><a href="https://www.youtube.com/watch?v=8RlrYFljNJI&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">GCD and LCM - Question | Java Foundation Course | Lecture 26</a></li>
+  <li><span class="len">7:49</span><a href="https://www.youtube.com/watch?v=ZtDeDD1VYLk&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">GCD and LCM - Solution | Java Foundation Course | Lecture 27</a></li>
+  <li><span class="len">1:10</span><a href="https://www.youtube.com/watch?v=P97Ms8kSzjg&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Prime Factorization - Question | Java Foundation Course | Lecture 28</a></li>
+  <li><span class="len">8:00</span><a href="https://www.youtube.com/watch?v=5gFC-ayyQMk&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Prime Factorization - Solution | Java Foundation Course | Lecture 29</a></li>
+  <li><span class="len">1:00</span><a href="https://www.youtube.com/watch?v=HjfQtaJaWP0&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Pythagorean Triplets - Question | Java Foundation Course</a></li>
+  <li><span class="len">5:18</span><a href="https://www.youtube.com/watch?v=w4bRrZCEz6o&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Pythagorean Triplets - Solution | Java Foundation Course</a></li>
+  <li><span class="len">1:34</span><a href="https://www.youtube.com/watch?v=_F7ejdDCpyg&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Benjamin Bulbs - Question | Java Foundation Course</a></li>
+  <li><span class="len">8:27</span><a href="https://www.youtube.com/watch?v=7IbWTFOUP1U&amp;list=PL-Jc9J83PIiFj7YSPl2ulcpwy-mwj1SSk" rel="noopener">Benjamin Bulbs - Solution | Java Foundation Course</a></li>
+</ul>
+<!--/videos-->
+</section>
+
+<!-- ================================================================ warm-up -->
+<section id="warmup" data-title="Warm-up">
+  <div class="sec-head"><h2>Warm-up: kal ke teen sawaal, bina dekhe</h2></div>
+  <p>Naya shuru karne se pehle 20 minute purana dohrao. Khaali file kholo aur yeh teen sawaal yaad se likho. Atak jao tab hi link kholna.</p>
+  <ol>
+    <li><a href="day01.html#is-prime">Is a Number Prime?</a> Dhyan <code>div * div &lt;= n</code> par. Aaj Prime Factorization mein yahi line phir aayegi.</li>
+    <li><a href="day01.html#primes-range">Print All Primes till N</a>. Nested loop: bahar wala chunta hai, andar wala test karta hai.</li>
+    <li><a href="day01.html#fibonacci">Print Fibonacci Numbers till N</a>. Teen lines ka "khisko" sahi order mein.</li>
+  </ol>
+</section>
+
+<!-- ================================================================ peel digits -->
+<section class="lesson" id="peel-digits" data-id="d02-peel-digits" data-title="% 10 aur / 10">
+  <div class="sec-head"><span class="kind lesson">Lesson</span><h2>Number ko todna: <code>% 10</code> aur <code>/ 10</code></h2></div>
+
+  <p>Maan lo <code>n = 5847</code> hai. Tumhe iska aakhri digit 7 chahiye. Hume toh chaar digits dikhte hain, par computer ke liye <code>n</code> ek hi number hai. Usme "digits" naam ki koi cheez alag se rakhi nahi hai. Digits hume khud nikalne padte hain.</p>
+
+  <p>Tareeka school wale bhaag mein chhupa hai. 5847 ko 10 se bhaag do:</p>
+<pre class="snip">5847 = 584 × 10 + 7
+       ───        ─
+        │         └── remainder: aakhri digit     →  5847 % 10
+        └── bhaagfal: aakhri digit ke bina number →  5847 / 10</pre>
+
+  <ul>
+    <li><b><code>n % 10</code> aakhri digit deta hai.</b> 10 se bhaag dene par jo bachta hai woh hamesha 0 se 9 ke beech hota hai, aur wahi ikai ka digit hai.</li>
+    <li><b><code>n / 10</code> aakhri digit gira deta hai.</b> Kal dekha tha ki do <code>int</code> ke bhaag mein point ke baad ka hissa kat jaata hai. 584.7 ka 584 reh jaata hai.</li>
+  </ul>
+
+  <p>Ab dono ko ek loop mein rakh do. Har chakkar mein ek digit nikalta hai aur number ek digit chhota ho jaata hai. Jab number 0 ho gaya, digits khatam.</p>
+
+  <div class="tscroll"><table class="t">
+    <tr><th>Chakkar</th><th>n</th><th>n % 10</th><th>n / 10</th></tr>
+    <tr><td>1</td><td>5847</td><td>7</td><td>584</td></tr>
+    <tr><td>2</td><td>584</td><td>4</td><td>58</td></tr>
+    <tr><td>3</td><td>58</td><td>8</td><td>5</td></tr>
+    <tr><td>4</td><td>5</td><td>5</td><td>0 ← ruk jao</td></tr>
+  </table></div>
+
+  <p>Neeche ka program yahi karta hai aur har chakkar mein dikhata hai ki dono tukde milkar wapas wahi number banate hain. Apna number daal kar chalao. <code>1000</code> aur <code>7</code> zaroor try karo.</p>
+
+  <div class="vz" data-viz="d02-peel"></div>
+
+<!--code:peel-digits-->
+<div class="file">code/day02/peel-digits.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-peel-digits">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+
+    while (n != 0) {
+        int last = n % 10;
+        int rest = n / 10;
+        cout &lt;&lt; n &lt;&lt; " = " &lt;&lt; rest &lt;&lt; " * 10 + " &lt;&lt; last &lt;&lt; "\n";
+        n = rest;
+    }
+    return 0;
+}</code></pre>
+<!--/code-->
+
+  <h3>Chaar baatein jo aaj har sawaal mein lagengi</h3>
+  <ol>
+    <li><b>Loop utni baar chalta hai jitne digits hain.</b> 10 lakh ke number mein sirf 7 digits hote hain. Number 10 guna bada ho toh digit sirf ek badhta hai. Digits ki ginti lagbhag log<sub>10</sub>(n) hoti hai, isliye aise loop ka time <b>O(log n)</b> likha jaata hai. Matlab: bahut tez.</li>
+    <li><b>Digits peeche se milte hain.</b> Pehle ikai, phir dahai, phir sainkda. Jis sawaal mein aage se chahiye, wahan alag tarkeeb lagegi (Digits of a Number).</li>
+    <li><b>Loop <code>n</code> ko kha jaata hai.</b> Loop ke baad <code>n</code> zero hota hai. Agar asli number baad mein chahiye, toh loop se pehle uski copy bana lo (Rotate a Number mein yahi hoga).</li>
+    <li><b><code>n = 0</code> par loop ek baar bhi nahi chalta.</b> <code>while</code> pehle check karta hai, phir chalta hai. Har sawaal mein socho ki 0 par kya hona chahiye.</li>
+  </ol>
+
+  <div class="callout">
+    <p><b>10 hi kyun?</b> Kyunki hum numbers ko base 10 mein likhte hain. <code>n % 100</code> aakhri <b>do</b> digits deta hai aur <code>n / 100</code> do digits girata hai. <code>% 1000</code> teen. Yaani 10 ki jitni badi power, utne digits ek saath kat-te hain. Rotate a Number poora isi par khada hai. Day 4 mein yahi tarkeeb doosre bases (2, 8) par chalegi.</p>
+  </div>
+</section>
+
+<!-- ================================================================ count digits -->
+<section class="problem" id="count-digits" data-id="d02-count-digits" data-title="Count Digits in a Number">
+  <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Count Digits in a Number</h2></div>
+
+  <p>Ek number <code>n</code> diya hai. Print karo ki usme kitne digits hain.</p>
+  <p><b>Constraints:</b> 1 ≤ n &lt; 10<sup>9</sup>.</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>65784383</pre></div>
+    <div><h4>Output</h4><pre>8</pre></div>
+  </div>
+
+  <div class="callout try"><p><b>Pehle khud try karo (5 minute).</b> Upar ke lesson wala loop hi hai. Bas digit ko dekhna nahi hai, ginna hai.</p></div>
+
+  <details><summary>Hint 1</summary><div class="body"><p>Har baar <code>n = n / 10</code> karne par ek digit girta hai. Number zero hone tak kitni baar girana pada?</p></div></details>
+  <details><summary>Hint 2</summary><div class="body"><p>Ek counter 0 se shuru karo. <code>while (n != 0)</code> ke andar do kaam: digit girao, counter badhao.</p></div></details>
+
+  <details class="solution"><summary>Solution dekho (pehle khud try kar liya?)</summary><div class="body">
+    <h3>Soch</h3>
+    <p>Hume digits ki value se matlab nahi hai, isliye <code>% 10</code> ki zaroorat hi nahi. Bas <code>/ 10</code> se ek ek digit girate jao aur ginte jao. Jitni baar girana pada, utne digits the.</p>
+
+    <div class="vz" data-viz="d02-count-digits"></div>
+
+<!--code:count-digits-->
+<div class="file">code/day02/count-digits.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-count-digits">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+
+    int count = 0;
+    while (n != 0) {
+        n = n / 10;
+        count++;
+    }
+    cout &lt;&lt; count &lt;&lt; "\n";
+    return 0;
+}</code></pre>
+<!--/code-->
+
+    <h3>Zaroori lines</h3>
+    <ul>
+      <li><b>Line 8:</b> <code>count</code> 0 se shuru hota hai, 1 se nahi. Abhi tak kuch gina nahi hai.</li>
+      <li><b>Lines 10 aur 11:</b> ek digit gira, ek ginti badhi. Dono hamesha saath chalte hain.</li>
+      <li><b>Line 13:</b> print loop ke bahar hai.</li>
+    </ul>
+
+    <h3>Complexity</h3>
+    <p><b>Time: O(log n)</b>, ya seedhi bhasha mein O(digits). Loop har digit ke liye ek baar chalta hai. n = 10<sup>9</sup> ke aas paas ho tab bhi sirf 9 ya 10 chakkar.</p>
+    <p><b>Space: O(1).</b></p>
+
+    <h3>Aam galtiyan</h3>
+    <ul>
+      <li><b>n = 0:</b> loop chalta hi nahi aur jawaab 0 aata hai, jabki 0 mein ek digit hai. Yahan constraints n ≥ 1 kehte hain, isliye chalega. Agar 0 bhi aa sakta ho toh pehle hi <code>if (n == 0)</code> par 1 print kar do.</li>
+      <li>Ginne ke baad <code>n</code> ko use karna. Woh ab 0 hai. Aage chahiye toh copy par ginti karo.</li>
+      <li><code>while (n &gt; 0)</code> likhna. Positive numbers par theek hai, par negative number par loop chalega hi nahi. <code>n != 0</code> dono par chalta hai.</li>
+    </ul>
+  </div></details>
+</section>
+
+<!-- ================================================================ digits of a number -->
+<section class="problem" id="digits-of-number" data-id="d02-digits-of-number" data-title="Digits of a Number">
+  <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Digits of a Number</h2></div>
+
+  <p>Ek number <code>n</code> diya hai. Uske digits <b>baayein se daayein</b> print karo, yaani usi order mein jisme hum number padhte hain. Har digit nayi line mein.</p>
+  <p><b>Constraints:</b> 1 ≤ n &lt; 10<sup>9</sup>.</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>65784383</pre></div>
+    <div><h4>Output</h4><pre>6
+5
+7
+8
+4
+3
+8
+3</pre></div>
+  </div>
+
+  <div class="callout try"><p><b>Pehle khud try karo (15 minute).</b> Dikkat yeh hai ki <code>% 10</code> digits ulte order mein deta hai. Likhne ke baad <code>1000</code> par zaroor chalao. Chaar lines aani chahiye, ek nahi.</p></div>
+
+  <details><summary>Hint 1</summary><div class="body"><p>65784383 ka pehla digit 6 kaise niklega? Use 10000000 se divide karo: jawaab 6. Toh sawaal yeh ban gaya: woh 10000000 kahan se aayega?</p></div></details>
+  <details><summary>Hint 2</summary><div class="body"><p>Pehle <code>div</code> banao: 10 ki sabse badi power jo <code>n</code> se badi na ho. Phir dohrao: <code>n / div</code> print karo, <code>n = n % div</code>, <code>div = div / 10</code>. Loop kis par rukega, <code>n</code> ke zero hone par ya <code>div</code> ke zero hone par? 1000 par dono soch kar dekho.</p></div></details>
+
+  <details class="solution"><summary>Solution dekho (pehle khud try kar liya?)</summary><div class="body">
+    <h3>Soch</h3>
+    <p>Lesson mein hum number ko peeche se kaat rahe the, 10 se. Aage se kaatne ke liye bada chaaku chahiye: 10 ki woh power jo pehle digit ki jagah par baithi ho. 65784383 ke liye yeh 10000000 hai.</p>
+    <ul>
+      <li><code>n / div</code> ab <b>pehla</b> digit deta hai: 65784383 / 10000000 = 6.</li>
+      <li><code>n % div</code> pehla digit <b>hata</b> deta hai: 65784383 % 10000000 = 5784383.</li>
+    </ul>
+    <p>Yeh bilkul lesson ka ulta hai. Wahan <code>%</code> digit deta tha aur <code>/</code> girata tha. Yahan <code>/</code> digit deta hai aur <code>%</code> girata hai. Har chakkar ke baad number ek digit chhota hua, toh chaaku bhi ek digit chhota karo: <code>div = div / 10</code>.</p>
+
+    <h3>Do hisse</h3>
+    <ol>
+      <li><b><code>div</code> banao.</b> <code>div = 1</code> se shuru karo. Jab tak <code>n / div</code> 10 ya usse bada hai, <code>n</code> mein <code>div</code> ke aage abhi aur digits hain, toh <code>div</code> ko 10 guna karo.</li>
+      <li><b>Digits nikalo.</b> Jab tak <code>div</code> zero nahi hota: print, hatao, chaaku chhota karo.</li>
+    </ol>
+
+    <div class="vz" data-viz="d02-digits"></div>
+
+<!--code:digits-of-number-->
+<div class="file">code/day02/digits-of-number.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-digits-of-number">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+
+    int div = 1;
+    while (n / div &gt;= 10) {
+        div = div * 10;
+    }
+
+    while (div != 0) {
+        int digit = n / div;
+        cout &lt;&lt; digit &lt;&lt; "\n";
+        n = n % div;
+        div = div / 10;
+    }
+    return 0;
+}</code></pre>
+<!--/code-->
+
+    <h3>Loop <code>div</code> par kyun, <code>n</code> par kyun nahi?</h3>
+    <p>Yahi is sawaal ka asli point hai. <code>n = 1000</code> lo. <code>div</code> = 1000.</p>
+    <div class="tscroll"><table class="t">
+      <tr><th>div</th><th>n</th><th>n / div (print)</th><th>n % div (naya n)</th></tr>
+      <tr><td>1000</td><td>1000</td><td>1</td><td>0</td></tr>
+      <tr><td>100</td><td>0</td><td>0</td><td>0</td></tr>
+      <tr><td>10</td><td>0</td><td>0</td><td>0</td></tr>
+      <tr><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+    </table></div>
+    <p>Pehle hi chakkar ke baad <code>n</code> zero ho gaya. Agar loop <code>while (n != 0)</code> hota toh sirf <code>1</code> chhapta aur teen zero kho jaate. <code>div</code> ko pata hai ki abhi kitni jagahein baaki hain, isliye ginti usi ke bharose chalti hai.</p>
+
+    <h3>Zaroori lines</h3>
+    <ul>
+      <li><b>Line 9:</b> <code>n / div &gt;= 10</code>. Hum <code>div * 10 &lt;= n</code> bhi likh sakte the, par bade <code>n</code> par <code>div * 10</code> <code>int</code> ke bahar ja sakta hai. Bhaag kabhi overflow nahi karta, guna kar sakta hai. Jahan dono se kaam chale, bhaag wala roop chuno.</li>
+      <li><b>Line 13:</b> aakhri chakkar mein <code>div</code> 1 hota hai. Uske baad 1 / 10 = 0, aur loop ruk jaata hai.</li>
+      <li><b>Lines 16 aur 17:</b> order zaroori hai. Pehle <code>n</code> ko purane <code>div</code> se chhota karo, phir <code>div</code> ko.</li>
+    </ul>
+
+    <div class="callout warn">
+      <p><b><code>pow(10, digits - 1)</code> se <code>div</code> mat banao.</b> Video mein Java ka <code>Math.pow</code> dikhta hai. C++ ka <code>pow</code> bhi <code>double</code> (point wala number) deta hai. Double mein 100 kabhi kabhi 99.99999 ban kar aata hai, aur <code>int</code> mein daalte hi woh 99 ho jaata hai. Purane MinGW compilers par yeh shikayat aam hai. Poore numbers ki power hamesha loop se banao, jaise yahan kiya.</p>
+    </div>
+
+    <h3>Complexity</h3>
+    <p><b>Time: O(log n)</b>, yaani O(digits). Pehla loop digits − 1 baar chalta hai, doosra digits baar. <b>Space: O(1).</b></p>
+
+    <h3>Aam galtiyan</h3>
+    <ul>
+      <li>Doosra loop <code>n != 0</code> par chalana. 1000, 5040, 10 jaise numbers ke zero gayab ho jaate hain.</li>
+      <li><code>div</code> ko ek zyada baar guna kar dena (condition <code>n / div &gt; 0</code> likh kar). Tab sabse pehle ek faltu 0 chhapta hai.</li>
+      <li>Digits ko ulta nikaal kar kahin jama karna aur phir ulta print karna. Yeh bhi chalta hai, par uske liye array chahiye (Day 5). <code>div</code> wala tareeka bina extra memory ke kaam karta hai.</li>
+    </ul>
+  </div></details>
+</section>
+
+<!-- ================================================================ reverse a number -->
+<section class="problem" id="reverse-number" data-id="d02-reverse-number" data-title="Reverse a Number">
+  <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Reverse a Number</h2></div>
+
+  <p>Ek number <code>n</code> diya hai. Uske digits <b>daayein se baayein</b> print karo, yaani ulte order mein. Har digit nayi line mein.</p>
+  <p><b>Constraints:</b> 1 ≤ n &lt; 10<sup>9</sup>.</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>65784383</pre></div>
+    <div><h4>Output</h4><pre>3
+8
+3
+4
+8
+7
+5
+6</pre></div>
+  </div>
+
+  <div class="callout try"><p><b>Pehle khud try karo (5 minute).</b> Pichhle sawaal mein jo cheez dikkat thi, yahan wahi kaam ki hai.</p></div>
+
+  <details><summary>Hint 1</summary><div class="body"><p><code>% 10</code> digits ko pehle se hi ulte order mein deta hai. Jaise jaise mile, print karte jao.</p></div></details>
+  <details><summary>Hint 2</summary><div class="body"><p><code>while (n != 0)</code>: digit nikalo, print karo, <code>n = n / 10</code>.</p></div></details>
+
+  <details class="solution"><summary>Solution dekho (pehle khud try kar liya?)</summary><div class="body">
+    <h3>Soch</h3>
+    <p>Yeh lesson wala loop hi hai. Har chakkar mein aakhri digit nikalta hai. Use turant print kar do, toh output apne aap ulta ban jaata hai.</p>
+
+    <div class="vz" data-viz="d02-reverse"></div>
+
+<!--code:reverse-number-->
+<div class="file">code/day02/reverse-number.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-reverse-number">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+
+    while (n != 0) {
+        int digit = n % 10;
+        cout &lt;&lt; digit &lt;&lt; "\n";
+        n = n / 10;
+    }
+    return 0;
+}</code></pre>
+<!--/code-->
+
+    <h3>Agar ulta number ek <code>int</code> mein chahiye ho?</h3>
+    <p>Yahan sirf print karna tha. Interview mein aksar ulta number ek variable mein maanga jaata hai (jaise palindrome check ke liye). Uske liye ek hi line badalti hai:</p>
+<pre class="snip"><code class="language-cpp">int rev = 0;
+while (n != 0) {
+    int digit = n % 10;
+    rev = rev * 10 + digit;   // purane digits ek jagah baayein, naya digit ikai par
+    n = n / 10;
+}</code></pre>
+    <p><code>rev * 10</code> ab tak ke digits ko ek jagah baayein khiskata hai aur ikai ki jagah khaali karta hai. <code>+ digit</code> us khaali jagah ko bharta hai. 123 ke liye: 0 → 3 → 32 → 321. Is line ko yaad rakho, yeh digits se number banane ka standard tareeka hai.</p>
+
+    <h3>Complexity</h3>
+    <p><b>Time: O(log n)</b>, yaani O(digits). <b>Space: O(1).</b></p>
+
+    <h3>Aam galtiyan</h3>
+    <ul>
+      <li>Pehle <code>n = n / 10</code>, phir <code>n % 10</code>. Tab aakhri digit bina print hue gir jaata hai. Order: nikalo, print karo, girao.</li>
+      <li><b>Peeche ke zero:</b> 1200 ka output <code>0 0 2 1</code> hai, chaar lines. Par <code>rev</code> wale tareeke mein jawaab 21 aata hai, kyunki <code>int</code> aage ke zero nahi rakhta.</li>
+      <li><b>Overflow (rev wale tareeke mein):</b> 1999999999 ka ulta 9999999991 hai, jo <code>int</code> mein nahi aata. Practice set ka sawaal 3 isi par hai.</li>
+    </ul>
+  </div></details>
+</section>
+
+<!-- ================================================================ inverse of a number -->
+<section class="problem" id="inverse-number" data-id="d02-inverse-number" data-title="Inverse of a Number">
+  <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Inverse of a Number</h2></div>
+
+  <p>Ek khaas tarah ka number diya hai: agar usme <code>k</code> digits hain, toh 1 se <code>k</code> tak ka har digit usme <b>theek ek baar</b> aata hai. Jaise 132 (teen digits: 1, 2, 3) ya 28346751 (aath digits: 1 se 8).</p>
+  <p>Positions <b>right se</b> gini jaati hain aur <b>1 se</b> shuru hoti hain. Inverse banane ka niyam:</p>
+  <div class="callout"><p>Asli number mein agar <b>position p</b> par <b>digit d</b> hai, toh inverse mein <b>position d</b> par <b>digit p</b> hoga.</p></div>
+  <p>Yaani har digit aur uski position apni jagah badal lete hain. 132 ko dekho:</p>
+  <div class="tscroll"><table class="t">
+    <tr><th>Asli number mein</th><th>Inverse mein</th></tr>
+    <tr><td>position 1 par digit 2</td><td>position 2 par digit 1</td></tr>
+    <tr><td>position 2 par digit 3</td><td>position 3 par digit 2</td></tr>
+    <tr><td>position 3 par digit 1</td><td>position 1 par digit 3</td></tr>
+  </table></div>
+  <p>Inverse ko position 3, 2, 1 ke order mein padho: 2, 1, 3. Toh 132 ka inverse <b>213</b> hai.</p>
+  <p><b>Constraints:</b> number mein 1 se 9 digits hain aur woh upar wali shart maanta hai.</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>28346751</pre></div>
+    <div><h4>Output</h4><pre>73425681</pre></div>
+  </div>
+
+  <div class="callout try"><p><b>Pehle khud try karo (20 minute).</b> Pehle 28346751 ka inverse kaagaz par banao. Aath khaali dabbe kheencho, positions likho, aur ek ek digit ko uski nayi jagah par rakho. Code uske baad.</p></div>
+
+  <details><summary>Hint 1</summary><div class="body"><p>Number ko right se padho (<code>% 10</code>) aur saath mein ek counter <code>pos</code> rakho jo 1 se shuru ho. Har chakkar mein tumhare paas ek jodi hai: (pos, digit). Inverse mein kya kahan jayega?</p></div></details>
+  <details><summary>Hint 2</summary><div class="body"><p>"Digit <code>p</code> ko position <code>d</code> par rakhna" ka matlab hai jawaab mein <code>p × 10<sup>d − 1</sup></code> jodna. Position 1 ki keemat 1 hai, position 2 ki 10, position 3 ki 100. Saare tukde jodte jao.</p></div></details>
+
+  <details class="solution"><summary>Solution dekho (pehle khud try kar liya?)</summary><div class="body">
+    <h3>Soch: pehle bada idea</h3>
+    <p>Number ko right se ek ek digit todo. Har digit ke saath uski position bhi pata hai, kyunki hum gin rahe hain. Ab us jodi ko palat do: position digit ban jaaye aur digit position. Palti hui cheez ko jawaab mein sahi jagah par jod do.</p>
+
+    <h3>Ab baareeki: kisi position par digit kaise "rakhein"?</h3>
+    <p>Humare paas khaali dabbe nahi hain, sirf ek <code>int</code> hai. Par 213 asal mein yeh jod hai:</p>
+<pre class="snip">213 = 2 × 100  +  1 × 10  +  3 × 1
+      position 3  position 2  position 1</pre>
+    <p>Position <code>d</code> ki keemat 10<sup>d − 1</sup> hai. Toh digit <code>p</code> ko position <code>d</code> par rakhna = jawaab mein <code>p × 10<sup>d − 1</sup></code> jodna. Tukde kisi bhi order mein jodo, jod wahi aata hai. 132 par:</p>
+    <div class="tscroll"><table class="t">
+      <tr><th>pos</th><th>digit</th><th>place = 10<sup>digit − 1</sup></th><th>jodna hai: pos × place</th><th>inv</th></tr>
+      <tr><td>1</td><td>2</td><td>10</td><td>1 × 10 = 10</td><td>10</td></tr>
+      <tr><td>2</td><td>3</td><td>100</td><td>2 × 100 = 200</td><td>210</td></tr>
+      <tr><td>3</td><td>1</td><td>1</td><td>3 × 1 = 3</td><td>213</td></tr>
+    </table></div>
+
+    <p>Animation mein upar asli number hai aur neeche inverse ke khaali dabbe. Dekho ki har digit apni position ko kahan bhejta hai.</p>
+
+    <div class="vz" data-viz="d02-inverse"></div>
+
+<!--code:inverse-number-->
+<div class="file">code/day02/inverse-number.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-inverse-number">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+
+    int inv = 0;
+    int pos = 1;
+    while (n != 0) {
+        int digit = n % 10;
+
+        int place = 1;
+        for (int i = 1; i &lt; digit; i++) {
+            place = place * 10;
+        }
+        inv = inv + pos * place;
+
+        n = n / 10;
+        pos++;
+    }
+    cout &lt;&lt; inv &lt;&lt; "\n";
+    return 0;
+}</code></pre>
+<!--/code-->
+
+    <h3>Zaroori lines</h3>
+    <ul>
+      <li><b>Line 9:</b> <code>pos</code> 1 se shuru hota hai, 0 se nahi. Sawaal positions 1 se ginta hai.</li>
+      <li><b>Lines 13 se 16:</b> <code>place</code> ko 10<sup>digit − 1</sup> banana hai. Loop <code>digit − 1</code> baar chalta hai (<code>i = 1</code> se <code>i &lt; digit</code> tak). Digit 1 ke liye ek baar bhi nahi, aur <code>place</code> 1 hi rehta hai. Yahan bhi <code>pow</code> nahi, loop.</li>
+      <li><b>Line 17:</b> yahi adla-badli hai. Dhyan do ki kaun kahan hai: <code>pos</code> guna mein hai (woh naya <b>digit</b> hai) aur <code>digit</code> ne <code>place</code> banaya (woh nayi <b>position</b> hai).</li>
+      <li><b>Lines 19 aur 20:</b> digit girao, position badhao. Dono saath chalte hain, bilkul Count Digits ki tarah.</li>
+    </ul>
+
+    <h3>Complexity</h3>
+    <p><b>Time:</b> bahar ka loop har digit par ek baar chalta hai. Andar ka loop <code>digit − 1</code> baar. Agar digits ki ginti <code>k</code> hai toh andar wale kul 0 + 1 + … + (k − 1) baar chalte hain, yaani O(k²). Par k zyada se zyada 9 hai, toh kul 36 guna. Yeh fixed aur bahut chhota kaam hai.</p>
+    <p><b>Space: O(1).</b></p>
+
+    <h3>Aam galtiyan</h3>
+    <ul>
+      <li><b>Inverse ko reverse samajh lena.</b> Reverse digits ka order palat-ta hai. Inverse digit aur position ki bhumika palat-ta hai. 132 ka reverse 231 hai, inverse 213.</li>
+      <li>Positions left se ginna. Sawaal right se ginta hai, aur <code>% 10</code> bhi right se hi deta hai, toh kaam aasaan hai.</li>
+      <li>Line 17 mein ulta likh dena: <code>digit * 10<sup>pos − 1</sup></code>. Yeh toh wahi number wapas bana dega.</li>
+      <li><b>Overflow?</b> Yahan nahi hoga. Sabse bada jawaab 987654321 hai aur sabse bada tukda 9 × 10<sup>8</sup>. Dono <code>int</code> mein aate hain. Par yeh jaanch har baar karni chahiye.</li>
+    </ul>
+
+    <div class="callout">
+      <p><b>Jaanch ka tareeka:</b> inverse ka inverse wapas asli number hota hai. Apne program ko 73425681 do, 28346751 aana chahiye.</p>
+      <p><b>Yeh aage kahan milega?</b> Day 5 mein "Inverse of an array" bilkul yahi hai: wahan dabbe sach mein honge aur ek line mein kaam ho jayega, <code>inv[a[i]] = i</code>. "Value aur index ki adla-badli" aage permutations wale sawaalon mein bhi aati hai.</p>
+    </div>
+  </div></details>
+</section>
+
+<!-- ================================================================ rotate a number -->
+<section class="problem" id="rotate-number" data-id="d02-rotate-number" data-title="Rotate a Number">
+  <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Rotate a Number</h2></div>
+
+  <p>Do numbers diye hain: <code>n</code> aur <code>k</code>. <code>n</code> ke digits ko <code>k</code> baar ghumana hai.</p>
+  <ul>
+    <li><b>k positive:</b> right rotation. Har baar aakhri digit uth kar sabse aage aa jaata hai. Yaani aakhri <code>k</code> digits aage chale jaate hain.</li>
+    <li><b>k negative:</b> left rotation. Har baar pehla digit uth kar sabse peeche chala jaata hai.</li>
+    <li><code>k</code> digits ki ginti se bada bhi ho sakta hai.</li>
+  </ul>
+  <div class="tscroll"><table class="t">
+    <tr><th>n</th><th>k</th><th>Jawaab</th><th>Kyun</th></tr>
+    <tr><td>562984</td><td>2</td><td>845629</td><td>aakhri do digit (84) aage aaye</td></tr>
+    <tr><td>562984</td><td>-2</td><td>298456</td><td>pehle do digit (56) peeche gaye</td></tr>
+    <tr><td>562984</td><td>8</td><td>845629</td><td>6 baar ghumane par wahi number, bache 2</td></tr>
+    <tr><td>562984</td><td>-8</td><td>298456</td><td>left mein 8 = left mein 2</td></tr>
+  </table></div>
+  <p><b>Constraints:</b> 1 ≤ n &lt; 10<sup>9</sup> aur −10<sup>9</sup> &lt; k &lt; 10<sup>9</sup>.</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>562984 2</pre></div>
+    <div><h4>Output</h4><pre>845629</pre></div>
+  </div>
+
+  <div class="callout try"><p><b>Pehle khud try karo (20 minute).</b> Ek ek digit ghumane ka loop mat likho. Socho: rotation ke baad number ke kaun se do tukde apni jagah badal lete hain? Aur un tukdon ko <code>%</code> aur <code>/</code> se kaise kaatoge?</p></div>
+
+  <details><summary>Hint 1</summary><div class="body"><p>562984 ko aakhri 2 digits se pehle kaato: <code>5629 | 84</code>. Jawaab hai <code>84 | 5629</code>. Lesson ka callout yaad karo: <code>% 100</code> aakhri do digits deta hai, <code>/ 100</code> unhe girata hai.</p></div></details>
+  <details><summary>Hint 2</summary><div class="body"><p>Pehle <code>k</code> ko 0 se digits − 1 ke beech lao: <code>k = k % digits</code>, aur negative bache toh <code>digits</code> jod do. Phir <code>div = 10<sup>k</sup></code> aur <code>mult = 10<sup>digits − k</sup></code>. Jawaab: <code>(n % div) * mult + (n / div)</code>.</p></div></details>
+
+  <details class="solution"><summary>Solution dekho (pehle khud try kar liya?)</summary><div class="body">
+    <h3>Soch: ghumana = kaatna aur adal-badal karna</h3>
+    <p>Right rotation ko <code>k</code> baar karne ka asar yeh hai ki aakhri <code>k</code> digits ka tukda uth kar aage aa jaata hai. Beech ka order nahi badalta. Toh ek hi kaat kaafi hai:</p>
+<pre class="snip">n   = 5629 | 84        q = 5629  (n / 100)      r = 84  (n % 100)
+ans =   84 | 5629      ans = r × 10000 + q</pre>
+    <p><code>r</code> ko aage bhejne ke liye uske peeche utne zero lagane hain jitne digits <code>q</code> mein hain (yahan 4), phir <code>q</code> jod dena hai.</p>
+
+    <h3>Chaar kadam</h3>
+    <ol>
+      <li><b>Digits gino</b> (Count Digits wala loop, par <code>n</code> ki copy par).</li>
+      <li><b><code>k</code> ko seedha karo:</b> use 0 se digits − 1 ke beech lao.</li>
+      <li><b><code>div</code> aur <code>mult</code> banao:</b> <code>div</code> = 10<sup>k</sup>, <code>mult</code> = 10<sup>digits − k</sup>.</li>
+      <li><b>Kaato aur jodo:</b> <code>q = n / div</code>, <code>r = n % div</code>, <code>ans = r * mult + q</code>.</li>
+    </ol>
+
+    <h3>Kadam 2 ko samjho: <code>k</code> ko seedha karna</h3>
+    <p><b>Bada k:</b> 6 digit ke number ko 6 baar ghumao toh woh wapas wahi ban jaata hai. Isliye poore chakkar bekaar hain. Sirf <code>k % digits</code> ka asar bachta hai. 8 % 6 = 2.</p>
+    <p><b>Negative k:</b> left mein 2 ghumana aur right mein 4 ghumana ek hi nateeja deta hai (2 + 4 = 6 = poora chakkar). Toh negative <code>k</code> mein <code>digits</code> jod do aur woh positive ban jaata hai. Ab ek hi formula dono taraf ka kaam karta hai.</p>
+    <div class="callout">
+      <p><b>C++ mein negative ka <code>%</code>:</b> remainder ka nishaan left wale number jaisa hota hai. <code>-8 % 6</code> ka jawaab <code>-2</code> hai, 4 nahi. (Java mein bhi yahi hota hai.) Isiliye pehle <code>%</code>, phir <code>if (k &lt; 0) k = k + digits</code>. −2 + 6 = 4.</p>
+    </div>
+
+    <div class="vz" data-viz="d02-rotate"></div>
+
+<!--code:rotate-number-->
+<div class="file">code/day02/rotate-number.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-rotate-number">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n, k;
+    cin &gt;&gt; n &gt;&gt; k;
+
+    int digits = 0;
+    int temp = n;
+    while (temp != 0) {
+        temp = temp / 10;
+        digits++;
+    }
+
+    k = k % digits;
+    if (k &lt; 0) {
+        k = k + digits;
+    }
+
+    int div = 1;
+    int mult = 1;
+    for (int i = 1; i &lt;= digits; i++) {
+        if (i &lt;= k) {
+            div = div * 10;
+        } else {
+            mult = mult * 10;
+        }
+    }
+
+    int q = n / div;
+    int r = n % div;
+    int ans = r * mult + q;
+    cout &lt;&lt; ans &lt;&lt; "\n";
+    return 0;
+}</code></pre>
+<!--/code-->
+
+    <h3>Zaroori lines</h3>
+    <ul>
+      <li><b>Line 9:</b> ginti <code>temp</code> par hoti hai. <code>n</code> ko zero kar diya toh line 30 par kaatne ko kuch nahi bachega.</li>
+      <li><b>Lines 15 se 18:</b> pehle <code>%</code>, phir negative ka ilaaj. Iske baad <code>k</code> hamesha 0 se digits − 1 ke beech hota hai.</li>
+      <li><b>Lines 22 se 28:</b> ek hi loop <code>digits</code> baar chalta hai. Pehle <code>k</code> chakkar <code>div</code> ko 10 guna karte hain, baaki <code>mult</code> ko. Isliye <code>div</code> mein <code>k</code> zero bante hain aur <code>mult</code> mein digits − k.</li>
+      <li><b>Line 32:</b> <code>r * mult</code> ne <code>r</code> ko aage dhakela. <code>+ q</code> ne khaali hui jagah bhar di.</li>
+    </ul>
+
+    <h3>Complexity</h3>
+    <p><b>Time: O(log n)</b>, yaani O(digits). Do loop hain aur dono digits baar chalte hain. <code>k</code> kitna bhi bada ho, time nahi badhta, kyunki hum sach mein <code>k</code> baar nahi ghumate. <b>Space: O(1).</b></p>
+
+    <h3>Aam galtiyan aur kinaare ke cases</h3>
+    <ul>
+      <li><b>k = 0 ya digits ka multiple:</b> <code>k</code> seedha hone ke baad 0 hota hai. Tab <code>div</code> = 1, <code>q</code> = n, <code>r</code> = 0 aur jawaab <code>n</code> hi aata hai. Alag <code>if</code> ki zaroorat nahi.</li>
+      <li><b>Negative ka ilaaj bhool jana.</b> Tab <code>k</code> = −2 ke saath loop mein <code>div</code> 1 hi rehta hai aur number bina ghoome chhap jaata hai.</li>
+      <li><b>Aage aaya zero:</b> 1230 ko 1 se ghumao toh digits 0123 bante hain, par <code>int</code> aage ka zero nahi rakhta. Output <code>123</code> hota hai. Yeh sawaal ki hadd hai, bug nahi.</li>
+      <li><b>Overflow:</b> ghumane ke baad number bada ho sakta hai. Constraints n &lt; 10<sup>9</sup> kehte hain, toh jawaab bhi 10<sup>9</sup> se chhota rehta hai. 10 digit ka <code>n</code> hota toh <code>long long</code> lena padta.</li>
+      <li><code>k</code> baar ek ek digit ghumana. k = 10<sup>9</sup> ke aas paas ho toh yeh bahut dheema hai. <code>k % digits</code> hi asli tarkeeb hai.</li>
+    </ul>
+
+    <div class="callout">
+      <p><b>Yeh aage kahan milega?</b> Day 5 mein "Rotate an array" aayega. Wahan bhi pehli do lines yahi hongi: <code>k = k % n; if (k &lt; 0) k += n;</code>. "Ghoomne wali cheez mein bade ya negative k ko range mein lao" ek pattern hai. Circular queue (Day 27) mein bhi yahi <code>%</code> chalega.</p>
+    </div>
+  </div></details>
+</section>
+
+<!-- ================================================================ gcd and lcm -->
+<section class="problem" id="gcd-lcm" data-id="d02-gcd-lcm" data-title="GCD and LCM">
+  <div class="sec-head"><span class="kind problem">Sawaal</span><h2>GCD and LCM</h2></div>
+
+  <p>Do numbers <code>a</code> aur <code>b</code> diye hain.</p>
+  <ul>
+    <li><b>GCD</b> (greatest common divisor): sabse bada number jo <code>a</code> aur <code>b</code> dono ko poora kaat-ta hai. Ise HCF bhi kehte hain.</li>
+    <li><b>LCM</b> (least common multiple): sabse chhota number jise <code>a</code> aur <code>b</code> dono poora kaat-te hain.</li>
+  </ul>
+  <p>Pehli line mein GCD print karo, doosri mein LCM.</p>
+  <p><b>Constraints:</b> 1 ≤ a, b ≤ 10<sup>9</sup>.</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>36 24</pre></div>
+    <div><h4>Output</h4><pre>12
+72</pre></div>
+  </div>
+
+  <div class="callout try"><p><b>Pehle khud try karo (15 minute).</b> Pehle seedha tareeka likho jo sahi jawaab de. Phir constraints dekho: numbers 100 crore tak hain. Kya tumhara loop itna chal sakta hai?</p></div>
+
+  <details><summary>Hint 1</summary><div class="body"><p>36 = 1 × 24 + 12. Maan lo koi number 36 aur 24 dono ko kaat-ta hai. Kya woh 12 ko bhi kaatega? Agar haan, toh (36, 24) ki jagah chhoti jodi (24, 12) par sawaal pooch sakte ho.</p></div></details>
+  <details><summary>Hint 2</summary><div class="body"><p>Dohrao: jodi (dividend, divisor) ko (divisor, dividend % divisor) se badlo. Jab remainder 0 aaye, us waqt ka divisor GCD hai. LCM ke liye: <code>a × b = GCD × LCM</code>.</p></div></details>
+
+  <details class="solution"><summary>Solution dekho (pehle khud try kar liya?)</summary><div class="body">
+    <h3>Tareeka 1: seedha (aur dheema)</h3>
+    <p>GCD dono mein se chhote wale se bada nahi ho sakta. Toh chhote wale se shuru karke neeche aate jao. Jo pehla number dono ko kaat de, wahi GCD.</p>
+<pre class="snip"><code class="language-cpp">int g = (a &lt; b) ? a : b;
+while (a % g != 0 || b % g != 0) {
+    g--;
+}</code></pre>
+    <p>Sahi hai, par a = 999999937 aur b = 999999929 par yeh loop lagbhag 100 crore baar chalega. Kal ka sabak yaad karo: n tak ka loop bade n par nahi chalta.</p>
+
+    <h3>Tareeka 2: Euclid ka tareeka (remainder wala)</h3>
+    <p>School mein GCD nikalne ka "lamba bhaag" wala tareeka yaad hai? Bade ko chhote se bhaag do. Remainder aaya toh ab chhote ko remainder se bhaag do. Jab remainder 0 aa jaye, aakhri divisor GCD hai. 36 aur 24 par:</p>
+<pre class="snip">36 % 24 = 12     →  jodi (36, 24) ki jagah (24, 12)
+24 % 12 = 0      →  ruk jao. GCD = 12</pre>
+
+    <h3>Yeh kaam kyun karta hai?</h3>
+    <p>Saara khel ek baat par hai: <b>jodi badalne se common divisors nahi badalte.</b> Ise 36 aur 24 par dekho.</p>
+    <p>36 = 1 × 24 + 12. Maan lo <code>g</code> dono ko kaat-ta hai. Socho ki 36 aur 24 dono <code>g</code>-<code>g</code> ke packets se bane hain. Tab unka fark 36 − 24 = 12 bhi poore packets se hi banega. Yaani <code>g</code> 12 ko bhi kaat-ta hai.</p>
+    <p>Ulta bhi sach hai: agar <code>g</code> 24 aur 12 ko kaat-ta hai, toh 24 + 12 = 36 ko bhi kaatega. Toh dono jodiyon ke common divisors bilkul ek jaise hain:</p>
+    <div class="tscroll"><table class="t">
+      <tr><th>Jodi</th><th>Common divisors</th><th>Sabse bada</th></tr>
+      <tr><td>(36, 24)</td><td>1, 2, 3, 4, 6, 12</td><td>12</td></tr>
+      <tr><td>(24, 12)</td><td>1, 2, 3, 4, 6, 12</td><td>12</td></tr>
+    </table></div>
+    <p>Remainder kya hai? Bade number mein se chhote ko jitni baar ho sake ghata dena. Isliye <code>(a, b)</code> ki jagah <code>(b, a % b)</code> lene par bhi common divisors wahi rehte hain, aur GCD bhi wahi.</p>
+    <p><b>Rukna kab hai?</b> Jab remainder 0 aaye. Tab divisor ne dividend ko poora kaat diya. Divisor khud ko toh kaat-ta hi hai, aur usse bada koi number use nahi kaat sakta. Toh wahi GCD hai.</p>
+    <p><b>Kya yeh hamesha rukega?</b> Haan. Remainder hamesha divisor se chhota hota hai, toh numbers har chakkar mein ghat-te hain aur neeche 0 hai.</p>
+
+    <p>Ek bada example, taaki pattern pakka ho:</p>
+    <div class="tscroll"><table class="t">
+      <tr><th>dividend</th><th>divisor</th><th>remainder</th></tr>
+      <tr><td>1071</td><td>462</td><td>147</td></tr>
+      <tr><td>462</td><td>147</td><td>21</td></tr>
+      <tr><td>147</td><td>21</td><td>0 → GCD = 21</td></tr>
+    </table></div>
+    <p>Dekho ki har row mein numbers ek jagah baayein khisak rahe hain: divisor agla dividend banta hai, remainder agla divisor. Yeh kal ke Fibonacci wala "khisko" hi hai.</p>
+
+    <h3>LCM: ek formula</h3>
+    <p><code>a × b = GCD × LCM</code>. Kyun? 36 = 12 × 3 aur 24 = 12 × 2. Dono mein 12 common hai. LCM ko common hissa sirf <b>ek baar</b> chahiye aur baaki bache hisse: 12 × 3 × 2 = 72. Par <code>a × b</code> mein 12 <b>do baar</b> aa gaya (12 × 3 × 12 × 2). Ek 12 hata do, yaani GCD se bhaag de do, toh LCM mil jaata hai.</p>
+
+    <div class="vz" data-viz="d02-gcd-lcm"></div>
+
+<!--code:gcd-lcm-->
+<div class="file">code/day02/gcd-lcm.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-gcd-lcm">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int a, b;
+    cin &gt;&gt; a &gt;&gt; b;
+
+    int dividend = a;
+    int divisor = b;
+    while (dividend % divisor != 0) {
+        int rem = dividend % divisor;
+        dividend = divisor;
+        divisor = rem;
+    }
+    int gcd = divisor;
+    long long lcm = (long long)a * b / gcd;
+
+    cout &lt;&lt; gcd &lt;&lt; "\n";
+    cout &lt;&lt; lcm &lt;&lt; "\n";
+    return 0;
+}</code></pre>
+<!--/code-->
+
+    <h3>Zaroori lines</h3>
+    <ul>
+      <li><b>Lines 8 aur 9:</b> loop <code>dividend</code> aur <code>divisor</code> par chalta hai, <code>a</code> aur <code>b</code> par nahi. Asli values LCM ke liye bachi rehni chahiye.</li>
+      <li><b>Line 10:</b> agar <code>a</code> chhota ho (jaise 24 36)? Tab 24 % 36 = 24. Pehla chakkar jodi ko (36, 24) bana deta hai. Yaani swap apne aap ho jaata hai, alag se likhne ki zaroorat nahi.</li>
+      <li><b>Lines 11 se 13:</b> teen lines ka khisko. <code>rem</code> ko pehle bachana zaroori hai, warna <code>dividend = divisor</code> ke baad purana dividend kho jaata.</li>
+      <li><b>Line 16:</b> <code>(long long)a * b</code>. Neeche dekho.</li>
+    </ul>
+
+    <div class="callout warn">
+      <p><b>Overflow:</b> a aur b 10<sup>9</sup> tak hain, toh <code>a * b</code> 10<sup>18</sup> tak ja sakta hai. <code>int</code> mein sirf 2 × 10<sup>9</sup> aata hai. Isliye guna se <b>pehle</b> ek ko <code>long long</code> banaya. <code>(long long)(a * b)</code> galat hai: wahan guna pehle <code>int</code> mein ho kar bigad chuka hota hai (kal ka variables wala lesson).</p>
+      <p>Ek aur surakshit roop: <code>(long long)a / gcd * b</code>. Pehle bhaag, phir guna. Beech ka number chhota rehta hai. <code>a / gcd</code> hamesha poora kat-ta hai, toh jawaab wahi aata hai.</p>
+    </div>
+
+    <h3>Complexity</h3>
+    <p><b>Time: O(log(min(a, b))).</b> Kyun? Jab dividend bada ho, toh remainder hamesha dividend ke aadhe se chhota hota hai. (Divisor aadhe se chhota hai toh remainder usse bhi chhota. Divisor aadhe se bada hai toh woh ek hi baar ghat-ta hai aur aadhe se kam bachta hai.) Toh har do chakkar mein numbers kam se kam aadhe ho jaate hain. 10<sup>9</sup> ko sirf 30 baar aadha karo toh 1 bachta hai. Isliye loop zyada se zyada lagbhag 60 chakkar chalta hai, aur aksar usse bahut kam. Tareeka 1 ke 100 crore chakkar ke saamne yeh kuch bhi nahi.</p>
+    <p><b>Space: O(1).</b></p>
+
+    <h3>Aam galtiyan</h3>
+    <ul>
+      <li>Loop seedha <code>a</code> aur <code>b</code> par chalana aur phir LCM mein unhi ko use karna. Tab tak woh badal chuke hote hain.</li>
+      <li>GCD mein <code>dividend</code> print kar dena. Jawaab <code>divisor</code> hai: woh jisne remainder 0 diya.</li>
+      <li><b>0 input:</b> <code>x % 0</code> program ko crash kar deta hai. Constraints 1 se shuru hain, isliye yahan dikkat nahi.</li>
+      <li>Library par nirbhar rehna. C++17 mein <code>std::gcd</code> hai, par is course ka compiler C++14 hai, aur interview mein yeh chaar lines khud likhni aani chahiye.</li>
+    </ul>
+  </div></details>
+</section>
+
+<!-- ================================================================ prime factorization -->
+<section class="problem" id="prime-factorization" data-id="d02-prime-factorization" data-title="Prime Factorization">
+  <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Prime Factorization</h2></div>
+
+  <p>Har number ko prime numbers ke guna ke roop mein likha ja sakta hai. Jaise 60 = 2 × 2 × 3 × 5. In primes ko us number ke <b>prime factors</b> kehte hain.</p>
+  <p>Ek number <code>n</code> diya hai. Uske saare prime factors badhte order mein print karo, ek hi line mein, space se alag. Jo factor jitni baar aata hai, utni baar chhapna chahiye.</p>
+  <p><b>Constraints:</b> 2 ≤ n &lt; 10<sup>9</sup>.</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>1440</pre></div>
+    <div><h4>Output</h4><pre>2 2 2 2 2 3 3 5</pre></div>
+  </div>
+
+  <div class="callout try"><p><b>Pehle khud try karo (15 minute).</b> Kaagaz par 1440 ko todo jaise school mein karte the: 2 se kaato jab tak kat-ta hai, phir 3 se. Wahi code mein likhna hai. Likhne ke baad <code>46</code> aur <code>97</code> par chalao.</p></div>
+
+  <details><summary>Hint 1</summary><div class="body"><p><code>div</code> ko 2 se shuru karo. Jab tak <code>n % div == 0</code> hai: <code>div</code> print karo aur <code>n = n / div</code>. Phir agla <code>div</code>. Yahan <code>if</code> nahi, <code>while</code> chahiye, kyunki ek hi factor kai baar aa sakta hai.</p></div></details>
+  <details><summary>Hint 2</summary><div class="body"><p>Loop ko <code>n</code> tak le jaane ki zaroorat nahi. Kal ka <code>div * div &lt;= n</code> yahan bhi chalta hai. Bas loop ke baad ek cheez dekhni hai: agar <code>n</code> abhi 1 nahi hua, toh jo bacha hai woh kya hai? 46 par socho.</p></div></details>
+
+  <details class="solution"><summary>Solution dekho (pehle khud try kar liya?)</summary><div class="body">
+    <h3>Soch: sabse chhota factor baar baar nichodo</h3>
+    <p>2 se shuru karo. Jab tak 2 <code>n</code> ko kaat-ta hai, 2 print karo aur <code>n</code> ko 2 se bhaag de do. Jab 2 poora nichud gaya, 3 par jao. Phir 4, 5, aur aage.</p>
+    <div class="tscroll"><table class="t">
+      <tr><th>div</th><th>n (shuru mein)</th><th>Kya hua</th><th>n (baad mein)</th></tr>
+      <tr><td>2</td><td>1440</td><td>paanch baar kata: 2 2 2 2 2</td><td>45</td></tr>
+      <tr><td>3</td><td>45</td><td>do baar kata: 3 3</td><td>5</td></tr>
+      <tr><td>4</td><td>5</td><td>4 × 4 = 16 &gt; 5, loop khatam</td><td>5</td></tr>
+      <tr><td colspan="4">Loop ke baad n = 5 bacha, jo 1 nahi hai. Use bhi print karo: 5</td></tr>
+    </table></div>
+
+    <h3>Sawaal 1: hum 4, 6, 9 se bhi bhaag de rahe hain. Woh toh prime nahi hain?</h3>
+    <p>Hum unhe try zaroor karte hain, par woh kabhi kaat nahi paate. 4 tabhi kaat sakta hai jab <code>n</code> mein 2 × 2 bacha ho. Par hum 2 ko poora nichod chuke hain, <code>n</code> mein ab ek bhi 2 nahi hai. Isi tarah 6 ke liye 2 aur 3 chahiye, 9 ke liye 3 × 3. Jab tak <code>div</code> kisi number tak pahunchta hai, usse chhote saare primes nikal chuke hote hain. Isliye <b>jo bhi <code>div</code> kaat-ta hai, woh prime hi hota hai</b>. Alag se prime check karne ki zaroorat nahi.</p>
+
+    <h3>Sawaal 2: <code>div * div &lt;= n</code> par rukna kyun theek hai?</h3>
+    <p>Kal dekha tha: agar kisi number ka koi factor hai (1 aur khud ke alawa), toh ek factor √n ya usse chhota zaroor hota hai. Ab loop ke khatam hone par socho. <code>div × div</code> bache hue <code>n</code> se bada ho gaya aur <code>n</code> ko <code>div</code> se chhota koi number nahi kaat-ta. Matlab bache hue <code>n</code> ka √n tak koi factor nahi hai. Toh woh ya toh <b>1</b> hai ya khud ek <b>prime</b>.</p>
+    <p>Dhyan do ki condition mein <code>n</code> woh hai jo <b>ghat-ta ja raha hai</b>, asli wala nahi. Isiliye 1440 ke liye <code>div</code> sirf 4 tak gaya, 37 tak nahi.</p>
+
+    <h3>Sawaal 3: loop ke baad ek hi number kyun bachta hai?</h3>
+    <p>Kyunki kisi number ke √n se bade prime factors <b>do nahi ho sakte</b>. Agar do hote, toh unka guna hi n se bada ho jaata. 46 ko dekho: √46 lagbhag 6.8 hai. 46 = 2 × 23. Loop 2 nikaal deta hai, n = 23 bachta hai, aur 3 × 3 = 9 … 5 × 5 = 25 &gt; 23 par loop ruk jaata hai. 23 woh akela bada prime hai. Use loop ke baad print karte hain.</p>
+
+    <div class="vz" data-viz="d02-prime-factors"></div>
+
+<!--code:prime-factorization-->
+<div class="file">code/day02/prime-factorization.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-prime-factorization">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+
+    for (int div = 2; div * div &lt;= n; div++) {
+        while (n % div == 0) {
+            cout &lt;&lt; div &lt;&lt; " ";
+            n = n / div;
+        }
+    }
+    if (n != 1) {
+        cout &lt;&lt; n;
+    }
+    cout &lt;&lt; "\n";
+    return 0;
+}</code></pre>
+<!--/code-->
+
+    <h3>Zaroori lines</h3>
+    <ul>
+      <li><b>Line 8:</b> <code>div * div &lt;= n</code> har chakkar mein <b>naye</b> <code>n</code> se check hota hai.</li>
+      <li><b>Line 9:</b> <code>while</code>, <code>if</code> nahi. 1440 mein 2 paanch baar hai.</li>
+      <li><b>Line 11:</b> <code>n = n / div</code> hi woh line hai jo agle composite <code>div</code> ko bekaar bana deti hai.</li>
+      <li><b>Lines 14 se 16:</b> bacha hua bada prime. Prime number (jaise 97) ke liye loop kuch print nahi karta aur saara kaam yahi line karti hai.</li>
+    </ul>
+
+    <h3>Complexity</h3>
+    <p><b>Time: O(√n)</b> sabse bure case mein. Sabse bura case tab hai jab <code>n</code> khud prime ho: tab kuch kat-ta nahi aur <code>div</code> √n tak jaata hai (10<sup>9</sup> ke liye lagbhag 31,600 chakkar). Jis number ke chhote factors hote hain, woh tezi se ghat-ta hai aur loop bahut pehle ruk jaata hai. Andar wala <code>while</code> kul milakar utni hi baar chalta hai jitne factors hain, aur woh log<sub>2</sub>(n) se zyada nahi ho sakte (har factor kam se kam 2 hai).</p>
+    <p><b>Space: O(1).</b></p>
+
+    <h3>Aam galtiyan</h3>
+    <ul>
+      <li><code>while</code> ki jagah <code>if</code>. Tab har factor ek hi baar nikalta hai aur aage composite numbers bhi kaatne lagte hain. Quiz ka sawaal 4 isi par hai.</li>
+      <li>Loop ke baad wala <code>if (n != 1)</code> bhool jana. 46 par sirf <code>2</code> chhapega, 23 gayab.</li>
+      <li>Loop ko <code>div &lt;= n</code> tak chalana. Jawaab sahi aata hai, par prime <code>n</code> par loop 100 crore baar chalta hai.</li>
+      <li><b>Overflow:</b> n &lt; 10<sup>9</sup> ke liye <code>div * div</code> <code>int</code> mein aata hai. <code>n</code> poore <code>int</code> range tak ho toh <code>(long long)div * div &lt;= n</code> likho.</li>
+    </ul>
+  </div></details>
+</section>
+
+<!-- ================================================================ pythagorean triplet -->
+<section class="problem" id="pythagorean-triplet" data-id="d02-pythagorean-triplet" data-title="Pythagorean Triplet">
+  <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Pythagorean Triplet</h2></div>
+
+  <p>Teen numbers <code>a</code>, <code>b</code>, <code>c</code> diye hain. Kya yeh kisi <b>right-angled triangle</b> ki teen sides ho sakte hain? Ho sakte hain toh <code>true</code> print karo, warna <code>false</code>.</p>
+  <p>Yaad karo: right-angled triangle mein sabse badi side (hypotenuse) ka square baaki do sides ke squares ke jod ke barabar hota hai. Numbers kisi bhi order mein aa sakte hain.</p>
+  <p><b>Constraints:</b> 1 ≤ a, b, c ≤ 10<sup>4</sup>.</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>5 3 4</pre></div>
+    <div><h4>Output</h4><pre>true</pre></div>
+  </div>
+
+  <div class="callout try"><p><b>Pehle khud try karo (10 minute).</b> Sample ko dhyan se dekho: hypotenuse pehle number mein hai, aakhri mein nahi. Aur ek baat: kal dekha tha ki C++ mein <code>bool</code> print karne par 1 ya 0 chhapta hai. Yahan <code>true</code> / <code>false</code> chahiye.</p></div>
+
+  <details><summary>Hint 1</summary><div class="body"><p>Formula mein kaun si side akeli khadi hogi, yeh pehle se pata nahi. Par itna pata hai ki hypotenuse hamesha sabse badi side hoti hai. Toh pehle teenon mein se sabse bada dhoondho.</p></div></details>
+  <details><summary>Hint 2</summary><div class="body"><p>Sabse bada milne ke baad teen cases ki ladder banao: bada <code>a</code> hai toh <code>b² + c² == a²</code> check karo, aur aise hi baaki do. <code>true</code> / <code>false</code> chhapne ke liye <code>cout &lt;&lt; boolalpha</code>.</p></div></details>
+
+  <details class="solution"><summary>Solution dekho (pehle khud try kar liya?)</summary><div class="body">
+    <h3>Soch</h3>
+    <ol>
+      <li><b>Sabse badi side dhoondho.</b> Maan lo <code>a</code> sabse bada hai. Phir <code>b</code> aur <code>c</code> ko baari baari chunauti do. Jo bada nikle, woh naya <code>largest</code>.</li>
+      <li><b>Squares milao.</b> Jo sabse bada hai use ek taraf rakho, baaki do ke squares ka jod doosri taraf.</li>
+    </ol>
+    <p>"Maan lo pehla hi sabse bada hai, phir baakiyon se muqabla karao" maximum nikalne ka standard tareeka hai. Day 5 mein yahi poore array par chalega.</p>
+
+    <div class="vz" data-viz="d02-pythagorean"></div>
+
+<!--code:pythagorean-triplet-->
+<div class="file">code/day02/pythagorean-triplet.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-pythagorean-triplet">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int a, b, c;
+    cin &gt;&gt; a &gt;&gt; b &gt;&gt; c;
+
+    int largest = a;
+    if (b &gt;= largest) {
+        largest = b;
+    }
+    if (c &gt;= largest) {
+        largest = c;
+    }
+
+    bool isTriplet;
+    if (largest == a) {
+        isTriplet = (b * b + c * c == a * a);
+    } else if (largest == b) {
+        isTriplet = (a * a + c * c == b * b);
+    } else {
+        isTriplet = (a * a + b * b == c * c);
+    }
+
+    cout &lt;&lt; boolalpha &lt;&lt; isTriplet &lt;&lt; "\n";
+    return 0;
+}</code></pre>
+<!--/code-->
+
+    <h3>Zaroori lines</h3>
+    <ul>
+      <li><b>Lines 8 se 14:</b> do alag <code>if</code> hain, <code>else if</code> nahi. <code>b</code> ne jeet liya ho tab bhi <code>c</code> ko mauka milna chahiye.</li>
+      <li><b>Lines 17 se 23:</b> yeh ek ladder hai, toh theek ek branch chalti hai aur <code>isTriplet</code> ko value mil hi jaati hai. Isiliye line 16 par use bina value ke banana theek hai.</li>
+      <li><b>Line 25:</b> <code>boolalpha</code> <code>cout</code> ko batata hai ki <code>bool</code> ko shabd mein chhapo. Iske bina output <code>1</code> ya <code>0</code> hota.</li>
+    </ul>
+
+    <div class="callout">
+      <p><b>Chhota roop:</b> sabse bada dhoondhe bina bhi kaam chal sakta hai. Teenon cases ko <code>||</code> se jod do:</p>
+<pre class="snip"><code class="language-cpp">bool isTriplet = (a * a + b * b == c * c) ||
+                 (b * b + c * c == a * a) ||
+                 (a * a + c * c == b * b);</code></pre>
+      <p>Yeh bhi sahi hai, kyunki in teen mein se sirf wahi sach ho sakta hai jisme sabse badi side akeli hai. "Pehle sabse bada dhoondho" wala tareeka isliye seekha ki woh soch ko saaf rakhta hai aur maximum nikalna aage roz kaam aayega.</p>
+    </div>
+
+    <h3>Complexity</h3>
+    <p>Time O(1), space O(1). Gine-chune comparisons aur guna, input kitna bhi ho.</p>
+
+    <h3>Aam galtiyan</h3>
+    <ul>
+      <li>Maan lena ki <code>c</code> hi hypotenuse hai aur sirf <code>a² + b² == c²</code> check karna. Sample (5 3 4) par hi <code>false</code> aa jayega.</li>
+      <li><code>sqrt</code> se check karna: <code>sqrt(a*a + b*b) == c</code>. <code>sqrt</code> point wala number deta hai aur usme barabari ki jaanch dhokha de sakti hai. Squares ko seedha compare karo, sab kuch <code>int</code> mein rehta hai.</li>
+      <li><b>Overflow:</b> sides 10<sup>4</sup> tak hain, toh square 10<sup>8</sup> aur do squares ka jod 2 × 10<sup>8</sup>. <code>int</code> mein aa jaata hai. Sides 10<sup>9</sup> tak hoti toh <code>long long</code> lena padta.</li>
+      <li><code>boolalpha</code> bhoolna. Tab <code>1</code> chhapta hai aur judge use galat maanta hai.</li>
+    </ul>
+  </div></details>
+</section>
+
+<!-- ================================================================ benjamin bulbs -->
+<section class="problem" id="benjamin-bulbs" data-id="d02-benjamin-bulbs" data-title="Benjamin Bulbs">
+  <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Benjamin Bulbs</h2></div>
+
+  <p>Ek line mein <code>n</code> bulb lage hain, number 1 se <code>n</code> tak. Shuru mein sab <b>off</b> hain. Ab <code>n</code> pass hote hain:</p>
+  <ul>
+    <li>Pass 1 mein har bulb ka switch palta jaata hai (1, 2, 3, …).</li>
+    <li>Pass 2 mein har doosre bulb ka (2, 4, 6, …).</li>
+    <li>Pass 3 mein har teesre bulb ka (3, 6, 9, …).</li>
+    <li>Aise hi pass <code>i</code> mein har <code>i</code>-ve bulb ka, <code>i</code> = <code>n</code> tak.</li>
+  </ul>
+  <p>Switch palatne ka matlab: off tha toh on, on tha toh off. Saare pass ke baad jo bulb <b>on</b> hain, unke number badhte order mein print karo. Har number nayi line mein.</p>
+  <p><b>Constraints:</b> 1 ≤ n &lt; 10<sup>9</sup>.</p>
+
+  <div class="io">
+    <div><h4>Input</h4><pre>6</pre></div>
+    <div><h4>Output</h4><pre>1
+4</pre></div>
+  </div>
+
+  <div class="callout try"><p><b>Pehle khud try karo (20 minute).</b> Code se pehle kaagaz. n = 10 ke liye poora khel haath se khelo aur dekho kaun se bulb on bache. Un numbers mein kya khaas hai? Phir constraints dekho: n 100 crore tak hai. Sach mein toggling karna namumkin hai.</p></div>
+
+  <details><summary>Hint 1</summary><div class="body"><p>Saare bulbs ko ek saath mat dekho. Ek bulb pakdo, jaise bulb 6. Use kaun kaun se pass chhute hain? Pass 1, 2, 3 aur 6. Yeh numbers 6 ke kya lagte hain?</p></div></details>
+  <details><summary>Hint 2</summary><div class="body"><p>Bulb utni baar palta hai jitne uske divisors hain. Even baar palta toh off, odd baar palta toh on. Kal dekha tha ki divisors jodi mein aate hain. Toh ginti odd kab ho sakti hai? 36 ki jodiyan yaad karo: 6 × 6.</p></div></details>
+
+  <details class="solution"><summary>Solution dekho (pehle khud try kar liya?)</summary><div class="body">
+    <h3>Tareeka 1: seedha, jaisa sawaal kehta hai</h3>
+    <p>Pass <code>i</code> un bulbs ko chhuta hai jinka number <code>i</code> ka multiple hai. Isi baat ko bulb ki taraf se dekho: <b>bulb <code>k</code> ko pass <code>i</code> tabhi chhuta hai jab <code>i</code>, <code>k</code> ko poora kaat-ta ho</b>. Toh har bulb ke liye 1 se <code>n</code> tak saare pass dekh lo aur har divisor par switch palat do.</p>
+    <p>Yeh kal wala nested loop hai: bahar wala bulb chunta hai, andar wala us ek bulb ki kahani chalata hai. Animation mein grid ka har <b>column</b> ek bulb hai aur har <b>row</b> ek pass.</p>
+
+    <div class="vz" data-viz="d02-bulbs-simulate"></div>
+
+<!--code:bulbs-simulate-->
+<div class="file">code/day02/bulbs-simulate.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-bulbs-simulate">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+
+    for (int bulb = 1; bulb &lt;= n; bulb++) {
+        bool on = false;
+        for (int pass = 1; pass &lt;= n; pass++) {
+            if (bulb % pass == 0) {
+                on = !on;
+            }
+        }
+        if (on) {
+            cout &lt;&lt; bulb &lt;&lt; "\n";
+        }
+    }
+    return 0;
+}</code></pre>
+<!--/code-->
+
+    <p>Jawaab sahi hai, par do loop hain aur dono <code>n</code> tak jaate hain: <b>O(n²)</b>. n = 10<sup>9</sup> par yeh 10<sup>18</sup> kadam hain. Yeh kabhi poora nahi hoga. Par is tareeke ne hume kuch dikha diya hai.</p>
+
+    <h3>Jo dikha, use dhyan se dekho</h3>
+    <p>n = 10 ke liye har bulb ka hisaab:</p>
+    <div class="tscroll"><table class="t">
+      <tr><th>Bulb</th><th>Kaun se pass ne chhua (divisors)</th><th>Kitni baar</th><th>End mein</th></tr>
+      <tr><td><b>1</b></td><td>1</td><td>1</td><td><b>ON</b></td></tr>
+      <tr><td>2</td><td>1, 2</td><td>2</td><td>off</td></tr>
+      <tr><td>3</td><td>1, 3</td><td>2</td><td>off</td></tr>
+      <tr><td><b>4</b></td><td>1, 2, 4</td><td>3</td><td><b>ON</b></td></tr>
+      <tr><td>5</td><td>1, 5</td><td>2</td><td>off</td></tr>
+      <tr><td>6</td><td>1, 2, 3, 6</td><td>4</td><td>off</td></tr>
+      <tr><td>7</td><td>1, 7</td><td>2</td><td>off</td></tr>
+      <tr><td>8</td><td>1, 2, 4, 8</td><td>4</td><td>off</td></tr>
+      <tr><td><b>9</b></td><td>1, 3, 9</td><td>3</td><td><b>ON</b></td></tr>
+      <tr><td>10</td><td>1, 2, 5, 10</td><td>4</td><td>off</td></tr>
+    </table></div>
+    <p>Teen baatein saaf hain:</p>
+    <ol>
+      <li>Bulb utni baar palta hai jitne uske <b>divisors</b> hain.</li>
+      <li>Off se shuru karke even baar palto toh wapas off. Odd baar palto toh on. Toh <b>on wahi bachega jiske divisors ki ginti odd hai</b>.</li>
+      <li>On bachne wale 1, 4, 9 hain. Yeh sab <b>perfect squares</b> hain.</li>
+    </ol>
+
+    <h3>Sirf perfect squares hi kyun?</h3>
+    <p>Kal Is Prime mein dekha tha: divisors jodi mein aate hain. Agar <code>d</code> ne <code>k</code> ko kaata, toh <code>k / d</code> bhi kaat-ta hai. Har jodi ginti mein <b>2</b> jodti hai, isliye ginti even rehti hai. Bas ek hi surat mein gadbad hoti hai: jab jodi ke dono saathi ek hi number hon, yaani <code>d × d = k</code>. Tab woh jodi ginti mein sirf 1 jodti hai aur ginti odd ho jaati hai.</p>
+    <div class="tscroll"><table class="t">
+      <tr><th>Bulb</th><th>Divisors ki jodiyan</th><th>Ginti</th><th>Nateeja</th></tr>
+      <tr><td>12</td><td>(1, 12) (2, 6) (3, 4)</td><td>2 + 2 + 2 = 6</td><td>even → off</td></tr>
+      <tr><td>16</td><td>(1, 16) (2, 8) (4, 4)</td><td>2 + 2 + 1 = 5</td><td>odd → ON</td></tr>
+    </table></div>
+    <p><code>d × d = k</code> wala divisor sirf perfect square mein hota hai. Toh poora sawaal yeh ban gaya: <b>1 se n tak ke perfect squares print karo.</b> Bulb, switch, pass, sab gayab.</p>
+
+    <h3>Tareeka 2: sirf squares</h3>
+    <p><code>i</code> ko 1 se chalao aur <code>i * i</code> print karte jao, jab tak <code>i * i</code> <code>n</code> ke andar hai.</p>
+
+    <div class="vz" data-viz="d02-bulbs"></div>
+
+<!--code:benjamin-bulbs-->
+<div class="file">code/day02/benjamin-bulbs.cpp</div>
+<pre class="code"><code class="language-cpp" id="code-benjamin-bulbs">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+
+    for (int i = 1; i * i &lt;= n; i++) {
+        cout &lt;&lt; i * i &lt;&lt; "\n";
+    }
+    return 0;
+}</code></pre>
+<!--/code-->
+
+    <h3>Zaroori lines</h3>
+    <ul>
+      <li><b>Line 8:</b> loop <code>i</code> par hai, bulb number par nahi. Condition <code>i * i &lt;= n</code> hai, toh <code>i</code> sirf √n tak jaata hai.</li>
+      <li><b>Line 9:</b> hum <code>i</code> nahi, <code>i * i</code> print karte hain. Wahi bulb ka number hai.</li>
+    </ul>
+
+    <h3>Complexity</h3>
+    <div class="tscroll"><table class="t">
+      <tr><th></th><th>Tareeka 1 (seedha)</th><th>Tareeka 2 (squares)</th></tr>
+      <tr><td>Time</td><td>O(n²)</td><td>O(√n)</td></tr>
+      <tr><td>n = 10<sup>9</sup> par</td><td>10<sup>18</sup> kadam, namumkin</td><td>lagbhag 31,600 kadam</td></tr>
+      <tr><td>Space</td><td>O(1)</td><td>O(1)</td></tr>
+    </table></div>
+    <p>O(√n) se tez ho bhi nahi sakta, kyunki itni toh lines print hi karni hain.</p>
+
+    <h3>Aam galtiyan</h3>
+    <ul>
+      <li>1 se <code>n</code> tak har number par "kya yeh perfect square hai?" poochna. Jawaab sahi aata hai, par time O(n) ho jaata hai. Squares ko <b>dhoondho mat, banao</b>.</li>
+      <li><code>i * i &lt; n</code> likhna. Tab n = 4 par bulb 4 chhoot jaata hai. Kal ki tarah perfect square par zaroor test karo.</li>
+      <li><b>Overflow:</b> n &lt; 10<sup>9</sup> ke liye sabse bada <code>i * i</code> jo check hota hai woh lagbhag 1,000,014,000 hai. <code>int</code> mein aa jaata hai. <code>n</code> isse bada ho toh <code>i</code> ko <code>long long</code> banao.</li>
+    </ul>
+
+    <div class="callout ok">
+      <p><b>Is sawaal ka asli sabak code nahi hai.</b> Jab sawaal ek lambi prakriya batata hai aur constraints kehte hain ki use sach mein chalana namumkin hai, tab yeh karo: chhote input par haath se chalao, nateeje likho, pattern dhoondho, aur phir khud se poocho "aisa kyun?". Jab tak "kyun" ka jawaab na mile, pattern par bharosa mat karo. Yeh aadat DP aur maths wale sawaalon mein baar baar kaam aayegi.</p>
+    </div>
+  </div></details>
+</section>
+
+<!-- ================================================================ java to c++ -->
+<section id="java-cpp" data-title="Java se C++">
+  <div class="sec-head"><h2>Video Java mein hai, yahan C++: aaj ka fark</h2></div>
+  <p>Aaj ka logic dono bhashaon mein ek jaisa hai. Sirf teen jagah C++ mein alag likhna pada.</p>
+  <div class="tscroll"><table class="t">
+    <tr><th>Kaam</th><th>Java (video mein)</th><th>C++ (is course mein)</th></tr>
+    <tr><td>10 ki power</td><td><code>(int) Math.pow(10, x)</code></td><td>Loop se banao. C++ ka <code>pow</code> bhi <code>double</code> deta hai aur <code>int</code> banate waqt 1 kam reh sakta hai.</td></tr>
+    <tr><td><code>true</code> / <code>false</code> print karna</td><td><code>System.out.println(flag);</code></td><td><code>cout &lt;&lt; boolalpha &lt;&lt; flag;</code> Iske bina <code>1</code> / <code>0</code> chhapta hai.</td></tr>
+    <tr><td>Bada guna (LCM)</td><td><code>long</code></td><td><code>long long</code>, aur cast guna se <b>pehle</b>: <code>(long long)a * b</code></td></tr>
+    <tr><td>Negative ka <code>%</code></td><td><code>-8 % 6</code> → <code>-2</code></td><td>Wahi: <code>-2</code>. Dono mein nishaan left wale number ka hota hai.</td></tr>
+  </table></div>
+</section>
+
+<!-- ================================================================ practice -->
+<section id="practice" data-id="d02-practice" data-title="Practice set">
+  <div class="sec-head"><span class="kind problem">Practice</span><h2>Practice set: ab bina sahare ke</h2></div>
+  <p>Yeh sawaal is page par solve nahi kiye gaye hain. Inhe khud lagao. Order aasaan se mushkil hai. Kam se kam pehle chaar aaj hi karo.</p>
+  <p>Yaad rakho: LeetCode par <code>main</code> nahi likhna hota. Input function ke parameter mein aata hai aur jawaab <code>return</code> karna hota hai.</p>
+
+  <div class="tscroll"><table class="t">
+    <tr><th>#</th><th>Sawaal</th><th>Kya practice hoga</th><th>Target</th></tr>
+    <tr><td>1</td><td><a href="https://leetcode.com/problems/subtract-the-product-and-sum-of-digits-of-an-integer/" rel="noopener">LeetCode 1281. Subtract the Product and Sum of Digits of an Integer</a></td><td><code>% 10</code> aur <code>/ 10</code> ka loop, do jawaab ek saath banana</td><td>O(digits)</td></tr>
+    <tr><td>2</td><td><a href="https://leetcode.com/problems/palindrome-number/" rel="noopener">LeetCode 9. Palindrome Number</a></td><td>Ulta number <code>rev = rev * 10 + digit</code> se banana aur asli se milana</td><td>O(digits) time, O(1) space</td></tr>
+    <tr><td>3</td><td><a href="https://leetcode.com/problems/reverse-integer/" rel="noopener">LeetCode 7. Reverse Integer</a></td><td>Wahi loop, par overflow ko pakadna hai. Negative numbers bhi aate hain.</td><td>O(digits)</td></tr>
+    <tr><td>4</td><td><a href="https://leetcode.com/problems/ugly-number/" rel="noopener">LeetCode 263. Ugly Number</a></td><td>Prime Factorization ka "nichodo" wala <code>while</code></td><td>O(log n)</td></tr>
+    <tr><td>5</td><td><a href="https://leetcode.com/problems/number-of-common-factors/" rel="noopener">LeetCode 2427. Number of Common Factors</a></td><td>GCD nikalna, phir uske divisors ginna</td><td>O(log n + √g), g = GCD</td></tr>
+    <tr><td>6</td><td><a href="https://leetcode.com/problems/bulb-switcher/" rel="noopener">LeetCode 319. Bulb Switcher</a></td><td>Benjamin Bulbs hi hai, par ab sirf ginti chahiye ki kitne bulb on hain</td><td>O(√n) ya behtar</td></tr>
+  </table></div>
+
+  <details><summary>Sawaal 1 ka hint</summary><div class="body"><p>Do variable: <code>sum = 0</code> aur <code>product = 1</code>. Dhyan do ki product 1 se shuru hota hai, 0 se nahi. Har digit ko dono mein milao.</p></div></details>
+  <details><summary>Sawaal 2 ka hint</summary><div class="body"><p>Negative number kabhi palindrome nahi hota. Baaki ke liye <code>n</code> ki copy rakho, ulta number banao, aur dono ko compare karo. Ulta number <code>int</code> se bada ho sakta hai, toh <code>rev</code> ko <code>long long</code> lo.</p></div></details>
+  <details><summary>Sawaal 3 ka hint</summary><div class="body"><p>C++ mein negative number par bhi <code>% 10</code> aur <code>/ 10</code> chalte hain (digit negative aata hai), toh loop wahi rahega. Overflow ke liye sabse aasaan tareeka: <code>rev</code> ko <code>long long</code> mein banao aur end mein dekho ki woh <code>int</code> ki range mein hai ya nahi. Yeh chal jaye, tab socho ki bina <code>long long</code> ke guna se pehle hi kaise pakdoge.</p></div></details>
+  <details><summary>Sawaal 4 ka hint</summary><div class="body"><p>n ≤ 0 par seedha false. Phir 2 ko poora nichodo, phir 3 ko, phir 5 ko. End mein 1 bacha toh true. Kuch aur bacha toh usme koi aur prime factor hai.</p></div></details>
+  <details><summary>Sawaal 5 ka hint</summary><div class="body"><p>Jo number a aur b dono ko kaat-ta hai, woh unke GCD ko bhi kaat-ta hai, aur ulta bhi sach hai. Toh jawaab = GCD ke divisors ki ginti. Divisors ginne ke liye kal ke practice set ka √n wala tareeka lagao.</p></div></details>
+  <details><summary>Sawaal 6 ka hint</summary><div class="body"><p>Jawaab = 1 se n tak ke perfect squares ki ginti. Aaj wala loop chalao aur print ki jagah counter badhao. <code>i * i</code> ke overflow se bachne ke liye <code>i</code> ko <code>long long</code> rakho.</p></div></details>
+</section>
+
+<!-- ================================================================ quiz -->
+<section id="quiz" data-id="d02-quiz" data-title="Quiz">
+  <div class="sec-head"><span class="kind lesson">Quiz</span><h2>Quiz: 5 sawaal, bina code dekhe</h2></div>
+  <p>Pehle jawaab zor se bolo ya likho. Phir kholo.</p>
+
+  <details><summary>1. Digits of a Number mein doosra loop <code>div != 0</code> par chalta hai. Use <code>n != 0</code> kar dein toh 5040 par kya print hoga, aur kyun?</summary><div class="body">
+    <p>Sirf 5, 0 aur 4. Teesre chakkar ke baad <code>n % div</code> zero ho jaata hai (40 % 10 = 0) aur loop ruk jaata hai, jabki aakhri zero abhi print hona baaki tha. <code>n</code> ko yeh yaad nahi rehta ki peeche kitne zero the. <code>div</code> ko pata hai ki kitni jagahein baaki hain, isliye loop usi par chalta hai.</p>
+  </div></details>
+
+  <details><summary>2. Rotate a Number mein <code>n</code> = 562984 aur <code>k</code> = −8 hai. Seedha hone ke baad <code>k</code> kya banta hai? Dono kadam kyun zaroori hain?</summary><div class="body">
+    <p>Pehle <code>k % digits</code>: −8 % 6 = −2. Isne poore chakkar hata diye. Phir negative hai toh <code>+ digits</code>: −2 + 6 = 4. Left mein 2 ghumana aur right mein 4 ghumana ek hi baat hai. Pehla kadam na ho toh bade <code>k</code> (jaise 8) par <code>div</code> 10<sup>6</sup> ban jaata hai, jo number se hi bada hai, aur kuch kat-ta nahi. Doosra na ho toh negative <code>k</code> ke saath <code>div</code> 1 hi reh jaata hai. Dono surat mein number waisa ka waisa chhap jaata hai.</p>
+  </div></details>
+
+  <details><summary>3. GCD ke loop mein jodi (dividend, divisor) ko (divisor, remainder) se badal dete hain. Isse jawaab kyun nahi badalta?</summary><div class="body">
+    <p>Kyunki dono jodiyon ke common divisors bilkul ek jaise hain. Jo number dividend aur divisor dono ko kaat-ta hai, woh "dividend mein se divisor ko kuch baar ghatane" par jo bachta hai (remainder) use bhi kaat-ta hai. Aur ulta bhi sach hai. Common divisors wahi hain toh unme sabse bada, yaani GCD, bhi wahi hai. Bas numbers chhote ho gaye.</p>
+  </div></details>
+
+  <details><summary>4. Prime Factorization mein andar wale <code>while</code> ko <code>if</code> bana diya. 1440 par kya print hoga?</summary><div class="body">
+    <p><code>2 3 4 5 12</code>. Ab har <code>div</code> sirf ek baar kaat-ta hai, toh 2 poora nahi nichudta. Isliye aage 4 bhi kaat deta hai (n mein abhi 2 × 2 bacha tha), jabki 4 prime nahi hai. Loop ke baad 12 bachta hai, jo prime nahi hai, phir bhi chhap jaata hai. "Jo <code>div</code> kaat-ta hai woh prime hi hota hai" wali guarantee <code>while</code> se hi aati hai.</p>
+  </div></details>
+
+  <details><summary>5. Benjamin Bulbs mein n = 20 hai. Bulb 12 off kyun bachta hai aur bulb 16 on kyun?</summary><div class="body">
+    <p>Bulb utni baar palta hai jitne uske divisors hain. 12 ke divisors jodiyon mein hain: (1, 12), (2, 6), (3, 4). Kul 6, even, toh off. 16 mein (1, 16), (2, 8) aur 4 akela hai, kyunki 4 × 4 = 16 aur uska saathi woh khud hai. Kul 5, odd, toh on. Akela divisor sirf perfect square mein hota hai.</p>
+  </div></details>
+</section>
+
+<!-- ================================================================ summary -->
+<section id="summary" data-title="Summary">
+  <div class="sec-head"><h2>Aaj kya seekha</h2></div>
+  <p>Aaj ka saara kaam do operators ne kiya: <code>%</code> aur <code>/</code>. Unse number ko toda, joda, ghumaya, aur factors nikale. Yeh patterns aage baar baar milenge.</p>
+
+  <div class="tscroll"><table class="t">
+    <tr><th>Pattern</th><th>Kab use karna hai</th><th>Aaj kahan aaya</th></tr>
+    <tr><td><b>Peeche se todna:</b> <code>n % 10</code>, <code>n / 10</code>, <code>while (n != 0)</code></td><td>Jab digits ka order maayne na rakhe ya ulta chahiye</td><td>Count Digits, Reverse, Inverse</td></tr>
+    <tr><td><b>Aage se todna:</b> badi <code>div</code> (10 ki power), <code>n / div</code>, <code>n % div</code></td><td>Jab digits baayein se chahiye, ya number ko beech se kaatna ho</td><td>Digits of a Number, Rotate</td></tr>
+    <tr><td><b>Digits se number banana:</b> digit × position ki keemat, ya <code>rev * 10 + digit</code></td><td>Jab jawaab ek naya number ho</td><td>Reverse (rev), Inverse, Rotate</td></tr>
+    <tr><td><b>k ko range mein lana:</b> <code>k % size</code>, negative par <code>+ size</code></td><td>Koi bhi cheez jo ghoom kar wapas aati hai</td><td>Rotate a Number</td></tr>
+    <tr><td><b>Euclid:</b> (a, b) → (b, a % b)</td><td>GCD, LCM, fractions ko chhota karna</td><td>GCD and LCM</td></tr>
+    <tr><td><b>Factor ko poora nichodna</b> (<code>for</code> ke andar <code>while</code>, √n tak)</td><td>Prime factors, divisors wale sawaal</td><td>Prime Factorization</td></tr>
+    <tr><td><b>Divisors ki jodi</b>, perfect square mein ek akela</td><td>Divisors ki ginti even hai ya odd</td><td>Benjamin Bulbs</td></tr>
+    <tr><td><b>Pehle chhote input par khelo</b>, pattern dhoondho, "kyun" poocho</td><td>Jab constraints kahein ki seedha chalana namumkin hai</td><td>Benjamin Bulbs</td></tr>
+    <tr><td><b>Overflow ka dhyan:</b> guna se pehle <code>long long</code>, ya guna ki jagah bhaag</td><td>Jab do bade numbers ka guna ho</td><td>LCM, Digits of a Number (line 9)</td></tr>
+  </table></div>
+
+  <div class="callout ok"><p><b>Kal (Day 3):</b> patterns 1 se 20. Stars se triangle, diamond aur aur bhi shapes. Tareeka ek hi hoga: har row mein kitne spaces, kitne stars, aur agli row mein yeh ginti kaise badalti hai. Kal nested loops par haath itna saaf ho jayega ki aage 2-D arrays aasaan lagenge.</p></div>
+</section>
+
+<nav class="daynav" aria-label="Din badlo">
+  <a href="day01.html">← Day 01</a>
+  <a href="../index.html">Home</a>
+  <a href="day03.html">Day 03 →</a>
+</nav>
+
+</main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="../assets/viz.js"></script>
+<script src="day02.viz.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

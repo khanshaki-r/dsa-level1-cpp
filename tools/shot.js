@@ -30,13 +30,12 @@ const parts = ids.map(id => {
   const m = html.match(new RegExp('<section[^>]*\\sid="' + id + '"[\\s\\S]*?</section>'));
   if (!m) { console.error('No section #' + id); process.exit(1); }
   const viz = m[0].match(/<div class="vz"[^>]*><\/div>/g) || [];
-  const code = m[0].match(/<pre class="code">[\s\S]*?<\/pre>/g) || [];
-  return '<section>' + viz.join('\n') + '<div hidden>' + code.join('\n') + '</div></section>';
+  return '<section>' + viz.join('\n') + '</section>';
 });
 
 const tmp = path.join(root, 'docs', 'days', '_shot-day' + nn + '.html');
-fs.writeFileSync(tmp, html.slice(0, html.indexOf('<main')) + '<main data-day="' + (+nn) + '">' + parts.join('\n') + html.slice(html.indexOf('</main>')));
-const height = String(260 + 620 * Math.max(1, (parts.join('').match(/class="vz"/g) || []).length));
+fs.writeFileSync(tmp, html.slice(0, html.indexOf('<main')) + '<main data-day="' + (+nn) + '">' + parts.join('\n') + '<div hidden>' + (html.match(/<pre class="code">[\s\S]*?<\/pre>/g) || []).join('\n') + '</div>' + html.slice(html.indexOf('</main>')));
+const height = String(300 + 900 * Math.max(1, (parts.join('').match(/class="vz"/g) || []).length));
 spawnSync(browser, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--window-size=1150,' + height,
   '--virtual-time-budget=4000', '--screenshot=' + out, 'file:///' + tmp.replace(/\\/g, '/') + '?vzstep=' + step], { stdio: 'ignore' });
 fs.unlinkSync(tmp);
