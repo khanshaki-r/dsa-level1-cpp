@@ -137,6 +137,7 @@
     code: 'span', file: 'day05/span.cpp',
     inputs: [{ key: 'arr', label: 'array', type: 'ints', value: [15, 30, 40, 4, 11, 9], min: -99, max: 999, maxLen: 8 }],
     stdin: function (inp) { return inp.arr.length + '\n' + inp.arr.join('\n') + '\n'; },
+    inConstraints: function (inp) { return inp.arr.every(function (x) { return x >= 0; }); },
     tests: [{ arr: [5] }, { arr: [1, 2, 3, 4] }, { arr: [9, 7, 3] }, { arr: [-5, -2, -9] }, { arr: [4, 4, 4] }],
     run: function (inp, t) {
       var arr = inp.arr, n = arr.length, i, largest, smallest, li = 0, si = 0;

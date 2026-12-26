@@ -176,6 +176,7 @@
       { key: 'd', label: 'd', type: 'int', value: 4, min: 0, max: 9 }
     ],
     stdin: function (inp) { return inp.n + ' ' + inp.d + '\n'; },
+    inConstraints: function (inp) { return inp.n > 0; },
     tests: [{ n: 7, d: 7 }, { n: 12345, d: 9 }, { n: 100200, d: 0 }, { n: 4444, d: 4 }, { n: 0, d: 0 }],
     run: function (inp, t) {
       var n = inp.n, d = inp.d, st = Stack(t, 'lean'), ds = digitsOf(n), pos = ds.length - 1, m, f, v, res;

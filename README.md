@@ -2,8 +2,14 @@
 
 Live site: https://khanshaki-r.github.io/dsa-level1-cpp/
 
-A 45-day Data Structures and Algorithms course in C++, written in Hinglish, with a
-step-by-step animation for every problem.
+A 45-day Data Structures and Algorithms course in C++, written in Hinglish. It works like
+LeetCode with lessons: each day first teaches the concepts with a step-by-step animation for
+every program, then every problem opens in a workspace on the site (statement, hints, C++
+editor, Run, Submit) and is judged against tests.
+
+Run and Submit send the code in the editor to Compiler Explorer's public API (godbolt.org)
+to compile and run it; Wandbox is the fallback. Progress and code are saved only in the
+browser's localStorage.
 
 The syllabus and the order of problems follow Pepcoding's "DSA - Level 1" YouTube playlist by
 Sumeet Malik (taught in Java):
@@ -16,7 +22,7 @@ project and is not affiliated with Pepcoding.
 
 - `docs/` the website (plain HTML, CSS and JavaScript, served by GitHub Pages)
 - `code/dayNN/` every C++ program shown on the site (C++14)
-- `tools/` scripts that copy the code into the pages and check each day
+- `tools/` scripts that copy the code into the pages, build the judge tests and check each day
 - `COURSE_PROMPT.md` the rules every day is built by
 - `PROGRESS.md` which days are done
 
@@ -28,4 +34,5 @@ project and is not affiliated with Pepcoding.
 ## Check a day
 
     node tools/sync.js 1
+    node tools/tests.js 1
     node tools/check.js 1

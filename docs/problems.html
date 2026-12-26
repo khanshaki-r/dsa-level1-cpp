@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Problems — DSA Level 1 in C++</title>
+<script>try{var t=localStorage.getItem('dsa1.theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <a class="brand" href="index.html">DSA Level 1 <b>in C++</b></a>
+  <a class="navlink" href="index.html">Roadmap</a>
+  <a class="navlink on" href="problems.html">Problems</a>
+  <span class="grow"></span>
+  <span class="pill" id="solved-pill"></span>
+  <button class="icon-btn" id="theme" type="button" aria-label="Light ya dark theme badlo">◐ Theme</button>
+</div>
+
+<div class="home">
+  <h1 style="margin-top:2rem">Problems</h1>
+  <p class="lede">Course ke saare sawaal ek jagah. Sawaal par click karo: statement, hints aur editor khul jayega. Code yahin likho, Run karo, Submit karo. Naya topic ho toh pehle us din ka lesson padho.</p>
+
+  <div class="filters">
+    <input id="q" type="search" placeholder="Sawaal dhoondho…" aria-label="Sawaal dhoondho">
+    <select id="f-status" aria-label="Status"><option value="">Sab status</option><option value="todo">Baaki</option><option value="done">Solved</option></select>
+    <select id="f-level" aria-label="Difficulty"><option value="">Sab difficulty</option><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select>
+    <select id="f-day" aria-label="Day"><option value="">Sab din</option></select>
+  </div>
+
+  <table class="plist">
+    <thead><tr><th class="st">✓</th><th class="num">#</th><th>Sawaal</th><th>Lesson</th><th>Difficulty</th></tr></thead>
+    <tbody id="plist"></tbody>
+  </table>
+  <div class="empty" id="empty" hidden>Is filter mein koi sawaal nahi mila.</div>
+</div>
+
+<script src="assets/course.js"></script>
+<script src="assets/problems.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

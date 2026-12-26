@@ -50,6 +50,7 @@
     code: 'count-digits', file: 'day02/count-digits.cpp',
     inputs: [{ key: 'n', label: 'n', type: 'int', value: 65784383, min: 0, max: 999999999 }],
     stdin: function (inp) { return inp.n + '\n'; },
+    inConstraints: function (inp) { return inp.n >= 1; },
     tests: [{ n: 7 }, { n: 10 }, { n: 1000 }, { n: 999999999 }, { n: 0 }],
     run: function (inp, t) {
       var n = inp.n, orig = digitsOf(n), count, left;
@@ -86,6 +87,7 @@
     code: 'digits-of-number', file: 'day02/digits-of-number.cpp',
     inputs: [{ key: 'n', label: 'n', type: 'int', value: 65784383, min: 0, max: 999999999 }],
     stdin: function (inp) { return inp.n + '\n'; },
+    inConstraints: function (inp) { return inp.n >= 1; },
     tests: [{ n: 1000 }, { n: 7 }, { n: 10 }, { n: 5040 }, { n: 999999999 }, { n: 0 }],
     run: function (inp, t) {
       var n = inp.n, orig = digitsOf(n), L = orig.length, div, digit, at;
@@ -138,6 +140,7 @@
     code: 'reverse-number', file: 'day02/reverse-number.cpp',
     inputs: [{ key: 'n', label: 'n', type: 'int', value: 65784383, min: 0, max: 999999999 }],
     stdin: function (inp) { return inp.n + '\n'; },
+    inConstraints: function (inp) { return inp.n >= 1; },
     tests: [{ n: 7 }, { n: 1200 }, { n: 1001 }, { n: 999999999 }, { n: 0 }],
     run: function (inp, t) {
       var n = inp.n, orig = digitsOf(n), digit, left;
@@ -236,6 +239,7 @@
       { key: 'k', label: 'k', type: 'int', value: 2, min: -99, max: 99 }
     ],
     stdin: function (inp) { return inp.n + ' ' + inp.k + '\n'; },
+    inConstraints: function (inp) { return String(inp.n).indexOf('0') < 0; },   /* a 0 rotated to the front is ambiguous: 0123 or 123 */
     tests: [
       { n: 562984, k: -2 }, { n: 562984, k: 8 }, { n: 562984, k: -8 }, { n: 562984, k: 0 }, { n: 562984, k: 6 },
       { n: 562984, k: -6 }, { n: 7, k: 3 }, { n: 1230, k: 1 }, { n: 12345, k: -1 }, { n: 999999999, k: 4 }, { n: 100200, k: -3 }
@@ -361,6 +365,7 @@
     code: 'prime-factorization', file: 'day02/prime-factorization.cpp',
     inputs: [{ key: 'n', label: 'n', type: 'int', value: 1440, min: 1, max: 10000 }],
     stdin: function (inp) { return inp.n + '\n'; },
+    inConstraints: function (inp) { return inp.n >= 2; },
     tests: [{ n: 1 }, { n: 2 }, { n: 46 }, { n: 49 }, { n: 97 }, { n: 360 }, { n: 1001 }, { n: 1024 }, { n: 9973 }, { n: 10000 }],
     run: function (inp, t) {
       var n = inp.n, div, found = [];

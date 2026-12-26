@@ -7,6 +7,10 @@
  *    and compares the animation's final output with the real program's output.
  * 3. Checks the page: every animation and code block it uses exists, the code on the page
  *    is the code on disk, and in-page links and day links point at something real.
+ * 4. Checks the judge data (docs/days/dayNN.tests.js, built by tools/tests.js): every problem
+ *    section has a difficulty and tests, the reference program still prints exactly the
+ *    expected output of every test, and every sample Input/Output written in the statement
+ *    is one of the tests (so the page cannot show an output the program does not print).
  */
 'use strict';
 const fs = require('fs');
@@ -95,6 +99,49 @@ html.replace(/(?:href|src)="((?!https?:|#|mailto:)[^"]+)"/g, (m, rel) => {
 });
 const tracked = (html.match(/<section[^>]*data-id="/g) || []).length;
 console.log('  ' + used.length + ' animations, ' + Object.keys(blocks).length + ' code blocks, ' + tracked + ' trackable sections (course.js items)');
+
+/* ---- 4. judge data */
+console.log('4. Judge tests');
+const testsPath = path.join(root, 'docs', 'days', 'day' + nn + '.tests.js');
+const Judge = require(path.join(root, 'docs', 'assets', 'judge.js'));
+if (!fs.existsSync(testsPath)) fail('no day' + nn + '.tests.js: run node tools/tests.js ' + (+nn));
+else {
+  require(testsPath);
+  const index = fs.readFileSync(path.join(root, 'docs', 'assets', 'problems.js'), 'utf8');
+  let nTests = 0, nProblems = 0, nSamples = 0;
+  const pageSamples = {};
+  require('./tests.js').sections(html).forEach(x => { pageSamples[x.id] = x.samples; });
+  html.replace(/<section class="problem"([^>]*)>/g, (m, attrs) => {
+    const attr = k => { const a = new RegExp('\\s' + k + '="([^"]*)"').exec(attrs); return a ? a[1] : ''; };
+    const id = attr('data-id');
+    if (!id) return m;
+    if (!/^(easy|medium|hard)$/.test(attr('data-level'))) fail(id + ': data-level must be easy, medium or hard');
+    const p = Judge.problems[id];
+    if (!p) { fail(id + ': no judge tests: run node tools/tests.js ' + (+nn)); return m; }
+    if (index.indexOf('"id": ' + JSON.stringify(id)) < 0) fail(id + ': not in docs/assets/problems.js: run node tools/tests.js ' + (+nn));
+    const name = path.basename(p.ref, '.cpp');
+    const noInput = p.tests.every(t => !t.in.trim());
+    if (p.tests.length < 3 && !noInput) fail(id + ': only ' + p.tests.length + ' test(s); add inputs to the animation tests or to code/day' + nn + '/' + name + '.in.txt');
+    p.tests.forEach((t, i) => {
+      if (!exe[name]) { fail(id + ': no compiled program ' + name); return; }
+      const r = spawnSync(exe[name], [], { input: t.in, encoding: 'utf8', timeout: 10000 });
+      if (r.status !== 0 || norm(r.stdout) !== norm(t.out)) fail(id + ': test ' + (i + 1) + ' is stale: run node tools/tests.js ' + (+nn));
+      if (!norm(t.out)) fail(id + ': test ' + (i + 1) + ' expects empty output');
+      nTests++;
+    });
+    if (!(pageSamples[id] || []).length) fail(id + ': the statement shows no sample Input/Output');
+    (pageSamples[id] || []).forEach((sm, i) => {
+      const t = p.tests.filter(x => norm(x.in) === norm(sm.in))[0];
+      if (!t) fail(id + ': sample ' + (i + 1) + ' on the page is not a test: run node tools/tests.js ' + (+nn));
+      else if (norm(t.out) !== norm(sm.out)) fail(id + ': sample ' + (i + 1) + ' output on the page is not what the program prints\n--- page\n' + norm(sm.out) + '\n--- program\n' + norm(t.out));
+      nSamples++;
+    });
+    if (pageSamples[id] && pageSamples[id][0] && norm(p.tests[0].in) !== norm(pageSamples[id][0].in)) fail(id + ': tests[0] is not the first sample on the page: run node tools/tests.js ' + (+nn));
+    nProblems++;
+    return m;
+  });
+  console.log('  ' + nProblems + ' problems, ' + nTests + ' tests, reference programs pass all of them; ' + nSamples + ' page samples match');
+}
 
 fs.rmSync(tmp, { recursive: true, force: true });
 console.log(fails ? '\n' + fails + ' problem(s).' : '\nAll checks passed.');

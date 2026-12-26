@@ -5,12 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Day 07: 2-D Arrays ke sawaal — DSA Level 1 in C++</title>
 <script>try{var t=localStorage.getItem('dsa1.theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
 
 <div class="topbar">
   <a class="brand" href="../index.html">DSA Level 1 <b>in C++</b></a>
+  <a class="navlink" href="../index.html">Roadmap</a>
+  <a class="navlink" href="../problems.html">Problems</a>
   <span class="pill">Day 07 / 45</span>
   <span class="grow"></span>
   <span class="pill" id="day-count"></span>
@@ -184,7 +187,7 @@ dir = (dir + 3) % 4;      // 90 degree left (teen baar right = ek baar left)</co
 </section>
 
 <!-- ================================================================ spiral -->
-<section class="problem" id="spiral-traversal" data-id="d07-spiral-traversal" data-title="Spiral Traversal">
+<section class="problem" id="spiral-traversal" data-level="medium" data-id="d07-spiral-traversal" data-title="Spiral Traversal">
   <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Spiral Traversal</h2></div>
 
   <p><code>n</code> rows aur <code>m</code> columns ki ek matrix di hai. Uske saare elements <b>spiral order</b> mein print karo, har element nayi line mein.</p>
@@ -334,7 +337,7 @@ int main() {
 </section>
 
 <!-- ================================================================ exit point -->
-<section class="problem" id="exit-point" data-id="d07-exit-point" data-title="Exit Point of a Matrix">
+<section class="problem" id="exit-point" data-level="medium" data-id="d07-exit-point" data-title="Exit Point of a Matrix">
   <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Exit Point of a Matrix</h2></div>
 
   <p><code>n</code> × <code>m</code> ki ek matrix di hai jisme sirf 0 aur 1 hain. Tum cell (0, 0) se andar aate ho aur <b>east</b> (daayein) ki taraf chal rahe ho. Niyam do hain:</p>
@@ -479,7 +482,7 @@ j += dj[dir];</code></pre>
 </section>
 
 <!-- ================================================================ rotate by 90 -->
-<section class="problem" id="rotate-by-90" data-id="d07-rotate-by-90" data-title="Rotate by 90 Degree">
+<section class="problem" id="rotate-by-90" data-level="medium" data-id="d07-rotate-by-90" data-title="Rotate by 90 Degree">
   <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Rotate by 90 Degree</h2></div>
 
   <p><code>n</code> × <code>n</code> ki ek square matrix di hai. Use 90° <b>clockwise</b> (ghadi ki disha mein) ghumao aur print karo. Shart: ghumana <b>in place</b> hai, yaani usi matrix ke andar. Doosri matrix bana kar usme bharna allowed nahi hai.</p>
@@ -636,7 +639,7 @@ int main() {
 </section>
 
 <!-- ================================================================ shell rotate -->
-<section class="problem" id="shell-rotate" data-id="d07-shell-rotate" data-title="Shell Rotate">
+<section class="problem" id="shell-rotate" data-level="hard" data-id="d07-shell-rotate" data-title="Shell Rotate">
   <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Shell Rotate</h2></div>
 
   <p><code>n</code> × <code>m</code> ki ek matrix di hai. Saath mein do numbers hain: <code>s</code> aur <code>r</code>. Matrix ke <b>s-th shell</b> (1 = sabse bahar wala) ko <code>r</code> kadam <b>anticlockwise</b> ghumana hai. Baaki matrix ko haath nahi lagana. Phir poori matrix print karo.</p>
@@ -891,7 +894,7 @@ int main() {
 </section>
 
 <!-- ================================================================ diagonal -->
-<section class="problem" id="diagonal-traversal" data-id="d07-diagonal-traversal" data-title="Diagonal Traversal">
+<section class="problem" id="diagonal-traversal" data-level="easy" data-id="d07-diagonal-traversal" data-title="Diagonal Traversal">
   <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Diagonal Traversal</h2></div>
 
   <p><code>n</code> × <code>n</code> ki ek square matrix di hai. Uske <b>upper triangle</b> ko diagonal dar diagonal print karo. Pehle main diagonal (upar-baayein se neeche-daayein). Phir uske theek daayein wala diagonal. Phir uske baad wala. Aise hi upar-daayein kone tak. Har diagonal upar se neeche padhna hai. Har number nayi line mein.</p>
@@ -993,7 +996,7 @@ int main() {
 </section>
 
 <!-- ================================================================ saddle point -->
-<section class="problem" id="saddle-point" data-id="d07-saddle-point" data-title="Saddle Point">
+<section class="problem" id="saddle-point" data-level="medium" data-id="d07-saddle-point" data-title="Saddle Point">
   <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Saddle Point</h2></div>
 
   <p><code>n</code> × <code>n</code> ki ek matrix di hai jiske saare numbers alag alag hain. <b>Saddle point</b> woh element hai jo apni <b>row mein sabse chhota</b> ho aur apne <b>column mein sabse bada</b>. Agar aisa element hai toh use print karo. Nahi hai toh <code>Invalid input</code> print karo.</p>
@@ -1115,7 +1118,7 @@ int main() {
 </section>
 
 <!-- ================================================================ search sorted 2d -->
-<section class="problem" id="search-sorted-2d" data-id="d07-search-sorted-2d" data-title="Search in a Sorted 2-D Array">
+<section class="problem" id="search-sorted-2d" data-level="medium" data-id="d07-search-sorted-2d" data-title="Search in a Sorted 2-D Array">
   <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Search in a Sorted 2-D Array</h2></div>
 
   <p><code>n</code> × <code>n</code> ki ek matrix di hai. Uski <b>har row baayein se daayein sorted</b> hai aur <b>har column upar se neeche sorted</b> hai. Ek number <code>x</code> diya hai. Agar <code>x</code> matrix mein hai toh uski row aur column alag alag line mein print karo. Nahi hai toh <code>Not Found</code> print karo.</p>
@@ -1337,6 +1340,12 @@ int main() {
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
 <script src="../assets/viz.js"></script>
 <script src="day07.viz.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/clike/clike.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/closebrackets.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/matchbrackets.min.js"></script>
+<script src="../assets/judge.js"></script>
+<script src="day07.tests.js"></script>
 <script src="../assets/site.js"></script>
 </body>
 </html>

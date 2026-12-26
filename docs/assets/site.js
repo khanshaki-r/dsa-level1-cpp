@@ -1,4 +1,4 @@
-/* site.js — theme, table of contents, progress (localStorage), copy buttons, home page. */
+/* site.js — theme, table of contents, progress (localStorage), copy buttons, home page, problems list. */
 (function () {
   'use strict';
   var KEY = 'dsa1.done';
@@ -55,6 +55,7 @@
       if (head) head.appendChild(btn);
 
       function paint() {
+        done = loadDone();
         var on = !!done[key];
         btn.setAttribute('aria-pressed', on ? 'true' : 'false');
         btn.textContent = on ? '\u2713 Ho gaya' : '\u2610 Ho gaya?';
@@ -147,11 +148,93 @@
     }
   }
 
+  /* ---------------------------------------------------------------- problems: home stats + list page */
+  function solveLink(p) { return 'days/day' + pad(p.day) + '.html#/solve/' + p.sec; }
+
+  function initStats() {
+    var host = $('#stats'), list = window.PROBLEMS;
+    if (!host || !list) return;
+    var done = loadDone();
+    var n = { all: 0, easy: 0, medium: 0, hard: 0 }, got = { all: 0, easy: 0, medium: 0, hard: 0 }, next = null;
+    list.forEach(function (p) {
+      n.all++; n[p.level]++;
+      if (done[p.id]) { got.all++; got[p.level]++; } else if (!next) next = p;
+    });
+    [['all', 'Sawaal solved'], ['easy', 'Easy'], ['medium', 'Medium'], ['hard', 'Hard']].forEach(function (x) {
+      var box = el('div', 'stat ' + x[0]);
+      box.appendChild(el('b', null, got[x[0]] + ' / ' + n[x[0]]));
+      box.appendChild(el('span', null, x[1]));
+      host.appendChild(box);
+    });
+    var cta = $('#cta');
+    if (!cta) return;
+    if (next) {
+      var go = el('a', 'btn primary', (got.all ? 'Aage badho: ' : 'Pehla sawaal: ') + next.title + ' \u2192');
+      go.href = solveLink(next);
+      cta.appendChild(go);
+      var lesson = el('a', 'btn', 'Pehle Day ' + pad(next.day) + ' ka lesson padho');
+      lesson.href = 'days/day' + pad(next.day) + '.html';
+      cta.appendChild(lesson);
+    }
+    var all = el('a', 'btn', 'Saare sawaal dekho');
+    all.href = 'problems.html';
+    cta.appendChild(all);
+  }
+
+  function initProblems() {
+    var body = $('#plist'), list = window.PROBLEMS;
+    if (!body || !list) return;
+    var done = loadDone();
+    var q = $('#q'), fs = $('#f-status'), fl = $('#f-level'), fd = $('#f-day'), empty = $('#empty'), pill = $('#solved-pill');
+    var titles = {};
+    ((window.COURSE || {}).days || []).forEach(function (d) { titles[d.n] = d.title; });
+    var seen = {};
+    list.forEach(function (p) {
+      if (seen[p.day]) return;
+      seen[p.day] = true;
+      var o = el('option', null, 'Day ' + pad(p.day) + (titles[p.day] ? ': ' + titles[p.day] : ''));
+      o.value = p.day; fd.appendChild(o);
+    });
+    var LEVEL = { easy: 'Easy', medium: 'Medium', hard: 'Hard' };
+    function draw() {
+      var text = q.value.trim().toLowerCase(), shown = 0;
+      body.innerHTML = '';
+      list.forEach(function (p, i) {
+        var solved = !!done[p.id];
+        if (text && p.title.toLowerCase().indexOf(text) < 0) return;
+        if (fs.value === 'done' && !solved) return;
+        if (fs.value === 'todo' && solved) return;
+        if (fl.value && p.level !== fl.value) return;
+        if (fd.value && String(p.day) !== fd.value) return;
+        var tr = el('tr');
+        tr.appendChild(el('td', 'st' + (solved ? ' done' : ''), solved ? '\u2713' : '\u2013'));
+        tr.appendChild(el('td', 'num', String(i + 1)));
+        var td = el('td'), a = el('a', null, p.title);
+        a.href = solveLink(p); td.appendChild(a); tr.appendChild(td);
+        var dy = el('td', 'dy'), da = el('a', null, 'Day ' + pad(p.day));
+        da.href = 'days/day' + pad(p.day) + '.html#' + p.sec; da.title = titles[p.day] || '';
+        dy.appendChild(da); tr.appendChild(dy);
+        var lv = el('td'); lv.appendChild(el('span', 'lvl ' + p.level, LEVEL[p.level])); tr.appendChild(lv);
+        body.appendChild(tr);
+        shown++;
+      });
+      empty.hidden = shown > 0;
+    }
+    [q, fs, fl, fd].forEach(function (x) { x.addEventListener('input', draw); });
+    if (pill) pill.textContent = list.filter(function (p) { return done[p.id]; }).length + ' / ' + list.length + ' solved';
+    draw();
+  }
+
+  window.DSA = { repaint: function () { paints.forEach(function (p) { p(); }); } };
+
   document.addEventListener('DOMContentLoaded', function () {
     initTheme();
     initCode();
     initDay();
     initHome();
+    initStats();
+    initProblems();
+    if (window.Judge && window.Judge.init) window.Judge.init();
     if (window.Viz && window.Viz.mountAll) window.Viz.mountAll();
   });
 })();

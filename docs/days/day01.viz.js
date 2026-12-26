@@ -268,6 +268,7 @@
     code: 'is-prime', file: 'day01/is-prime.cpp',
     inputs: [{ key: 'nums', label: 'numbers', type: 'ints', value: [13, 49, 2], min: 1, max: 500, maxLen: 4 }],
     stdin: function (inp) { return inp.nums.length + '\n' + inp.nums.join('\n') + '\n'; },
+    inConstraints: function (inp) { return inp.nums.every(function (x) { return x >= 2; }); },
     tests: [{ nums: [1] }, { nums: [2, 3, 4] }, { nums: [97, 100, 121, 499] }],
     run: function (inp, t) {
       var nums = inp.nums, T = nums.length, i, n, div, isPrime, cand, v;
@@ -351,6 +352,7 @@
       if (inp.high - inp.low > 30) throw new Error('Animation ke liye low aur high ke beech 30 se zyada ka fark mat rakho.');
     },
     stdin: function (inp) { return inp.low + ' ' + inp.high + '\n'; },
+    inConstraints: function (inp) { return inp.low >= 2 && inp.low < inp.high; },
     tests: [{ low: 1, high: 10 }, { low: 90, high: 120 }, { low: 7, high: 7 }],
     run: function (inp, t) {
       var low = inp.low, high = inp.high, n, div, isPrime, data = [], pos;

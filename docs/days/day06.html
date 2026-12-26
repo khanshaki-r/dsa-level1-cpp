@@ -5,12 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Day 06: Subarrays, Binary Search, 2-D Arrays — DSA Level 1 in C++</title>
 <script>try{var t=localStorage.getItem('dsa1.theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
 
 <div class="topbar">
   <a class="brand" href="../index.html">DSA Level 1 <b>in C++</b></a>
+  <a class="navlink" href="../index.html">Roadmap</a>
+  <a class="navlink" href="../problems.html">Problems</a>
   <span class="pill">Day 06 / 45</span>
   <span class="grow"></span>
   <span class="pill" id="day-count"></span>
@@ -71,7 +74,7 @@
 </section>
 
 <!-- ================================================================ subarrays -->
-<section class="problem" id="subarrays" data-id="d06-subarrays" data-title="Subarrays of an Array">
+<section class="problem" id="subarrays" data-level="easy" data-id="d06-subarrays" data-title="Subarrays of an Array">
   <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Subarrays of an Array</h2></div>
 
   <p><b>Subarray</b> array ka ek <b>lagataar</b> tukda hota hai. Tum ek start index chunte ho, ek end index chunte ho, aur beech ka sab kuch le lete ho. Beech mein se kuch chhod nahi sakte, aur order nahi badal sakte.</p>
@@ -177,7 +180,7 @@ int main() {
 </section>
 
 <!-- ================================================================ subsets -->
-<section class="problem" id="subsets" data-id="d06-subsets" data-title="Subsets of an Array">
+<section class="problem" id="subsets" data-level="medium" data-id="d06-subsets" data-title="Subsets of an Array">
   <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Subsets of an Array</h2></div>
 
   <p>Pehle <code>n</code> milega, phir array ke <code>n</code> numbers. Array ke saare <b>subsets</b> print karo. Subset mein har element ya toh hota hai ya nahi hota. Khaali subset aur poora array, dono ginti mein aate hain.</p>
@@ -434,7 +437,7 @@ lo + (hi - lo) / 2   →  1,500,000,000 + 250,000,000 = 1,750,000,000   theek</p
 </section>
 
 <!-- ================================================================ ceil and floor -->
-<section class="problem" id="ceil-floor" data-id="d06-ceil-floor" data-title="Ceil and Floor (Broken Economy)">
+<section class="problem" id="ceil-floor" data-level="medium" data-id="d06-ceil-floor" data-title="Ceil and Floor (Broken Economy)">
   <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Ceil and Floor (Broken Economy)</h2></div>
 
   <p>Ek desh mein sirf <code>n</code> tarah ke notes chalte hain. Unki values chhote se bade order mein di hain aur sab alag hain. Tumhe ek rakam <code>d</code> di gayi hai. Do cheezein batao:</p>
@@ -557,7 +560,7 @@ int main() {
 </section>
 
 <!-- ================================================================ first and last index -->
-<section class="problem" id="first-last-index" data-id="d06-first-last-index" data-title="First and Last Index">
+<section class="problem" id="first-last-index" data-level="medium" data-id="d06-first-last-index" data-title="First and Last Index">
   <div class="sec-head"><span class="kind problem">Sawaal</span><h2>First and Last Index</h2></div>
 
   <p>Ek sorted array diya hai jisme values <b>dobara</b> aa sakti hain, aur ek value <code>d</code>. Array mein <code>d</code> jis index par pehli baar aata hai woh print karo, phir nayi line mein jis index par aakhri baar aata hai woh. Agar <code>d</code> array mein nahi hai toh dono ke liye <code>-1</code>.</p>
@@ -806,7 +809,7 @@ int main() {
 </section>
 
 <!-- ================================================================ matrix multiplication -->
-<section class="problem" id="matrix-multiplication" data-id="d06-matrix-multiplication" data-title="Matrix Multiplication">
+<section class="problem" id="matrix-multiplication" data-level="medium" data-id="d06-matrix-multiplication" data-title="Matrix Multiplication">
   <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Matrix Multiplication</h2></div>
 
   <p>Do matrix di hain. Pehle <code>n1</code> aur <code>m1</code>, phir pehli matrix ke <code>n1 × m1</code> numbers. Phir <code>n2</code> aur <code>m2</code>, phir doosri matrix ke <code>n2 × m2</code> numbers.</p>
@@ -947,7 +950,7 @@ int main() {
 </section>
 
 <!-- ================================================================ wave traversal -->
-<section class="problem" id="wave-traversal" data-id="d06-wave-traversal" data-title="Wave Traversal">
+<section class="problem" id="wave-traversal" data-level="easy" data-id="d06-wave-traversal" data-title="Wave Traversal">
   <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Wave Traversal (The State of Wakanda 1)</h2></div>
 
   <p>Ek <code>n × m</code> matrix di hai. Use <b>column by column</b> print karo, lehar ki tarah: pehla column upar se neeche, doosra neeche se upar, teesra phir upar se neeche, aur aise hi aage. Har number nayi line mein.</p>
@@ -1141,6 +1144,12 @@ int main() {
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
 <script src="../assets/viz.js"></script>
 <script src="day06.viz.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/clike/clike.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/closebrackets.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/matchbrackets.min.js"></script>
+<script src="../assets/judge.js"></script>
+<script src="day06.tests.js"></script>
 <script src="../assets/site.js"></script>
 </body>
 </html>

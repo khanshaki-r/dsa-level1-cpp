@@ -5,12 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Day 01: Pehla program se loops tak — DSA Level 1 in C++</title>
 <script>try{var t=localStorage.getItem('dsa1.theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
 
 <div class="topbar">
   <a class="brand" href="../index.html">DSA Level 1 <b>in C++</b></a>
+  <a class="navlink" href="../index.html">Roadmap</a>
+  <a class="navlink" href="../problems.html">Problems</a>
   <span class="pill">Day 01 / 45</span>
   <span class="grow"></span>
   <span class="pill" id="day-count"></span>
@@ -141,7 +144,7 @@ int main() {
 </section>
 
 <!-- ================================================================ print Z -->
-<section class="problem" id="print-z" data-id="d01-print-z" data-title="Print Z">
+<section class="problem" id="print-z" data-level="easy" data-id="d01-print-z" data-title="Print Z">
   <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Print Z</h2></div>
 
   <p>Screen par stars (<code>*</code>) se English ka letter <b>Z</b> banao. Z paanch line ka hona chahiye aur paanch star chauda. Koi input nahi hai.</p>
@@ -314,7 +317,7 @@ int main() {
 </section>
 
 <!-- ================================================================ grading -->
-<section class="problem" id="grading" data-id="d01-grading" data-title="Grading System">
+<section class="problem" id="grading" data-level="easy" data-id="d01-grading" data-title="Grading System">
   <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Grading System</h2></div>
 
   <p>Ek student ke <code>marks</code> diye hain (0 se 100). Neeche ke niyam se uska result print karo:</p>
@@ -496,7 +499,7 @@ cin.tie(nullptr);</code></pre>
 </section>
 
 <!-- ================================================================ is prime -->
-<section class="problem" id="is-prime" data-id="d01-is-prime" data-title="Is a Number Prime">
+<section class="problem" id="is-prime" data-level="easy" data-id="d01-is-prime" data-title="Is a Number Prime">
   <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Is a Number Prime?</h2></div>
 
   <p><b>Prime number</b> woh hota hai jo 1 se bada ho aur sirf 1 aur khud se poora kat-ta ho. Jaise 2, 3, 5, 7, 11, 13.</p>
@@ -611,7 +614,7 @@ int main() {
 </section>
 
 <!-- ================================================================ primes till n -->
-<section class="problem" id="primes-range" data-id="d01-primes-range" data-title="Print All Primes till N">
+<section class="problem" id="primes-range" data-level="medium" data-id="d01-primes-range" data-title="Print All Primes till N">
   <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Print All Primes till N</h2></div>
 
   <p>Do numbers <code>low</code> aur <code>high</code> diye hain. <code>low</code> se <code>high</code> tak (dono shaamil) jitne prime numbers hain, sab print karo. Har prime nayi line mein.</p>
@@ -694,7 +697,7 @@ int main() {
 </section>
 
 <!-- ================================================================ fibonacci -->
-<section class="problem" id="fibonacci" data-id="d01-fibonacci" data-title="Print Fibonacci Numbers till N">
+<section class="problem" id="fibonacci" data-level="easy" data-id="d01-fibonacci" data-title="Print Fibonacci Numbers till N">
   <div class="sec-head"><span class="kind problem">Sawaal</span><h2>Print Fibonacci Numbers till N</h2></div>
 
   <p><b>Fibonacci series</b> 0 aur 1 se shuru hoti hai. Uske baad har number apne pichhle do numbers ka jod hota hai: 0, 1, 1, 2, 3, 5, 8, 13, …</p>
@@ -878,6 +881,12 @@ int main() {
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
 <script src="../assets/viz.js"></script>
 <script src="day01.viz.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/clike/clike.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/closebrackets.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/matchbrackets.min.js"></script>
+<script src="../assets/judge.js"></script>
+<script src="day01.tests.js"></script>
 <script src="../assets/site.js"></script>
 </body>
 </html>
